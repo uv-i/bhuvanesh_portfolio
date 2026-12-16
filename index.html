@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhuvaneshwaran M — Senior Game Developer, Unity and UEFN</title>
+<meta name="description" content="Senior game developer in Chennai. Eight years shipping mobile, WebGL and Fortnite (UEFN) games.">
+<!-- why: inline and above the stylesheet, not in the script at the bottom. A script that
+     runs after first paint shows a saved-light visitor a dark flash on every load. -->
+<script>
+try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bhuvaneshwaran M — Senior Game Developer">
+<meta property="og:description" content="Eight years shipping mobile, WebGL and Fortnite (UEFN) games. Unity and UEFN.">
+<!-- og:image needs an absolute URL: add it after the site has its address. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f12'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23e08a4a'%3EBM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- why sticky bar instead of a floating "back to top" button: one mechanism gives
+     navigation from anywhere on the page, and nothing ever floats over the content. -->
+<!-- why no id="top" anywhere: with no such element, the browser treats #top as "top of the
+     document". Putting the id on this sticky bar breaks it, because the bar is always in view. -->
+<header class="top">
+<div class="wrap bar">
+  <a class="mark" href="#top" aria-label="Bhuvaneshwaran M, top of page">BM</a>
+  <nav id="nav" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" class="btn quiet" type="button" aria-label="Switch between dark and light theme">Theme</button>
+  <a class="btn" href="resume.pdf">Resume</a>
+  <button id="menu" class="btn quiet burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+    <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+</div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <div class="mono role">Senior game developer · Unity and UEFN · Chennai</div>
+  <h1>Bhuvaneshwaran M</h1>
+  <p class="lede">I build and ship games for mobile, the browser and Fortnite, and I run the pipelines that get them out the door.</p>
+  <ul class="facts">
+    <li><b>8+ years</b><span>shipping games</span></li>
+    <li><b>250,000+</b><span>downloads across three mobile titles</span></li>
+    <li><b>3</b><span>Fortnite islands shipped</span></li>
+  </ul>
+  <!-- REEL: upload it to YouTube (unlisted is fine), then add data-youtube="<video id>" to this
+       div. The id is the 11 characters after "v=" in the video's address. -->
+  <div class="media reel">Gameplay reel, 60 seconds — coming soon</div>
+</div>
+
+<section id="work">
+<div class="wrap">
+  <h2>Work</h2>
+  <p class="intro">Shipped titles first. Each card says what I built, not what the team built.</p>
+
+  <!-- CLIPS: each card's .media div takes ONE of these.
+       data-youtube="<video id>"       thumbnail with a play button; the player loads on click.
+       data-clip="media/<name>.mp4"    a short muted loop that plays while on screen. Keep it
+                                       small (720p, no audio, under ~3 MB): it lives in plain git.
+       A slot with neither keeps its label. -->
+
+  <!-- BLURBS: each card is "what the game is" then "I built ...", with numbers in the tag row.
+       Every fact comes from the resume; the resume's percentage claims are left out on purpose.
+       Set --tint to a colour from the game's key art. -->
+
+  <div class="group"><h3>Visceral Technology</h3><span class="mono muted">Consultant · Apr 2025 – Dec 2026</span></div>
+  <div class="grid">
+    <article class="card wide">
+      <div class="media" style="--tint:#3b2a6b">Clip pending</div>
+      <div>
+        <h4>YouTube Tycoon [Gamer Edition]</h4>
+        <div class="mono meta">UEFN developer · Verse, Scene Graph</div>
+        <p>I built the real-time leaderboard, and the shop with Battle Pass and VIP code redemption.</p>
+        <p>Behind them, the economy: sponsorship deals, buffs and in-island transactions.</p>
+        <!-- Add the player count here once you have the number: it is why this card leads. -->
+        <ul class="tags mono"><li>Island <button class="code" type="button" data-copy="5872-1683-6309">5872-1683-6309</button></li></ul>
+      </div>
+    </article>
+    <article class="card">
+      <div class="media" style="--tint:#7a3a1e">Clip pending</div>
+      <h4>Break The Egg [Tycoon]</h4>
+      <div class="mono meta">Solo developer · UEFN, Verse, Scene Graph</div>
+      <p>Four-player egg-hatching tycoon. I built it alone: architecture, design and release.</p>
+      <p>One config file generates the Verse code and a save format that survives updates. The studio now starts new islands from it.</p>
+      <ul class="tags mono"><li>6 versions in 4 weeks</li><li>Island <button class="code" type="button" data-copy="9101-4167-9416">9101-4167-9416</button></li></ul>
+    </article>
+    <article class="card">
+      <div class="media" style="--tint:#1f5a4a">Clip pending</div>
+      <h4>Beast Collection Tycoon</h4>
+      <div class="mono meta">UEFN developer · Verse, Scene Graph</div>
+      <p>I built the inventory and the Collection Book that tracks each player's progress live, the in-island transactions, and every screen of the UI.</p>
+      <ul class="tags mono"><li>Island <button class="code" type="button" data-copy="6902-4316-6690">6902-4316-6690</button></li></ul>
+    </article>
+    <article class="card wide">
+      <div class="media" style="--tint:#24507a">Clip pending</div>
+      <div>
+        <h4>WebGL games for Hike and Shopsy</h4>
+        <div class="mono meta">Unity, WebGL</div>
+        <p>Four instant-play games: Ludo for Hike Messenger, and Endless Runner, Merge 3 and Sort Shelf for Shopsy.</p>
+        <p>In the browser, download size decides whether anyone plays. I cut the runner's build almost in half.</p>
+        <ul class="tags mono"><li>4 titles</li><li>Runner build: 34.9 MB → 18.0 MB</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="group"><h3>Hornbillfx</h3><span class="mono muted">Unity Developer → Lead Game Developer · Feb 2018 – Apr 2025</span></div>
+  <div class="grid">
+    <article class="card">
+      <div class="media" style="--tint:#8a2b2b">Clip pending</div>
+      <h4>Makkalin Mudhalvar</h4>
+      <div class="mono meta">Lead · Unity · Android, iOS</div>
+      <p>Turn-based political strategy game. I led the team and designed the interface that shows what each decision does to the state as you make it.</p>
+      <ul class="tags mono"><li>100,000+ downloads</li><li>~150 MB build</li></ul>
+    </article>
+    <article class="card">
+      <div class="media" style="--tint:#6b3f8f">Clip pending</div>
+      <h4>Fairside Stories</h4>
+      <div class="mono meta">Unity, Firebase · Android, iOS</div>
+      <p>Choice-based story game for children, kidSAFE certified. I built the animation system and the Firebase backend.</p>
+      <ul class="tags mono"><li>100,000+ downloads</li><li>~118 MB build</li></ul>
+    </article>
+    <article class="card">
+      <div class="media" style="--tint:#b3541e">Clip pending</div>
+      <h4>Guess In 10</h4>
+      <div class="mono meta">Unity, Firebase · Android, iOS</div>
+      <p>Family trivia card game. I built cloud delivery for the decks, so new themes go live without an app update, and the purchases that unlock them.</p>
+      <ul class="tags mono"><li>50,000+ downloads</li><li>~94 MB build</li></ul>
+    </article>
+    <article class="card">
+      <div class="media" style="--tint:#2f6b3a">Clip pending</div>
+      <h4>GrameenGuru</h4>
+      <div class="mono meta">Lead · Unity, AR</div>
+      <p>AR app that teaches ATMs, AePS and UPI in local dialects. I led the build: lessons appear over scanned printed markers, with a 3D fallback that works offline.</p>
+    </article>
+  </div>
+
+  <div class="group"><h3>Freelance</h3></div>
+  <div class="rows">
+    <div class="row"><h4>Skillmatics</h4><p>I maintain Guess In 10 on Google Play and the App Store for Skillmatics, the game's owner.</p></div>
+  </div>
+
+  <div class="group"><h3>Prototypes</h3><span class="mono muted">Personal, unreleased</span></div>
+  <!-- PROTOTYPES: two or three at most. Each needs a playable link or a clip; delete the slot otherwise. -->
+  <div class="grid">
+    <article class="card"><div class="media">Prototype 1 — add clip and link</div></article>
+    <article class="card"><div class="media">Prototype 2 — add clip and link</div></article>
+  </div>
+</div>
+</section>
+
+<section id="workflow">
+<div class="wrap">
+  <h2>How I work</h2>
+  <p class="intro">I direct AI agents inside the engine and keep the decisions. The repetitive work is automated; the design calls are mine.</p>
+  <div class="rows">
+    <div class="row"><h4>Editor automation</h4><p>Agents place and wire UEFN levels from a config file, audit Verse, run Unity builds and playtest in the real client, all through MCP.</p></div>
+    <div class="row"><h4>Pipelines with gates</h4><p>A staged game pipeline from design document to Unity build. Every stage stops for human approval before the next one starts.</p></div>
+    <div class="row"><h4>Mistakes become rules</h4><p>Every error that cost time is logged with the rule that prevents it, and loaded at the start of each session.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="teaching">
+<div class="wrap">
+  <h2>Teaching</h2>
+  <p class="intro">I teach Unity, and publish the material free.</p>
+  <div class="rows">
+    <div class="row"><h4>Infibee Technologies</h4><p>I taught Unity as a freelance trainer and wrote the tutorials for the courses.</p></div>
+    <div class="row"><h4>Free tutorial series</h4><p>Ember Hollow (11 chapters), Unity Fundamentals (11 chapters) and Coin Rush (10 chapters): empty project to playable game. <a href="https://uv-i.vercel.app/">Read them</a>.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="wrap">
+  <h2>Open to senior and lead game developer roles.</h2>
+  <p class="intro">Chennai, India. Remote or on-site.</p>
+  <div class="links">
+    <a class="btn" href="mailto:bhuvi.gamedev@gmail.com">bhuvi.gamedev@gmail.com</a>
+    <a class="btn quiet" href="https://linkedin.com/in/bhuvaneshwaran-m-765885b3">LinkedIn</a>
+    <a class="btn quiet" href="resume.pdf">Resume (PDF)</a>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer class="wrap mono">
+  <span>© 2026 Bhuvaneshwaran M</span>
+  <span>v0.1.0</span>
+</footer>
+
+<a id="totop" class="totop" href="#top" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+</a>
+
+<script>
+// Back-to-top button. why watch the name instead of a scroll distance: "the name is off
+// screen" is the real condition, and it stays right at every screen size with no number to tune.
+new IntersectionObserver(function (entries) {
+  document.getElementById('totop').classList.toggle('show', !entries[0].isIntersecting);
+}).observe(document.querySelector('.hero h1'));
+
+// Island codes copy on click; the label flips to "Copied" for a moment.
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(b.dataset.copy).then(function () {
+      var t = b.textContent; b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = t; }, 1200);
+    });
+  });
+});
+
+// Theme switch. why try/catch: localStorage throws in some private modes; the switch
+// must still work for that visit, it just won't be remembered.
+// Clips. why play-on-screen instead of hover: phones have no hover, and it keeps the
+// page alive without anything playing off screen. why the reel differs: it has sound
+// and a length, so it gets controls and never starts by itself.
+var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var onScreen = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause();
+  });
+}, { threshold: 0.6 });
+function mountClip(slot) {
+  var reel = slot.classList.contains('reel');
+  var v = document.createElement('video');
+  v.src = slot.dataset.clip;
+  if (slot.dataset.poster) v.poster = slot.dataset.poster;
+  v.playsInline = true;
+  v.muted = !reel; v.loop = !reel;
+  v.controls = reel || still;
+  v.preload = reel ? 'none' : 'metadata';
+  v.setAttribute('aria-label', reel ? 'Gameplay reel' : 'Gameplay clip');
+  // A missing or broken file removes the video, so the slot label shows again.
+  v.addEventListener('error', function () { onScreen.unobserve(v); v.remove(); });
+  slot.appendChild(v);
+  if (!reel && !still) onScreen.observe(v);
+}
+document.querySelectorAll('[data-clip]').forEach(mountClip);
+
+// YouTube slots. why a thumbnail first instead of the embed: each YouTube player is a
+// heavy page of its own, and ten of them would make this page slow before anyone presses
+// play. why youtube-nocookie: no tracking cookies until the visitor actually plays.
+function mountYouTube(slot) {
+  var id = slot.dataset.youtube;
+  if (!/^[\w-]{11}$/.test(id)) return;
+  var play = document.createElement('button');
+  play.type = 'button'; play.className = 'play';
+  play.setAttribute('aria-label', 'Play video');
+  play.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+  play.addEventListener('click', function () {
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    frame.title = 'Gameplay video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    play.replaceWith(frame);
+  });
+  slot.appendChild(play);
+}
+document.querySelectorAll('[data-youtube]').forEach(mountYouTube);
+
+// Phone menu: the burger opens the section links; picking a link closes it again.
+var menu = document.getElementById('menu'), nav = document.getElementById('nav');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+}
+menu.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+// why focus goes back to the burger on Escape: the links are hidden again, so a keyboard
+// user would otherwise be left focused on something they cannot see.
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+});
+// why listen on document, not a full-screen overlay: no extra element, and a tap outside
+// still reaches whatever was tapped (a link works on the first tap, not the second).
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.top')) setMenu(false);
+});
+
+document.getElementById('theme').addEventListener('click', function () {
+  var root = document.documentElement;
+  var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Local tool settings (the shared preview config .claude/launch.json stays tracked)
+.claude/settings.local.json
+.vercel/
+.vscode/
+.idea/
+
+# Secrets: this site has none, and none should ever land here
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and tool leftovers
+*.log
+*.tmp
+*.bak
+*~
+
+# Dependencies, if a build tool is ever added
+node_modules/
+
+# Raw footage and edit projects: only the exported clips in media/ belong in git
+raw/
+*.mov
+*.mkv
+*.avi
+*.prproj
+*.drp
+*.psd

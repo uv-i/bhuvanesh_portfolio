@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path'),r='D:/uvi/Portfolio',t={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mp4':'video/mp4','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.pdf':'application/pdf'};h.createServer((q,s)=>{const u=decodeURIComponent(q.url.split('?')[0]);const x=p.join(r,u==='/'?'index.html':u);if(!x.startsWith(p.normalize(r)))return s.writeHead(403).end();f.readFile(x,(e,d)=>e?s.writeHead(404).end('not found'):s.writeHead(200,{'Content-Type':t[p.extname(x)]||'application/octet-stream'}).end(d))}).listen(5173)"
+      ],
+      "port": 5173
+    }
+  ]
+}

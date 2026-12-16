@@ -1,0 +1,191 @@
+/* Two themes, one set of names. Dark is the default; paper is [data-theme="light"].
+   Components only ever read these variables, never a raw colour. */
+:root {
+  --ground: #0e0f12;
+  --raised: #17191e;
+  --ink: #f2efe8;
+  --ink-2: #b9b6ae;
+  --ink-3: #8c8a84;
+  --line: #2a2c33;
+  --accent: #e08a4a;
+  --on-accent: #1a0f06;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --wrap: 1120px;
+  /* One curve for everything: quick start, soft landing. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-theme="light"] {
+  --ground: #f4f1ea;
+  --raised: #ebe7dd;
+  --ink: #16161a;
+  --ink-2: #4a4944;
+  --ink-3: #6b6962;
+  --line: #d6d1c4;
+  --accent: #2b4bff;
+  --on-accent: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.mono { font: 400 13px/1.4 var(--mono); letter-spacing: 0.02em; }
+.muted { color: var(--ink-3); }
+
+/* Top bar */
+/* Opaque on purpose: page text scrolls under the bar and must not show through. */
+.top { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); }
+section, .hero { scroll-margin-top: 80px; }
+.btn.burger { display: none; padding: 10px 12px; line-height: 0; }
+.bar { display: flex; align-items: center; gap: 24px; padding-block: 14px; }
+.bar .mark { font: 700 18px var(--display); text-decoration: none; margin-right: auto; }
+.bar nav { display: flex; gap: 20px; }
+.bar nav a { text-decoration: none; color: var(--ink-2); font-size: 15px; }
+.bar nav a:hover { color: var(--ink); }
+.btn {
+  display: inline-block; padding: 10px 16px; border-radius: 6px;
+  background: var(--accent); color: var(--on-accent);
+  font: 500 15px var(--body); text-decoration: none; border: 0; cursor: pointer;
+}
+.btn.quiet { background: none; color: var(--ink); border: 1px solid var(--line); }
+
+/* Hero: left-aligned, name is the largest thing on the page */
+.hero { padding-block: 72px 56px; }
+.hero .role { color: var(--accent); }
+.hero h1 {
+  font: 700 clamp(36px, 9vw, 112px)/0.95 var(--display);
+  letter-spacing: -0.03em; margin: 14px 0 22px;
+}
+.hero .lede { max-width: 34em; font-size: 20px; color: var(--ink-2); margin: 0 0 28px; }
+.facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0 0 40px; padding: 0; list-style: none; }
+.facts b { display: block; font: 700 28px/1.1 var(--display); }
+.facts span { color: var(--ink-3); font-size: 14px; }
+
+/* Media slots. Until a clip exists the slot shows its label on the project's own tint. */
+.media {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+  background: var(--tint, var(--raised));
+  display: grid; place-items: center;
+  color: #ffffffb3; font: 400 13px var(--mono);
+}
+.media video, .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media iframe, .media .play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media .play { cursor: pointer; background: #000 center / cover no-repeat; }
+.media .play::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6v12l10-6z' fill='%23fff'/%3E%3C/svg%3E") center / 28px no-repeat;
+}
+.reel { max-width: 880px; --tint: var(--raised); color: var(--ink-3); border: 1px solid var(--line); }
+
+/* Sections */
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+section > .wrap > h2 { font: 700 clamp(28px, 4vw, 40px)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 8px; }
+section > .wrap > .intro { color: var(--ink-2); max-width: 40em; margin: 0 0 32px; }
+.group { margin: 40px 0 16px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.group h3 { font: 700 20px var(--display); margin: 0; }
+
+/* Work grid: uneven on purpose. A .wide card spans both columns. */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: center; }
+.card h4 { font: 700 22px/1.2 var(--display); margin: 14px 0 4px; }
+.card.wide h4 { font-size: 30px; margin-top: 0; }
+.card p { margin: 8px 0; color: var(--ink-2); font-size: 16px; }
+.card .meta { color: var(--ink-3); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--ink-3); }
+.code {
+  background: none; border: 1px dashed var(--line); border-radius: 4px;
+  color: var(--ink); padding: 3px 8px; cursor: pointer; font: 400 13px var(--mono);
+}
+.code:hover { border-color: var(--accent); }
+
+/* Plain two-column rows for teaching and workflow */
+.rows { display: grid; gap: 0; }
+.row { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+.row h4 { margin: 0; font: 700 18px var(--display); }
+.row p { margin: 0; color: var(--ink-2); }
+
+/* Contact */
+.contact h2 { font-size: clamp(32px, 6vw, 64px) !important; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+footer { padding-block: 24px 40px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Floating back-to-top. Opaque with a border so it reads over clips and both themes. */
+.totop {
+  position: fixed; right: 20px; bottom: 20px; z-index: 9;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--raised); color: var(--ink); border: 1px solid var(--line);
+  opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s;
+}
+.totop.show { opacity: 1; visibility: visible; }
+.totop:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 760px) {
+  .bar { gap: 10px; }
+  .btn.burger { display: inline-block; }
+  .bar nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 4px 24px 12px;
+    background: var(--ground); border-bottom: 1px solid var(--line);
+  }
+  .bar nav.open { display: flex; }
+  .bar nav a { padding: 12px 0; font-size: 17px; border-top: 1px solid var(--line); }
+  .grid, .card.wide, .row { grid-template-columns: 1fr; }
+  .hero { padding-block-start: 40px; }
+}
+/* Motion. Everything here is feedback for something the visitor did (hover, press, open,
+   switch theme) plus one entrance on load. Nothing animates on scroll: content that fades
+   in as you scroll makes a reader wait for text. */
+@media (prefers-reduced-motion: no-preference) {
+  body, .top, .totop, .media, .btn { transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease); }
+
+  .btn { transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.15s var(--ease), filter 0.15s var(--ease); }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn.quiet:hover { border-color: var(--ink-3); }
+
+  .bar nav a, .row a, footer a { transition: color 0.15s var(--ease); }
+  .code { transition: border-color 0.15s var(--ease), color 0.15s var(--ease); }
+
+  /* Cards: the clip slot lifts a little and the title takes the accent. */
+  .card .media { transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+  .card:hover .media { transform: translateY(-4px); box-shadow: 0 12px 28px rgb(0 0 0 / 0.28); }
+  .card h4 { transition: color 0.2s var(--ease); }
+  .card:hover h4 { color: var(--accent); }
+
+  .totop { transition: opacity 0.25s var(--ease), visibility 0.25s, transform 0.25s var(--ease), border-color 0.15s, color 0.15s; transform: translateY(8px); }
+  .totop.show { transform: none; }
+  .totop.show:hover { transform: translateY(-2px); }
+
+  /* One entrance, on load only. */
+  .hero > * { animation: rise 0.6s var(--ease) backwards; }
+  .hero > :nth-child(2) { animation-delay: 0.06s; }
+  .hero > :nth-child(3) { animation-delay: 0.12s; }
+  .hero > :nth-child(4) { animation-delay: 0.18s; }
+  .hero > :nth-child(5) { animation-delay: 0.24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+  @media (max-width: 760px) {
+    .bar nav.open { animation: drop 0.2s var(--ease); }
+    @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Printing always uses the paper theme, so a recruiter can save the page as a PDF. */
+@media print {
+  :root { --ground: #fff; --raised: #f2f2f2; --ink: #000; --ink-2: #222; --ink-3: #555; --line: #ccc; --accent: #2b4bff; }
+  .top { position: static; }
+  .bar nav, #theme, .burger, .reel, .totop { display: none; }
+  section { break-inside: avoid; }
+}

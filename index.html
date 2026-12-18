@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhuvaneshwaran M — Senior Game Developer, Unity and UEFN</title>
-<meta name="description" content="Senior game developer in Chennai. Eight years shipping mobile, WebGL and Fortnite (UEFN) games.">
+<meta name="description" content="Senior game developer based in Chennai, open to roles across India. Eight years shipping mobile, WebGL and Fortnite (UEFN) games in Unity, C# and Verse.">
 <!-- why: inline and above the stylesheet, not in the script at the bottom. A script that
      runs after first paint shows a saved-light visitor a dark flash on every load. -->
 <script>
@@ -12,12 +12,14 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 </script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bhuvaneshwaran M — Senior Game Developer">
-<meta property="og:description" content="Eight years shipping mobile, WebGL and Fortnite (UEFN) games. Unity and UEFN.">
-<!-- og:image needs an absolute URL: add it after the site has its address. -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f12'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23e08a4a'%3EBM%3C/text%3E%3C/svg%3E">
+<meta property="og:description" content="Eight years shipping mobile, WebGL and Fortnite (UEFN) games. Unity, C#, UEFN and Verse.">
+<meta property="og:url" content="https://bhuvaneshportfolio-eight.vercel.app/">
+<!-- og:image: add an absolute URL to a 1200x630 image once one exists in media/. -->
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23e08a4a'%3EBM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <!-- Vercel Web Analytics -->
 <script>
@@ -32,194 +34,335 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 </head>
 <body>
 
-<!-- why sticky bar instead of a floating "back to top" button: one mechanism gives
-     navigation from anywhere on the page, and nothing ever floats over the content. -->
 <!-- why no id="top" anywhere: with no such element, the browser treats #top as "top of the
-     document". Putting the id on this sticky bar breaks it, because the bar is always in view. -->
+     document". Putting the id on the sticky bar breaks it, because the bar is always in view. -->
 <header class="top">
 <div class="wrap bar">
-  <a class="mark" href="#top" aria-label="Bhuvaneshwaran M, top of page">BM</a>
+  <a class="mark" href="#top" aria-label="Bhuvaneshwaran M, top of page">B<b>/</b>M</a>
   <nav id="nav" aria-label="Sections">
-    <a href="#work">Work</a>
-    <a href="#workflow">Workflow</a>
-    <a href="#teaching">Teaching</a>
-    <a href="#contact">Contact</a>
+    <a href="#work"><span>01</span>Work</a>
+    <a href="#career"><span>02</span>Career</a>
+    <a href="#engineering"><span>03</span>Engineering</a>
+    <a href="#teaching"><span>04</span>Teaching</a>
+    <a href="#contact"><span>05</span>Contact</a>
   </nav>
-  <button id="theme" class="btn quiet" type="button" aria-label="Switch between dark and light theme">Theme</button>
-  <a class="btn" href="resume.pdf">Resume</a>
+  <button id="theme" class="btn quiet small" type="button" aria-label="Switch between dark and light theme">Theme</button>
+  <a class="btn small" href="resume.pdf">Resume</a>
   <button id="menu" class="btn quiet burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
     <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>
   </button>
 </div>
+<div class="xp" aria-hidden="true"></div>
 </header>
 
 <main>
 
-<div class="wrap hero">
-  <div class="mono role">Senior game developer · Unity and UEFN · Chennai</div>
-  <h1>Bhuvaneshwaran M</h1>
-  <p class="lede">I build and ship games for mobile, the browser and Fortnite, and I run the pipelines that get them out the door.</p>
-  <ul class="facts">
-    <li><b>8+ years</b><span>shipping games</span></li>
-    <li><b>300,000+</b><span>downloads across three mobile titles</span></li>
-    <li><b>5+</b><span>Fortnite maps shipped</span></li>
-  </ul>
-  <!-- REEL: upload it to YouTube (unlisted is fine), then add data-youtube="<video id>" to this
-       div. The id is the 11 characters after "v=" in the video's address. -->
-  <div class="media reel">Gameplay reel, 60 seconds — coming soon</div>
+<div class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="mono role">Senior game developer · Unity · UEFN · C# · Verse<span class="caret" aria-hidden="true"></span></div>
+    <h1>Bhuvaneshwaran M<em>.</em></h1>
+    <p class="lede">I build and ship games for mobile, the browser and Fortnite: the gameplay systems, the economies and backends behind them, and the pipelines that get them out the door.</p>
+    <div class="cta">
+      <a class="btn" href="#work">View shipped work ▸</a>
+      <a class="btn quiet" href="resume.pdf">Resume PDF</a>
+    </div>
+    <!-- The numbers are in the HTML; the count-up only animates toward them, so they read
+         correctly with JS off, in print, and to screen readers. -->
+    <ul class="facts">
+      <li><b data-count="8">8+</b><span>Years shipping games</span></li>
+      <li><b data-count="300">300K+</b><span>Mobile downloads</span></li>
+      <li><b data-count="20">20+</b><span>Games shipped</span></li>
+      <li><b data-count="10">10+</b><span>Team led</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- REEL: upload it to YouTube (unlisted is fine), then add data-youtube="<video id>" to the
+     .media div. The id is the 11 characters after "v=" in the video's address. -->
+<div class="wrap reel-block">
+  <div class="media reel">▶ Gameplay reel · 60 s · coming soon</div>
 </div>
 
 <section id="work">
 <div class="wrap">
-  <h2>Work</h2>
-  <p class="intro">Shipped titles first. Each card says what I built, not what the team built.</p>
+  <span class="eyebrow mono">01 / Level select</span>
+  <h2>Shipped games</h2>
+  <p class="intro">Every card says what I built, not what the team built. Island codes copy on tap: paste them into Fortnite to play.</p>
+
+  <div class="filters" role="group" aria-label="Filter games by platform">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="uefn" aria-pressed="false">UEFN<sup>6</sup></button>
+    <button type="button" data-filter="mobile" aria-pressed="false">Mobile<sup>5</sup></button>
+    <button type="button" data-filter="webgl" aria-pressed="false">WebGL<sup>10+</sup></button>
+  </div>
 
   <!-- CLIPS: each card's .media div takes ONE of these.
        data-youtube="<video id>"       thumbnail with a play button; the player loads on click.
        data-clip="media/<name>.mp4"    a short muted loop that plays while on screen. Keep it
                                        small (720p, no audio, under ~3 MB): it lives in plain git.
-       A slot with neither keeps its label. -->
+       <img src="media/<name>.webp" alt="">  a still key-art image, placed inside the div.
+       A slot with none of them shows the game's name as a title card on its --tint. -->
+  <!-- Every fact comes from the resume; the resume's percentage claims are left out on purpose.
+       why one "world" per platform, each led by a large card: a recruiter hiring for mobile
+       or UEFN finds their platform at a glance, and the filter hides whole worlds. -->
 
-  <!-- BLURBS: each card is "what the game is" then "I built ...", with numbers in the tag row.
-       Every fact comes from the resume; the resume's percentage claims are left out on purpose.
-       Set --tint to a colour from the game's key art. -->
+  <div class="world" data-platform="uefn">
+    <div class="world-head"><span class="mono">World 1</span><h3>UEFN · Fortnite</h3><span class="mono muted">6 islands · Verse, Scene Graph · Visceral Technology</span></div>
+    <div class="grid">
+      <article class="card wide">
+        <div class="media" style="--tint:#3b2a6b"><span class="badge">UEFN</span>YouTube Tycoon</div>
+        <div>
+          <div class="lvl mono"><span>Lvl 1-1 · Featured</span><span>2025–26</span></div>
+          <h3>YouTube Tycoon [Gamer Edition]</h3>
+          <div class="mono meta">UEFN developer · Verse, Scene Graph</div>
+          <p>I built the real-time leaderboard, and the shop with Battle Pass and VIP code redemption.</p>
+          <p>Behind them, the economy: sponsorship deals, buffs and in-island transactions.</p>
+          <!-- Add the player count here once you have the number: it is why this card leads. -->
+          <ul class="tags"><li>Leaderboard</li><li>Battle Pass</li><li>Economy</li><li>Island <button class="code" type="button" data-copy="5872-1683-6309">5872-1683-6309</button></li></ul>
+        </div>
+      </article>
 
-  <div class="group"><h3>Visceral Technology</h3><span class="mono muted">Unreal Developer (UEFN) · Apr 2025 – Dec 2026</span></div>
-  <div class="grid">
-    <article class="card wide">
-      <div class="media" style="--tint:#3b2a6b">Clip pending</div>
-      <div>
-        <h4>YouTube Tycoon [Gamer Edition]</h4>
+      <article class="card">
+        <div class="media" style="--tint:#7a3a1e"><span class="badge">UEFN · Solo</span>Break The Egg</div>
+        <div class="lvl mono"><span>Lvl 1-2</span><span>2026</span></div>
+        <h3>Break The Egg [Tycoon]</h3>
+        <div class="mono meta">Solo developer · Verse, Scene Graph</div>
+        <p>Four-player egg-hatching tycoon, built alone: architecture, design and release. One config file generates the Verse code.</p>
+        <ul class="tags"><li class="stat">6 versions in 4 weeks</li><li><button class="code" type="button" data-copy="9101-4167-9416">9101-4167-9416</button></li></ul>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#6b2f4a"><span class="badge">UEFN</span>Ultimate Restaurant Simulator</div>
+        <div class="lvl mono"><span>Lvl 1-3</span><span>2025</span></div>
+        <h3>Ultimate Restaurant Simulator</h3>
+        <div class="mono meta">UEFN developer · Verse</div>
+        <p>Core gameplay, in-island transactions and UI. I created its save format, which survives updates; the studio now starts new islands from it.</p>
+        <ul class="tags"><li class="stat">Studio template</li><li><button class="code" type="button" data-copy="2822-6601-3261">2822-6601-3261</button></li></ul>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#8a6a1e"><span class="badge">UEFN</span>Guess Who</div>
+        <div class="lvl mono"><span>Lvl 1-4</span><span>2025</span></div>
+        <h3>Guess Who Board Game</h3>
+        <div class="mono meta">UEFN developer · Verse</div>
+        <p>The guess-the-character board game as a Fortnite island. I built the random character pick and a best-of-five mode.</p>
+        <ul class="tags"><li><button class="code" type="button" data-copy="7387-6907-3174">7387-6907-3174</button></li></ul>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#2f5f6b"><span class="badge">UEFN</span>Skate Trickz Escape</div>
+        <div class="lvl mono"><span>Lvl 1-5</span><span>2025</span></div>
+        <h3>Skate Trickz Escape</h3>
+        <div class="mono meta">UEFN developer · Verse</div>
+        <p>Parkour and racing on a skateboard. Custom player animations through UEFN's retargeting, plus the gameplay mechanics and transactions.</p>
+        <ul class="tags"><li><button class="code" type="button" data-copy="2586-5018-3251">2586-5018-3251</button></li></ul>
+      </article>
+
+      <!-- why: no island code here. The island is unpublished, so a code would lead nowhere;
+           the card stays because the work is real. -->
+      <article class="card">
+        <div class="media" style="--tint:#1f5a4a"><span class="badge">UEFN</span>Beast Collection Tycoon</div>
+        <div class="lvl mono"><span>Lvl 1-6</span><span>2025</span></div>
+        <h3>Beast Collection Tycoon</h3>
         <div class="mono meta">UEFN developer · Verse, Scene Graph</div>
-        <p>I built the real-time leaderboard, and the shop with Battle Pass and VIP code redemption.</p>
-        <p>Behind them, the economy: sponsorship deals, buffs and in-island transactions.</p>
-        <!-- Add the player count here once you have the number: it is why this card leads. -->
-        <ul class="tags mono"><li>Island <button class="code" type="button" data-copy="5872-1683-6309">5872-1683-6309</button></li></ul>
-      </div>
-    </article>
-    <article class="card">
-      <div class="media" style="--tint:#7a3a1e">Clip pending</div>
-      <h4>Break The Egg [Tycoon]</h4>
-      <div class="mono meta">Solo developer · UEFN, Verse, Scene Graph</div>
-      <p>Four-player egg-hatching tycoon. I built it alone: architecture, design and release.</p>
-      <p>The game is data-driven: one config file generates the Verse code.</p>
-      <ul class="tags mono"><li>6 versions in 4 weeks</li><li>Island <button class="code" type="button" data-copy="9101-4167-9416">9101-4167-9416</button></li></ul>
-    </article>
-    <article class="card">
-      <div class="media" style="--tint:#6b2f4a">Clip pending</div>
-      <h4>Ultimate Restaurant Simulator</h4>
-      <div class="mono meta">UEFN developer · Verse</div>
-      <p>Restaurant simulator island. I built the core gameplay systems, the in-island transactions and the UI.</p>
-      <p>I also created its save format, which survives updates. The studio now starts new islands from it.</p>
-      <ul class="tags mono"><li>Island <button class="code" type="button" data-copy="2822-6601-3261">2822-6601-3261</button></li></ul>
-    </article>
-    <article class="card">
-      <div class="media" style="--tint:#8a6a1e">Clip pending</div>
-      <h4>Guess Who Board Game</h4>
-      <div class="mono meta">UEFN developer · Verse</div>
-      <p>The guess-the-character board game as a Fortnite island. I built the random character pick and a best-of-five mode.</p>
-      <ul class="tags mono"><li>Island <button class="code" type="button" data-copy="7387-6907-3174">7387-6907-3174</button></li></ul>
-    </article>
-    <article class="card">
-      <div class="media" style="--tint:#2f5f6b">Clip pending</div>
-      <h4>Skate Trickz Escape</h4>
-      <div class="mono meta">UEFN developer · Verse</div>
-      <p>Parkour and racing on a skateboard. I gave the player custom animations, brought in from Mixamo through UEFN's retargeting, and built the in-island transactions and gameplay mechanics.</p>
-      <ul class="tags mono"><li>Island <button class="code" type="button" data-copy="2586-5018-3251">2586-5018-3251</button></li></ul>
-    </article>
-    <!-- why: no island code here. The island is unpublished, so a code would lead nowhere;
-         the card stays because the work is real. Last of the islands because it is not playable. -->
-    <article class="card">
-      <div class="media" style="--tint:#1f5a4a">Clip pending</div>
-      <h4>Beast Collection Tycoon</h4>
-      <div class="mono meta">UEFN developer · Verse, Scene Graph</div>
-      <p>I built the inventory and the Collection Book that tracks each player's progress live, the in-island transactions, and every screen of the UI.</p>
-      <ul class="tags mono"><li>No longer live</li></ul>
-    </article>
-    <!-- why: a normal card while the island cards above it are an odd count (five), so it
-         pairs with the last one; make it "card wide" (with an inner div) if that count turns even. -->
-    <article class="card">
-      <div class="media" style="--tint:#24507a">Clip pending</div>
-      <h4>WebGL games for Hike and Shopsy</h4>
-      <div class="mono meta">Unity, WebGL</div>
-      <p>Four instant-play games: Ludo for Hike Messenger, and Endless Runner, Merge 3 and Sort Shelf for Shopsy.</p>
-      <p>In the browser, download size decides whether anyone plays. I cut the runner's build almost in half.</p>
-      <ul class="tags mono"><li>4 titles</li><li>Runner build: 34.9 MB → 18.0 MB</li></ul>
-    </article>
+        <p>The inventory, a Collection Book that tracks each player's progress live, the in-island transactions and every screen of the UI.</p>
+        <ul class="tags"><li>No longer live</li></ul>
+      </article>
+    </div>
   </div>
 
-  <div class="group"><h3>Hornbillfx</h3><span class="mono muted">Unity Developer → Lead Game Developer · Feb 2018 – Apr 2025</span></div>
-  <div class="grid">
-    <article class="card">
-      <div class="media" style="--tint:#8a2b2b">Clip pending</div>
-      <h4>Makkalin Mudhalvar</h4>
-      <div class="mono meta">Lead · Unity · Android, iOS</div>
-      <p>Turn-based political strategy game. I led the team and designed the interface that shows what each decision does to the state as you make it.</p>
-      <ul class="tags mono"><li>100,000+ downloads</li><li>~150 MB build</li></ul>
-    </article>
-    <article class="card">
-      <div class="media" style="--tint:#6b3f8f">Clip pending</div>
-      <h4>Fairside Stories</h4>
-      <div class="mono meta">Unity, Firebase · Android, iOS</div>
-      <p>Choice-based story game for children, kidSAFE certified. I built the animation system and the Firebase backend.</p>
-      <ul class="tags mono"><li>100,000+ downloads</li><li>~118 MB build</li></ul>
-    </article>
-    <article class="card">
-      <div class="media" style="--tint:#b3541e">Clip pending</div>
-      <h4>Guess In 10</h4>
-      <div class="mono meta">Unity, Firebase · Android, iOS</div>
-      <p>Family trivia card game. I built cloud delivery for the decks, so new themes go live without an app update, and the purchases that unlock them.</p>
-      <ul class="tags mono"><li>100,000+ downloads</li><li>~94 MB build</li></ul>
-    </article>
-    <article class="card">
-      <div class="media" style="--tint:#2f6b3a">Clip pending</div>
-      <h4>GrameenGuru</h4>
-      <div class="mono meta">Lead · Unity, AR</div>
-      <p>AR app that teaches ATMs, AePS and UPI in local dialects. I led the build: lessons appear over scanned printed markers, with a 3D fallback that works offline.</p>
-    </article>
+  <div class="world" data-platform="mobile">
+    <div class="world-head"><span class="mono">World 2</span><h3>Mobile · Unity</h3><span class="mono muted">Android and iOS · three titles past 100,000 downloads · Hornbillfx</span></div>
+    <div class="grid four">
+      <article class="card wide">
+        <div class="media" style="--tint:#8a2b2b"><span class="badge">Unity · iOS · Android</span>Makkalin Mudhalvar</div>
+        <div>
+          <div class="lvl mono"><span>Lvl 2-1 · Featured · Lead</span><span>2023–25</span></div>
+          <h3>Makkalin Mudhalvar</h3>
+          <div class="mono meta">Lead game developer · Unity · Android, iOS</div>
+          <p>Turn-based political strategy game. I led the team and designed the interface that shows what each decision does to the state as you make it.</p>
+          <p>Event-driven narrative interactions, and Android and iOS builds held to about 150 MB.</p>
+          <ul class="tags"><li class="stat">100,000+ downloads</li><li>Team lead</li><li>~150 MB build</li></ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#6b3f8f"><span class="badge">Unity · Firebase</span>Fairside Stories</div>
+        <div class="lvl mono"><span>Lvl 2-2</span><span>2018–23</span></div>
+        <h3>Fairside Stories</h3>
+        <div class="mono meta">Unity, Firebase</div>
+        <p>Choice-based story game for children, kidSAFE certified. I built the animation system and the Firebase backend.</p>
+        <ul class="tags"><li class="stat">100,000+ downloads</li><li>kidSAFE</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#b3541e"><span class="badge">Unity · Firebase</span>Guess In 10</div>
+        <div class="lvl mono"><span>Lvl 2-3</span><span>2018–now</span></div>
+        <h3>Guess In 10</h3>
+        <div class="mono meta">Unity, Firebase, Play Billing</div>
+        <p>Family trivia card game. Cloud-delivered decks go live without an app update; Play Billing purchases unlock them. I still maintain it on both stores for Skillmatics, its owner.</p>
+        <ul class="tags"><li class="stat">100,000+ downloads</li><li>Freelance upkeep</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#2f6b3a"><span class="badge">Unity · AR</span>GrameenGuru</div>
+        <div class="lvl mono"><span>Lvl 2-4 · Lead</span><span>2023–25</span></div>
+        <h3>GrameenGuru</h3>
+        <div class="mono meta">Lead · Unity, mobile AR</div>
+        <p>AR app teaching ATMs, AePS and UPI in local dialects. Lessons launch from printed markers, with an offline 3D fallback.</p>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#3d3f8a"><span class="badge">Unity · PvP</span>Trivia Boxing</div>
+        <div class="lvl mono"><span>Lvl 2-5</span><span>Unreleased</span></div>
+        <h3>Multiplayer Trivia Boxing</h3>
+        <div class="mono meta">Unity, Firebase · real-time PvP</div>
+        <p>Two-player quiz fights: damage scales with answer accuracy and speed. Friends match by phone number through Firebase OTP.</p>
+      </article>
+    </div>
   </div>
 
-  <div class="group"><h3>Freelance</h3></div>
-  <div class="rows">
-    <div class="row"><h4>Skillmatics</h4><p>I maintain Guess In 10 on Google Play and the App Store for Skillmatics, the game's owner.</p></div>
-  </div>
-
-  <div class="group"><h3>Prototypes</h3><span class="mono muted">Personal, unreleased</span></div>
-  <!-- PROTOTYPES: two or three at most. Each needs a playable link or a clip; delete the slot otherwise. -->
-  <div class="grid">
-    <article class="card"><div class="media">Prototype 1 — add clip and link</div></article>
-    <article class="card"><div class="media">Prototype 2 — add clip and link</div></article>
+  <div class="world" data-platform="webgl">
+    <div class="world-head"><span class="mono">World 3</span><h3>WebGL · Unity</h3><span class="mono muted">10+ instant-play browser games</span></div>
+    <div class="grid">
+      <!-- why the count is bigger than the names: four titles are named, the rest stay off the
+           page by choice. Keep the resume's WebGL count in step with this card. -->
+      <article class="card wide">
+        <div class="media" style="--tint:#24507a"><span class="badge">Unity · WebGL</span>10+ browser games</div>
+        <div>
+          <div class="lvl mono"><span>Lvl 3-1 · Featured</span><span>Hike · Shopsy · more</span></div>
+          <h3>Instant-play games for messaging and shopping apps</h3>
+          <div class="mono meta">Unity, WebGL, brotli</div>
+          <p>In an app's browser view, download size decides whether anyone plays, so every build fights for megabytes.</p>
+          <p>Four of them by name: Ludo for Hike Messenger, and Endless Runner, Merge 3 and Sort Shelf for Shopsy.</p>
+          <ul class="tags"><li class="stat">10+ titles</li><li class="stat">Runner build 34.9 → 18.0 MB</li></ul>
+        </div>
+      </article>
+    </div>
   </div>
 </div>
 </section>
 
-<section id="workflow">
+<section id="career">
 <div class="wrap">
-  <h2>How I work</h2>
-  <p class="intro">I direct AI agents inside the engine and keep the decisions. The repetitive work is automated; the design calls are mine.</p>
-  <div class="rows">
-    <div class="row"><h4>Editor automation</h4><p>Agents place and wire UEFN levels from a config file, audit Verse, run Unity builds and playtest in the real client, all through MCP.</p></div>
-    <div class="row"><h4>Pipelines with gates</h4><p>A staged game pipeline from design document to Unity build. Every stage stops for human approval before the next one starts.</p></div>
-    <div class="row"><h4>Mistakes become rules</h4><p>Every error that cost time is logged with the rule that prevents it, and loaded at the start of each session.</p></div>
+  <span class="eyebrow mono">02 / Patch notes</span>
+  <h2>Career changelog</h2>
+  <p class="intro">Eight years, two studios, one promotion, and every build shipped.</p>
+  <ol class="log">
+    <li class="next">
+      <div class="ver"><b>v4.0-next</b><span class="mono muted">2027 · in planning</span></div>
+      <h3>Senior or lead game developer, at your studio</h3>
+      <ul><li class="add">Open to senior and lead roles anywhere in India, remote or on-site. <a href="#contact">Get in touch</a>.</li></ul>
+    </li>
+    <li>
+      <div class="ver"><b>v3.0</b><span class="mono muted">Apr 2025 – Dec 2026 · Visceral Technology</span></div>
+      <h3>Unreal Developer (UEFN)</h3>
+      <ul>
+        <li class="add">Six Fortnite islands in Verse and Scene Graph: economies, leaderboards, Battle Pass, save systems.</li>
+        <li class="add">Four Unity WebGL games for Hike and Shopsy; cut the runner's build almost in half.</li>
+        <li class="add">AI agents directed through MCP: level layout, builds, Verse audits, client playtests.</li>
+      </ul>
+    </li>
+    <li>
+      <div class="ver"><b>v2.0</b><span class="mono muted">Sep 2023 – Apr 2025 · Hornbillfx</span></div>
+      <h3>Promoted to Lead Game Developer</h3>
+      <ul>
+        <li class="up">Led a cross-functional team of 10+: sprints, task breakdown and the backlog in Jira.</li>
+        <li class="up">Owned publishing on Google Play and the App Store.</li>
+        <li class="add">Stayed hands-on: gameplay, Firebase backends, Unity URP and Photon multiplayer.</li>
+      </ul>
+    </li>
+    <li>
+      <div class="ver"><b>v1.0</b><span class="mono muted">Feb 2018 – Aug 2023 · Hornbillfx</span></div>
+      <h3>Unity Developer</h3>
+      <ul>
+        <li class="add">Shipped Fairside Stories and Guess In 10, each past 100,000 downloads.</li>
+        <li class="add">Firebase auth, remote config, live content and Play Billing purchases.</li>
+      </ul>
+    </li>
+  </ol>
+</div>
+</section>
+
+<section id="engineering">
+<div class="wrap">
+  <span class="eyebrow mono">03 / Engineering</span>
+  <h2>How I build</h2>
+  <p class="intro">From architecture to store release, the code is mine. Four things I bring to every project.</p>
+  <div class="pillars">
+    <div class="pillar">
+      <span class="mono">01</span>
+      <h3>Gameplay systems &amp; architecture</h3>
+      <p>Economies, inventories, Battle Pass, shops and live leaderboards. Data-driven frameworks where one config drives the build, and a save format that survives updates, now the studio's template.</p>
+    </div>
+    <div class="pillar">
+      <span class="mono">02</span>
+      <h3>Multiplayer &amp; backend</h3>
+      <p>Real-time PvP on Photon and Colyseus. Firebase phone-OTP auth, realtime database, remote config and cloud-delivered content. Play Billing and IAP with entitlement checks.</p>
+    </div>
+    <div class="pillar">
+      <span class="mono">03</span>
+      <h3>Performance &amp; shipping</h3>
+      <p>A WebGL build cut from 34.9 to 18.0 MB; mobile builds held to 94–150 MB. Releases on Google Play, the App Store and the Fortnite Creator Portal; six versions in four weeks.</p>
+    </div>
+    <div class="pillar">
+      <span class="mono">04</span>
+      <h3>Leading teams</h3>
+      <p>Led a cross-functional team of 10+: sprint planning, task breakdown and the backlog in Jira, while staying hands-on in gameplay code, animation, VFX and backends.</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <div>
+      <h3 class="sub">Automation I built on top</h3>
+      <p class="sub-intro">AI agents take the repetitive editor work. The architecture, the code that ships and the game decisions stay mine.</p>
+      <div class="term">
+        <div class="term-head mono"><i></i><i></i><i></i><span>~/tools</span></div>
+<pre><span class="c"># one config file in, a wired UEFN level out; safe to re-run</span>
+<span class="p">$</span> <b>place-level</b> island.config
+<span class="ok">✓</span> layout placed · devices wired · Verse audited
+
+<span class="c"># staged pipeline, every stage waits for a human</span>
+<span class="p">$</span> <b>pipeline</b> next
+<span class="ok">✓</span> stage 4/9 done · <b>waiting for approval</b>
+
+<span class="c"># a bot playtests the island in the real Fortnite client</span>
+<span class="p">$</span> <b>autoplay</b> --minutes 30
+<span class="ok">✓</span> remembered how it got past each obstacle</pre>
+      </div>
+    </div>
+    <div class="loadout">
+      <h3>Engines &amp; languages</h3>
+      <ul class="chips"><li>Unity</li><li>C#</li><li>UEFN</li><li>Verse</li><li>Scene Graph</li><li>URP</li></ul>
+      <h3>Online &amp; backend</h3>
+      <ul class="chips"><li>Photon</li><li>Colyseus</li><li>Firebase</li><li>REST</li><li>Play Billing</li><li>IAP</li></ul>
+      <h3>Platforms</h3>
+      <ul class="chips"><li>Android</li><li>iOS</li><li>WebGL</li><li>Fortnite</li><li>Mobile AR</li></ul>
+      <h3>Tools</h3>
+      <ul class="chips"><li>Git</li><li>Perforce</li><li>Jira</li><li>Claude Code</li><li>MCP</li></ul>
+    </div>
   </div>
 </div>
 </section>
 
 <section id="teaching">
 <div class="wrap">
+  <span class="eyebrow mono">04 / Teaching</span>
   <h2>Teaching</h2>
   <p class="intro">I teach Unity, and publish the material free.</p>
   <div class="rows">
-    <div class="row"><h4>Infibee Technologies</h4><p>I taught Unity as a freelance trainer and wrote the tutorials for the courses.</p></div>
-    <div class="row"><h4>Free tutorial series</h4><p>Ember Hollow (11 chapters), Unity Fundamentals (11 chapters) and Coin Rush (10 chapters): empty project to playable game. <a href="https://uv-i.vercel.app/">Read them</a>.</p></div>
+    <div class="row"><h3>Infibee Technologies</h3><p>I taught Unity as a freelance trainer and wrote the tutorials for the courses.</p></div>
+    <div class="row"><h3>Free tutorial series</h3><p>Ember Hollow (11 chapters), Unity Fundamentals (11 chapters) and Coin Rush (10 chapters): empty project to playable game. <a href="https://uv-i.vercel.app/">Read them</a>.</p></div>
   </div>
 </div>
 </section>
 
 <section id="contact" class="contact">
 <div class="wrap">
-  <h2>Open to senior and lead game developer roles.</h2>
-  <p class="intro">Chennai, India. Remote or on-site.</p>
+  <span class="eyebrow mono">05 / Press start</span>
+  <h2>Open to senior and lead game developer roles<span class="caret" aria-hidden="true"></span></h2>
+  <p class="intro">Open to roles anywhere in India, remote or on-site. Based in Chennai.</p>
   <div class="links">
     <a class="btn" href="mailto:bhuvi.gamedev@gmail.com">bhuvi.gamedev@gmail.com</a>
     <a class="btn quiet" href="https://linkedin.com/in/bhuvaneshwaran-m-765885b3">LinkedIn</a>
@@ -231,17 +374,125 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 </main>
 
 <footer class="wrap mono">
-  <span>© 2026 Bhuvaneshwaran M</span>
-  <span>v0.1.0</span>
+  <span>© 2026 Bhuvaneshwaran M · hand-written HTML, CSS and JS: no framework, no build step</span>
+  <span><a href="https://github.com/uv-i/bhuvanesh_portfolio">source</a> · v2.0.0</span>
 </footer>
+
+<!-- Engine HUD. why measured live instead of written in: a number the visitor can watch
+     change is proof; a typed-in "fast!" is a claim. -->
+<div class="hud" aria-label="Live page performance">
+  <span class="live"><b id="fps">--</b> fps</span>
+  <span class="wide-only"><b id="kb">--</b> KB</span>
+  <span class="wide-only"><b id="lcp">--</b> LCP</span>
+  <span class="wide-only"><b>0</b> deps</span>
+  <a class="wide-only" href="https://github.com/uv-i/bhuvanesh_portfolio">src ↗</a>
+</div>
 
 <a id="totop" class="totop" href="#top" aria-label="Back to top">
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
 </a>
 
 <script>
-// Back-to-top button. why watch the name instead of a scroll distance: "the name is off
-// screen" is the real condition, and it stays right at every screen size with no number to tune.
+var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Hero field ----------
+// A grid of points that breathes slowly and parts around the cursor. why 2D canvas, not
+// WebGL: ~1,500 rects a frame is nothing for canvas, and it needs no shader fallback path.
+(function () {
+  var cv = document.getElementById('field'), cx = cv.getContext('2d');
+  var W, H, dpr, pts = [], mx = -1e4, my = -1e4, run = false, t0 = performance.now(), col = {};
+  var GAP = 26, R = 150;
+  function colours() {
+    var cs = getComputedStyle(document.documentElement);
+    col.dot = cs.getPropertyValue('--ink-3').trim();
+    col.hot = cs.getPropertyValue('--accent').trim();
+  }
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = [];
+    for (var y = GAP / 2; y < H; y += GAP) for (var x = GAP / 2; x < W; x += GAP) pts.push(x, y);
+  }
+  function frame(now) {
+    var t = (now - t0) / 1000;
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < pts.length; i += 2) {
+      var x = pts[i], y = pts[i + 1];
+      // Ambient: a slow diagonal wave lifts each point's size, so the field is never dead.
+      var w = 0.5 + 0.5 * Math.sin(x * 0.012 + y * 0.008 - t * 1.1);
+      var dx = x - mx, dy = y - my, d = Math.sqrt(dx * dx + dy * dy), k = 0;
+      if (d < R) { k = 1 - d / R; k *= k; x += dx / (d || 1) * k * 22; y += dy / (d || 1) * k * 22; }
+      var s = 1.4 + w * 1.4 + k * 2.6;
+      cx.globalAlpha = 0.28 + w * 0.42 + k * 0.5;
+      cx.fillStyle = k > 0.05 ? col.hot : col.dot;
+      cx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+    cx.globalAlpha = 1;
+    if (run) requestAnimationFrame(frame);
+  }
+  function start() { if (!run && !still) { run = true; requestAnimationFrame(frame); } }
+  colours(); size();
+  if (still) frame(t0); // reduced motion: one static frame, no loop
+  addEventListener('resize', function () { size(); if (still) frame(t0); });
+  cv.parentElement.addEventListener('pointermove', function (e) {
+    var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+  });
+  cv.parentElement.addEventListener('pointerleave', function () { mx = my = -1e4; });
+  // why stop off screen: no reason to burn a phone's battery on dots nobody can see.
+  new IntersectionObserver(function (e) { if (e[0].isIntersecting) start(); else run = false; }).observe(cv);
+  document.addEventListener('themechange', function () { colours(); if (still) frame(t0); });
+})();
+
+// ---------- Stat count-up ----------
+// Runs once on load. The final text is already in the HTML; this only animates toward it.
+if (!still) document.querySelectorAll('[data-count]').forEach(function (b) {
+  var end = +b.dataset.count, txt = b.textContent, suffix = txt.replace(/^[\d,]+/, ''), t0 = performance.now();
+  (function step(now) {
+    var p = Math.min((now - t0) / 1100, 1), e = 1 - Math.pow(1 - p, 3);
+    b.textContent = Math.round(end * e) + suffix;
+    if (p < 1) requestAnimationFrame(step); else b.textContent = txt;
+  })(t0);
+});
+
+// ---------- Engine HUD ----------
+(function () {
+  var fpsEl = document.getElementById('fps'), frames = 0, last = performance.now();
+  (function tick(now) {
+    frames++;
+    if (now - last >= 500) { fpsEl.textContent = Math.round(frames * 1000 / (now - last)); frames = 0; last = now; }
+    requestAnimationFrame(tick);
+  })(last);
+  // Page weight: bytes actually transferred. why "≥" can't be avoided: cross-origin files
+  // without a Timing-Allow-Origin header report 0, so this is a floor, never an overstatement.
+  function weigh() {
+    var n = performance.getEntriesByType('navigation')[0], sum = n ? n.transferSize || n.encodedBodySize : 0;
+    performance.getEntriesByType('resource').forEach(function (r) { sum += r.transferSize || 0; });
+    document.getElementById('kb').textContent = Math.round(sum / 1024);
+  }
+  addEventListener('load', function () { setTimeout(weigh, 300); });
+  try {
+    new PerformanceObserver(function (l) {
+      var e = l.getEntries().pop();
+      document.getElementById('lcp').textContent = (e.startTime / 1000).toFixed(2) + 's';
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+  } catch (e) { document.getElementById('lcp').textContent = 'n/a'; }
+})();
+
+// ---------- Level-select filters ----------
+// Each tab shows one world (or all). Counts are written in the HTML: WebGL is "10+", more
+// than its cards, so counting cards would be wrong.
+document.querySelectorAll('.filters button').forEach(function (b, i, btns) {
+  b.addEventListener('click', function () {
+    var f = b.dataset.filter;
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('.world').forEach(function (w) { w.hidden = f !== 'all' && w.dataset.platform !== f; });
+  });
+});
+
+// Back-to-top shows once the name is off screen. why watch the name instead of a scroll
+// distance: it stays right at every screen size with no number to tune.
 new IntersectionObserver(function (entries) {
   document.getElementById('totop').classList.toggle('show', !entries[0].isIntersecting);
 }).observe(document.querySelector('.hero h1'));
@@ -250,18 +501,15 @@ new IntersectionObserver(function (entries) {
 document.querySelectorAll('[data-copy]').forEach(function (b) {
   b.addEventListener('click', function () {
     navigator.clipboard.writeText(b.dataset.copy).then(function () {
-      var t = b.textContent; b.textContent = 'Copied';
+      var t = b.textContent; b.textContent = 'Copied ✓';
       setTimeout(function () { b.textContent = t; }, 1200);
     });
   });
 });
 
-// Theme switch. why try/catch: localStorage throws in some private modes; the switch
-// must still work for that visit, it just won't be remembered.
-// Clips. why play-on-screen instead of hover: phones have no hover, and it keeps the
-// page alive without anything playing off screen. why the reel differs: it has sound
-// and a length, so it gets controls and never starts by itself.
-var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Clips. why play-on-screen instead of hover: phones have no hover, and nothing plays off
+// screen. why the reel differs: it has sound and a length, so it gets controls and never
+// starts by itself.
 var onScreen = new IntersectionObserver(function (entries) {
   entries.forEach(function (e) {
     if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause();
@@ -277,7 +525,7 @@ function mountClip(slot) {
   v.controls = reel || still;
   v.preload = reel ? 'none' : 'metadata';
   v.setAttribute('aria-label', reel ? 'Gameplay reel' : 'Gameplay clip');
-  // A missing or broken file removes the video, so the slot label shows again.
+  // A missing or broken file removes the video, so the title card shows again.
   v.addEventListener('error', function () { onScreen.unobserve(v); v.remove(); });
   slot.appendChild(v);
   if (!reel && !still) onScreen.observe(v);
@@ -285,8 +533,7 @@ function mountClip(slot) {
 document.querySelectorAll('[data-clip]').forEach(mountClip);
 
 // YouTube slots. why a thumbnail first instead of the embed: each YouTube player is a
-// heavy page of its own, and ten of them would make this page slow before anyone presses
-// play. why youtube-nocookie: no tracking cookies until the visitor actually plays.
+// heavy page of its own. why youtube-nocookie: no tracking cookies until the visitor plays.
 function mountYouTube(slot) {
   var id = slot.dataset.youtube;
   if (!/^[\w-]{11}$/.test(id)) return;
@@ -319,17 +566,18 @@ nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
 });
-// why listen on document, not a full-screen overlay: no extra element, and a tap outside
-// still reaches whatever was tapped (a link works on the first tap, not the second).
 document.addEventListener('click', function (e) {
   if (!e.target.closest('.top')) setMenu(false);
 });
 
+// Theme switch. why try/catch: localStorage throws in some private modes; the switch
+// must still work for that visit, it just won't be remembered.
 document.getElementById('theme').addEventListener('click', function () {
   var root = document.documentElement;
   var next = root.dataset.theme === 'light' ? 'dark' : 'light';
   root.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch (e) {}
+  document.dispatchEvent(new Event('themechange'));
 });
 </script>
 </body>

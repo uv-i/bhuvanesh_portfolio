@@ -1,3 +1,8 @@
+/* Self-hosted latin subsets, from Google Fonts (all OFL). Plex Sans and JetBrains Mono are variable fonts. */
+@font-face { font-family: 'Bricolage Grotesque'; src: url(fonts/bricolage-700.woff2) format('woff2'); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; src: url(fonts/plex-sans.woff2) format('woff2'); font-weight: 400 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; src: url(fonts/jetbrains-mono.woff2) format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* Two themes, one set of names. Dark is the default; paper is [data-theme="light"].
    Components only ever read these variables, never a raw colour. */
 :root {
@@ -25,10 +30,10 @@
   --raised-2: #e2ddd0;
   --ink: #16161a;
   --ink-2: #4a4944;
-  --ink-3: #6b6962;
+  --ink-3: #5f5d57; /* 4.5:1+ on --raised too (was 4.45) */
   --line: #d6d1c4;
   --accent: #2b4bff;
-  --accent-2: #0b7f72;
+  --accent-2: #0a7064; /* 4.5:1+ for the small role line and stat tags (was 4.34) */
   --on-accent: #ffffff;
 }
 
@@ -155,7 +160,47 @@ section, .hero { scroll-margin-top: 72px; }
    cropped to a landscape slice that cuts the UI in half. */
 /* why absolute with a % height: the tile has a definite height, so 84% always fits; an in-flow
    image sized against the grid row overflowed and was cut off. */
-.media img.phone { inset: 8% auto auto 50%; transform: translateX(-50%); width: auto; height: 84%; z-index: 0; object-fit: contain; border-radius: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / 0.45); }
+.media img.phone, .media video.phone { inset: 8% auto auto 50%; transform: translateX(-50%); width: auto; height: 84%; z-index: 0; object-fit: contain; border-radius: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / 0.45); }
+/* Hover preview: a muted loop fades in over the still. */
+.media video.preview { opacity: 0; transition: opacity 0.25s; z-index: 0; }
+.media video.preview.phone { z-index: 1; }
+.media video.preview.on { opacity: 1; }
+/* why a corner chip, not a centre play button: a centred button sat on the key art (the
+   character in Harmony, the phone in Guess In 10). The chip says "there's a video, this long"
+   and leaves the art alone; the whole tile is the click target. */
+.media[data-youtube] { cursor: pointer; }
+.watch {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2;
+  font: 500 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 6px 8px 6px 7px; border: 0; border-radius: 3px; cursor: pointer;
+  background: rgb(0 0 0 / 0.6); color: #fff; backdrop-filter: blur(4px);
+  transition: background 0.15s;
+}
+.watch::before { content: "\25B6"; margin-right: 6px; font-size: 9px; }
+.card:hover .watch, .watch:focus-visible { background: var(--accent); }
+/* Locked slot: fills a world's last row and points at the contact section. */
+.card.locked .media { --tint: var(--raised); border: 1px dashed var(--line); color: var(--ink-3); font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.card.locked h3 { color: var(--ink-2); }
+
+/* ---------- Game sheet ---------- */
+#sheet { width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--ink); overflow: auto; }
+#sheet::backdrop { background: rgb(0 0 0 / 0.72); backdrop-filter: blur(3px); }
+#sheet .sheet-in { padding: 24px; display: grid; gap: 24px; }
+/* why sized from --r: a 9:16 phone clip at full width would be taller than the screen, so the
+   player's width comes from the height it may use. */
+#sheet .sheet-player { width: min(100%, calc(68vh * var(--r, 1.7778))); aspect-ratio: var(--r, 1.7778); justify-self: center; background: #000; border-radius: 6px; overflow: hidden; }
+#sheet .sheet-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+#sheet.portrait .sheet-in { grid-template-columns: auto 1fr; align-items: start; }
+#sheet.portrait .sheet-player { width: calc(min(78vh, 720px) * var(--r)); }
+#sheet .sheet-body h3 { color: var(--ink); font: 700 30px/1.15 var(--display); margin: 0 0 6px; letter-spacing: -0.02em; }
+#sheet .sheet-body .lvl { margin-top: 0; }
+#sheet .sheet-close { position: sticky; float: right; top: 10px; margin: 10px 10px 0 0; z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--raised); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+@media (max-width: 760px) {
+  #sheet.portrait .sheet-in { grid-template-columns: 1fr; }
+  #sheet.portrait .sheet-player { width: min(100%, calc(60vh * var(--r))); }
+  #sheet .sheet-in { padding: 16px; }
+}
+
 .badge {
   position: absolute; top: 10px; left: 10px; z-index: 1;
   font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
@@ -189,16 +234,13 @@ section > .wrap > .intro { color: var(--ink-2); max-width: 40em; margin: 0 0 36p
 .world-head > .mono:first-child { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
 .world-head h3 { font: 700 clamp(22px, 2.6vw, 30px)/1.1 var(--display); margin: 0; letter-spacing: -0.02em; }
 .world-head .muted { margin-left: auto; }
-/* why flex-grow instead of a fixed grid: a world's last row stretches to fill, so five or
-   four cards never leave a hole, whatever the count. */
-.grid { display: flex; flex-wrap: wrap; gap: 36px 24px; }
-.card { position: relative; flex: 1 1 calc((100% - 48px) / 3); min-width: 260px; }
-.grid.four .card { flex-basis: calc((100% - 72px) / 4); min-width: 220px; }
-.card.wide { flex-basis: 100% !important; display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: center; }
+/* why a real grid, not flex-grow: a stretched last row made wide, short tiles that cropped
+   16:9 footage badly. Every tile is now the same 16:9 size; a world's spare slot is filled by
+   a locked tile in the HTML. The min() caps it at three columns, with no breakpoints. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 48px) / 3)), 1fr)); gap: 36px 24px; }
+.card { position: relative; min-width: 0; }
+.card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: center; }
 .card.wide .media { font-size: clamp(28px, 4vw, 52px); }
-/* why a fixed height, not 16:9: a stretched last-row card would otherwise get a taller tile
-   than the cards above it and look like the headline. Footage is cropped by object-fit. */
-.card:not(.wide) .media { aspect-ratio: auto; height: clamp(170px, 15vw, 200px); }
 .card .lvl { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0 4px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
 .card.wide .lvl { margin-top: 0; }
 .card h3 { font: 700 21px/1.2 var(--display); margin: 0 0 4px; letter-spacing: -0.01em; }
@@ -312,7 +354,6 @@ footer a { color: var(--ink-2); }
   .bar nav.open { display: flex; }
   .bar nav a { padding: 14px 0; font-size: 14px; border-top: 1px solid var(--line); }
   .card.wide, .row, .pillars { grid-template-columns: 1fr; }
-  .card, .grid.four .card { flex-basis: 100%; min-width: 0; }
   .world-head .muted { margin-left: 0; }
   .card.wide h3 { font-size: 26px; }
   /* why the tall top pad: it is the open band where the agent and the flag move on phones. */
@@ -357,7 +398,9 @@ footer a { color: var(--ink-2); }
   .hero .wrap > :nth-child(3) { animation-delay: 0.14s; }
   .hero .wrap > :nth-child(4) { animation-delay: 0.21s; }
   .hero .wrap > :nth-child(5) { animation-delay: 0.28s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  /* why no opacity in the entrance: LCP waits for the text to be visible, so a fade from 0
+     pushed it past 2.5 s. A slide alone still reads as motion and paints on frame one. */
+  @keyframes rise { from { transform: translateY(16px); } }
 
   .card { animation: pop 0.3s var(--ease); }
   @keyframes pop { from { opacity: 0; transform: scale(0.98); } }

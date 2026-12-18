@@ -14,18 +14,23 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 <meta property="og:title" content="Bhuvaneshwaran M — Senior Game Developer">
 <meta property="og:description" content="Eight years shipping mobile, WebGL and Fortnite (UEFN) games. Unity, C#, UEFN and Verse.">
 <meta property="og:url" content="https://bhuvaneshportfolio-eight.vercel.app/">
+<!-- If a custom domain is added, change it here, in og:url, og:image and the JSON-LD below. -->
+<link rel="canonical" href="https://bhuvaneshportfolio-eight.vercel.app/">
 <!-- why an absolute URL: LinkedIn, WhatsApp and Slack ignore relative og:image paths. The
-     card is media/og.png (1200x630), rendered from the hero scene; re-render if the stats change. -->
-<meta property="og:image" content="https://bhuvaneshportfolio-eight.vercel.app/media/og.png">
+     card is media/og.jpg (1200x630), rendered from the hero scene; re-render if the stats change. -->
+<meta property="og:image" content="https://bhuvaneshportfolio-eight.vercel.app/media/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Bhuvaneshwaran M, senior game developer: 8+ years, 300K+ downloads, 20+ games shipped">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23e08a4a'%3EBM%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- why self-hosted fonts and not Google Fonts: one origin, no third-party wait before the
+     name can paint, and no visitor data sent to Google. Latin subset only (about 117 KB for all three). -->
+<link rel="preload" href="fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <!-- Vercel Web Analytics -->
 <script>
@@ -37,6 +42,25 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
+<!-- Tells Google this page, LinkedIn and GitHub are one person, for searches on the name. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Bhuvaneshwaran M",
+  "alternateName": "Bhuvanesh",
+  "jobTitle": "Senior Game Developer",
+  "url": "https://bhuvaneshportfolio-eight.vercel.app/",
+  "image": "https://bhuvaneshportfolio-eight.vercel.app/media/og.jpg",
+  "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
+  "knowsAbout": ["Unity", "C#", "Unreal Editor for Fortnite", "Verse", "Game development", "WebGL", "Multiplayer", "Mobile games"],
+  "sameAs": [
+    "https://linkedin.com/in/bhuvaneshwaran-m-765885b3",
+    "https://github.com/uv-i",
+    "https://uv-i.vercel.app/"
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -99,15 +123,18 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
   <div class="filters" role="group" aria-label="Filter games by platform">
     <button type="button" data-filter="all" aria-pressed="true">All</button>
     <button type="button" data-filter="uefn" aria-pressed="false">UEFN<sup>6</sup></button>
-    <button type="button" data-filter="mobile" aria-pressed="false">Mobile<sup>5</sup></button>
+    <button type="button" data-filter="mobile" aria-pressed="false">Mobile<sup>6</sup></button>
     <button type="button" data-filter="webgl" aria-pressed="false">WebGL<sup>10+</sup></button>
   </div>
 
-  <!-- CLIPS: each card's .media div takes ONE of these.
-       data-youtube="<video id>"       thumbnail with a play button; the player loads on click.
-       data-clip="media/<name>.mp4"    a short muted loop that plays while on screen. Keep it
-                                       small (720p, no audio, under ~3 MB): it lives in plain git.
-       <img src="media/<name>.webp" alt="">  a still key-art image, placed inside the div.
+  <!-- CLIPS: a card's .media div takes:
+       <img src="media/<name>.webp" alt="">   the still (class="phone" for portrait shots).
+       data-youtube="<video id>"              clicking the tile opens the game sheet with this video.
+       data-len="4:52"                         length shown on the corner chip.
+       data-preview="media/<name>.mp4"         5 s muted loop shown on hover. Cut it from the
+                                               original: 640px wide (400px tall if portrait), crf 30,
+                                               no audio, under ~250 KB.
+       data-ratio="0.5625"                     only for portrait (9:16) videos.
        A slot with none of them shows the game's name as a title card on its --tint. -->
   <!-- Every fact comes from the resume; the resume's percentage claims are left out on purpose.
        why one "world" per platform, each led by a large card: a recruiter hiring for mobile
@@ -181,12 +208,19 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
         <p>The inventory, a Collection Book that tracks each player's progress live, the in-island transactions and every screen of the UI.</p>
         <ul class="tags"><li>No longer live</li></ul>
       </article>
+
+      <article class="card locked">
+        <a class="media" href="#contact">Locked</a>
+        <div class="lvl mono"><span>Lvl 1-7</span><span>Next</span></div>
+        <h3>Your island</h3>
+        <p>Unlocks at your studio. <a href="#contact">Press start</a>.</p>
+      </article>
     </div>
   </div>
 
   <div class="world" data-platform="mobile">
     <div class="world-head"><span class="mono">World 2</span><h3>Mobile · Unity</h3><span class="mono muted">Android and iOS · three titles past 100,000 downloads · Hornbillfx</span></div>
-    <div class="grid four">
+    <div class="grid">
       <article class="card wide">
         <div class="media" style="--tint:#8a2b2b"><span class="badge">Unity · iOS · Android</span>Makkalin Mudhalvar<img src="media/makkalin.webp" alt="" width="360" height="640" loading="lazy" decoding="async" class="phone"></div>
         <div>
@@ -209,7 +243,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
       </article>
 
       <article class="card">
-        <div class="media" style="--tint:#b3541e"><span class="badge">Unity · Firebase</span>Guess In 10<img src="media/guess-in-10.webp" alt="" width="296" height="640" loading="lazy" decoding="async" class="phone"></div>
+        <div class="media" style="--tint:#b3541e" data-youtube="vu9Pp7upYeo" data-preview="media/guess-in-10.mp4" data-len="4:52" data-ratio="0.5625"><span class="badge">Unity · Firebase</span>Guess In 10<img src="media/guess-in-10.webp" alt="" width="296" height="640" loading="lazy" decoding="async" class="phone"></div>
         <div class="lvl mono"><span>Lvl 2-3</span><span>2018–now</span></div>
         <h3>Guess In 10</h3>
         <div class="mono meta">Unity, Firebase, Play Billing</div>
@@ -218,19 +252,35 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
       </article>
 
       <article class="card">
-        <div class="media" style="--tint:#2f6b3a"><span class="badge">Unity · AR</span>GrameenGuru<img src="media/grameen-guru.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="media" style="--tint:#3f5a2a" data-youtube="IqlS6iGr1wQ" data-preview="media/harmony.mp4" data-len="0:40"><span class="badge">Unity · Android</span>Harmony<img src="media/harmony.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
         <div class="lvl mono"><span>Lvl 2-4 · Lead</span><span>2023–25</span></div>
+        <h3>Harmony: Heroes of Elephantia</h3>
+        <div class="mono meta">Lead · Unity, Android · for the Cincinnati Zoo</div>
+        <p>Minesweeper-style dungeon puzzler made with the Cincinnati Zoo. Each dungeon teaches why the elephants of Northeast India need protecting.</p>
+        <ul class="tags"><li>International client</li><li>Conservation</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#2f6b3a" data-youtube="Su36oe8dOrk" data-preview="media/grameen-guru.mp4" data-len="7:28"><span class="badge">Unity · AR</span>GrameenGuru<img src="media/grameen-guru.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="lvl mono"><span>Lvl 2-5 · Lead</span><span>2023–25</span></div>
         <h3>GrameenGuru</h3>
         <div class="mono meta">Lead · Unity, mobile AR</div>
         <p>AR app teaching ATMs, AePS and UPI in local dialects. Lessons launch from printed markers, with an offline 3D fallback.</p>
       </article>
 
       <article class="card">
-        <div class="media" style="--tint:#3d3f8a"><span class="badge">Unity · PvP</span>Trivia Boxing</div>
-        <div class="lvl mono"><span>Lvl 2-5</span><span>Unreleased</span></div>
-        <h3>Multiplayer Trivia Boxing</h3>
+        <div class="media" style="--tint:#3d3f8a" data-youtube="v8J5J3a4txc" data-preview="media/krakit.mp4" data-len="4:54" data-ratio="0.5625"><span class="badge">Unity · PvP</span>Krakit<img src="media/krakit.webp" alt="" width="350" height="640" loading="lazy" decoding="async" class="phone"></div>
+        <div class="lvl mono"><span>Lvl 2-6</span><span>Unreleased</span></div>
+        <h3>Krakit</h3>
         <div class="mono meta">Unity, Firebase · real-time PvP</div>
         <p>Two-player quiz fights: damage scales with answer accuracy and speed. Friends match by phone number through Firebase OTP.</p>
+      </article>
+
+      <article class="card locked">
+        <a class="media" href="#contact">Locked</a>
+        <div class="lvl mono"><span>Lvl 2-7</span><span>Next</span></div>
+        <h3>Your game</h3>
+        <p>Unlocks at your studio. <a href="#contact">Press start</a>.</p>
       </article>
     </div>
   </div>
@@ -247,9 +297,36 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
           <h3>Instant-play games for messaging and shopping apps</h3>
           <div class="mono meta">Unity, WebGL, brotli</div>
           <p>In an app's browser view, download size decides whether anyone plays, so every build fights for megabytes.</p>
-          <p>Four of them by name: Ludo for Hike Messenger, and Endless Runner, Merge 3 and Sort Shelf for Shopsy.</p>
+          <p>Among them: Ludo for Hike Messenger, and Endless Runner, Merge 3 and Sort Shelf for Shopsy. Three I led at Hornbillfx are below.</p>
           <ul class="tags"><li class="stat">10+ titles</li><li class="stat">Runner build 34.9 → 18.0 MB</li></ul>
         </div>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#2a4a6b" data-youtube="cFntgXX4osU" data-preview="media/interview-demo.mp4" data-len="2:34"><span class="badge">Unity · WebGL</span>Interview Demo<img src="media/interview-demo.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="lvl mono"><span>Lvl 3-2 · Lead</span><span>2023–25</span></div>
+        <h3>Interview Demo</h3>
+        <div class="mono meta">Lead · Unity, WebGL, CMS backend</div>
+        <p>A virtual job interview in the browser. Questions and content come from a content delivery backend, so they change without a new build.</p>
+        <ul class="tags"><li>Backend-driven</li><li>Serious app</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#5a3f8a" data-youtube="a4jKgNM9kGc" data-preview="media/homework-adventure.mp4" data-len="4:52"><span class="badge">Unity · WebGL</span>Homework Adventure<img src="media/homework-adventure.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="lvl mono"><span>Lvl 3-3 · Lead</span><span>2023–25</span></div>
+        <h3>Homework Adventure</h3>
+        <div class="mono meta">Lead · Unity, WebGL · isometric</div>
+        <p>Isometric school world for grades 1–5. Homework becomes quests: kids explore, solve problems and complete lessons as they play.</p>
+        <ul class="tags"><li>Education</li><li>Grades 1–5</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="media" style="--tint:#6b4a24" data-youtube="9LbHxVvWpP0" data-preview="media/hbx-world.mp4" data-len="2:50"><span class="badge">Unity · WebGL</span>HBX World<img src="media/hbx-world.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="lvl mono"><span>Lvl 3-4 · Lead</span><span>2023–25</span></div>
+        <h3>HBX World</h3>
+        <div class="mono meta">Lead · Unity, WebGL</div>
+        <p>Browser-playable 3D world demo, built to run in WebGL without an install.</p>
+        <ul class="tags"><li>Demo</li></ul>
       </article>
     </div>
   </div>
@@ -384,6 +461,12 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 </section>
 
 </main>
+
+<!-- Game sheet: one template for every card with a video. The script fills it from the card. -->
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <button class="sheet-close" type="button" aria-label="Close">&times;</button>
+  <div class="sheet-in"><div class="sheet-player"></div><div class="sheet-body card"></div></div>
+</dialog>
 
 <footer class="wrap mono">
   <span>© 2026 Bhuvaneshwaran M · hand-written HTML, CSS and JS: no framework, no build step</span>
@@ -648,60 +731,131 @@ new IntersectionObserver(function (entries) {
 }).observe(document.querySelector('.hero h1'));
 
 // Island codes copy on click; the label flips to "Copied" for a moment.
-document.querySelectorAll('[data-copy]').forEach(function (b) {
-  b.addEventListener('click', function () {
-    navigator.clipboard.writeText(b.dataset.copy).then(function () {
-      var t = b.textContent; b.textContent = 'Copied ✓';
-      setTimeout(function () { b.textContent = t; }, 1200);
-    });
+// why delegated: the game sheet clones card text, and clones carry no listeners.
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-copy]');
+  if (!b) return;
+  navigator.clipboard.writeText(b.dataset.copy).then(function () {
+    var t = b.textContent; b.textContent = 'Copied ✓';
+    setTimeout(function () { b.textContent = t; }, 1200);
   });
 });
 
-// Clips. why play-on-screen instead of hover: phones have no hover, and nothing plays off
-// screen. why the reel differs: it has sound and a length, so it gets controls and never
-// starts by itself.
-var onScreen = new IntersectionObserver(function (entries) {
-  entries.forEach(function (e) {
-    if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause();
-  });
-}, { threshold: 0.6 });
-function mountClip(slot) {
-  var reel = slot.classList.contains('reel');
-  var v = document.createElement('video');
-  v.src = slot.dataset.clip;
-  if (slot.dataset.poster) v.poster = slot.dataset.poster;
-  v.playsInline = true;
-  v.muted = !reel; v.loop = !reel;
-  v.controls = reel || still;
-  v.preload = reel ? 'none' : 'metadata';
-  v.setAttribute('aria-label', reel ? 'Gameplay reel' : 'Gameplay clip');
-  // A missing or broken file removes the video, so the title card shows again.
-  v.addEventListener('error', function () { onScreen.unobserve(v); v.remove(); });
-  slot.appendChild(v);
-  if (!reel && !still) onScreen.observe(v);
-}
-document.querySelectorAll('[data-clip]').forEach(mountClip);
+var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// YouTube slots. why a thumbnail first instead of the embed: each YouTube player is a
-// heavy page of its own. why youtube-nocookie: no tracking cookies until the visitor plays.
-function mountYouTube(slot) {
-  var id = slot.dataset.youtube;
-  if (!/^[\w-]{11}$/.test(id)) return;
-  var play = document.createElement('button');
-  play.type = 'button'; play.className = 'play';
-  play.setAttribute('aria-label', 'Play video');
-  play.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
-  play.addEventListener('click', function () {
-    var frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-    frame.title = 'Gameplay video';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen = true;
-    play.replaceWith(frame);
-  });
-  slot.appendChild(play);
+// Reel clip (data-clip on the reel slot): sound and controls, never starts by itself.
+document.querySelectorAll('[data-clip]').forEach(function (slot) {
+  var v = document.createElement('video');
+  v.src = slot.dataset.clip; v.controls = true; v.playsInline = true; v.preload = 'none';
+  if (slot.dataset.poster) v.poster = slot.dataset.poster;
+  v.setAttribute('aria-label', 'Gameplay reel');
+  v.addEventListener('error', function () { v.remove(); });
+  slot.appendChild(v);
+});
+
+// The reel's YouTube slot plays in place: it is page-wide, so it is big enough already.
+// why youtube-nocookie: no tracking cookies until the visitor plays.
+function ytFrame(id) {
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+  f.title = 'Gameplay video';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  return f;
 }
-document.querySelectorAll('[data-youtube]').forEach(mountYouTube);
+document.querySelectorAll('.reel[data-youtube]').forEach(function (slot) {
+  if (!/^[\w-]{11}$/.test(slot.dataset.youtube)) return;
+  var play = document.createElement('button');
+  play.type = 'button'; play.className = 'play'; play.setAttribute('aria-label', 'Play reel');
+  play.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + slot.dataset.youtube + '/hqdefault.jpg)';
+  play.addEventListener('click', function () { play.replaceWith(ytFrame(slot.dataset.youtube)); });
+  slot.appendChild(play);
+});
+
+// ---------- Hover previews ----------
+// why hover-only, with a delay: on a mouse, 250 ms of resting means interest, so sweeping
+// across the grid starts nothing. Touch screens have no hover, so they get the still and a
+// tap opens the sheet. Reduced motion and data saver get stills only.
+var canPreview = matchMedia('(hover: hover) and (pointer: fine)').matches && !calm &&
+  !(navigator.connection && navigator.connection.saveData);
+var playing = null;
+function stopPreview() {
+  if (!playing) return;
+  playing.classList.remove('on'); playing.pause(); playing = null;
+}
+function startPreview(slot) {
+  var v = slot.querySelector('video.preview');
+  if (!v) {
+    v = document.createElement('video');
+    v.className = 'preview' + (slot.dataset.ratio ? ' phone' : '');
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+    v.setAttribute('aria-hidden', 'true');
+    v.src = slot.dataset.preview;
+    v.addEventListener('error', function () { v.remove(); });
+    slot.appendChild(v);
+  }
+  if (playing && playing !== v) stopPreview();  // one at a time
+  playing = v;
+  v.play().then(function () { if (playing === v) v.classList.add('on'); }).catch(function () {});
+}
+
+// ---------- Game sheet ----------
+// why one <dialog> for every card: the template is shared, the content comes from the card,
+// so a card's text is written once. The dialog gives Esc, focus trapping and a backdrop for free.
+var sheet = document.getElementById('sheet');
+var player = sheet.querySelector('.sheet-player');
+var body = sheet.querySelector('.sheet-body');
+function slug(card) {
+  return 'game-' + card.querySelector('h3').textContent.toLowerCase().replace(/\[.*?\]/g, '').trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function openSheet(card, fromHash) {
+  var slot = card.querySelector('.media');
+  stopPreview();
+  var r = parseFloat(slot.dataset.ratio) || 16 / 9;
+  sheet.style.setProperty('--r', r);
+  sheet.classList.toggle('portrait', r < 1);
+  player.replaceChildren(ytFrame(slot.dataset.youtube));
+  var copy = card.cloneNode(true);
+  copy.querySelector('.media').remove();
+  copy.querySelector('h3').id = 'sheet-title';
+  // A wide card keeps its text in one wrapper div; a small card has it at the top level.
+  var text = card.classList.contains('wide') ? copy.querySelector(':scope > div') : copy;
+  body.replaceChildren.apply(body, Array.from(text.childNodes));
+  // why a history entry: the hash makes each game linkable from an application, and the
+  // phone's back button closes the sheet instead of leaving the page.
+  if (!fromHash) history.pushState({ sheet: 1 }, '', '#' + slug(card));
+  sheet.showModal();
+}
+sheet.addEventListener('close', function () {
+  player.replaceChildren();  // stops the video
+  if (history.state && history.state.sheet) history.back();
+  else if (location.hash.indexOf('#game-') === 0) history.replaceState(null, '', location.pathname);
+});
+sheet.querySelector('.sheet-close').addEventListener('click', function () { sheet.close(); });
+sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });  // backdrop
+addEventListener('popstate', function () { if (sheet.open && location.hash.indexOf('#game-') !== 0) sheet.close(); });
+
+var videoCards = [];
+document.querySelectorAll('.card .media[data-youtube]').forEach(function (slot) {
+  if (!/^[\w-]{11}$/.test(slot.dataset.youtube)) return;
+  var card = slot.closest('.card');
+  videoCards.push(card);
+  var chip = document.createElement('button');
+  chip.type = 'button'; chip.className = 'watch';
+  chip.textContent = slot.dataset.len || 'Watch';
+  chip.setAttribute('aria-label', 'Watch ' + card.querySelector('h3').textContent + ' gameplay' + (slot.dataset.len ? ', ' + slot.dataset.len : ''));
+  slot.appendChild(chip);
+  slot.addEventListener('click', function () { openSheet(card); });  // chip clicks bubble here
+  if (canPreview && slot.dataset.preview) {
+    var t;
+    card.addEventListener('pointerenter', function () { t = setTimeout(function () { startPreview(slot); }, 250); });
+    card.addEventListener('pointerleave', function () { clearTimeout(t); if (playing && slot.contains(playing)) stopPreview(); });
+    chip.addEventListener('focus', function () { startPreview(slot); });
+    chip.addEventListener('blur', stopPreview);
+  }
+});
+// A shared link (#game-krakit) opens that game's sheet on arrival.
+videoCards.forEach(function (card) { if (location.hash === '#' + slug(card)) openSheet(card, true); });
 
 // Phone menu: the burger opens the section links; picking a link closes it again.
 var menu = document.getElementById('menu'), nav = document.getElementById('nav');

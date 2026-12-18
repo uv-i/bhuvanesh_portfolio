@@ -80,22 +80,22 @@ section, .hero { scroll-margin-top: 72px; }
 .btn.small { padding: 8px 12px; font-size: 12px; }
 
 /* ---------- Hero ---------- */
-/* why a canvas field and not a video or 3D scene: it shows real-time code on a page that
-   still weighs tens of KB, and footage can replace it later without changing the layout. */
+/* why a hand-drawn canvas scene and not a video: it shows real-time code on a page that
+   still weighs tens of KB. The scene itself is in the script at the bottom of index.html. */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* Fades the field out under the text so the name never fights the dots. */
+/* Soft vignette; the grid itself already keeps clear of the text cells. */
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, var(--ground) 0%, color-mix(in srgb, var(--ground) 55%, transparent) 40%, transparent 70%),
-              linear-gradient(0deg, var(--ground) 0%, transparent 30%);
+  background: linear-gradient(90deg, var(--ground) 0%, color-mix(in srgb, var(--ground) 60%, transparent) 38%, transparent 62%),
+              linear-gradient(0deg, var(--ground) 0%, transparent 18%);
 }
 .hero .wrap {
   position: relative; z-index: 1; min-height: min(86vh, 820px);
   display: flex; flex-direction: column; justify-content: flex-end; padding-block: 96px 48px;
-  pointer-events: none; /* the canvas under it still gets the cursor */
+  pointer-events: none; /* empty space passes the cursor to the grid */
 }
-.hero .wrap a, .hero .wrap button { pointer-events: auto; }
+.hero .role, .hero h1, .hero .lede, .hero .cta > *, .hero .facts > * { pointer-events: auto; } /* text stays selectable */
 .hero .role { color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.12em; }
 .caret { display: inline-block; width: 0.6em; height: 1.05em; vertical-align: -0.15em; background: currentColor; margin-left: 4px; }
 .hero h1 {
@@ -150,7 +150,12 @@ section, .hero { scroll-margin-top: 72px; }
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6v12l10-6z' fill='%23fff'/%3E%3C/svg%3E") center / 28px no-repeat;
 }
 /* A loaded clip hides the title card text behind it. */
-.media:has(video, .play, iframe) { color: transparent; }
+.media:has(video, .play, iframe, img) { color: transparent; }
+/* Store screenshots are portrait: shown whole, as a phone on the game's own colour, instead of
+   cropped to a landscape slice that cuts the UI in half. */
+/* why absolute with a % height: the tile has a definite height, so 84% always fits; an in-flow
+   image sized against the grid row overflowed and was cut off. */
+.media img.phone { inset: 8% auto auto 50%; transform: translateX(-50%); width: auto; height: 84%; z-index: 0; object-fit: contain; border-radius: 12px; box-shadow: 0 12px 30px rgb(0 0 0 / 0.45); }
 .badge {
   position: absolute; top: 10px; left: 10px; z-index: 1;
   font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
@@ -310,7 +315,8 @@ footer a { color: var(--ink-2); }
   .card, .grid.four .card { flex-basis: 100%; min-width: 0; }
   .world-head .muted { margin-left: 0; }
   .card.wide h3 { font-size: 26px; }
-  .hero .wrap { min-height: 0; padding-block: 72px 36px; }
+  /* why the tall top pad: it is the open band where the agent and the flag move on phones. */
+  .hero .wrap { min-height: 0; padding-block: 190px 36px; }
   .hero::after { background: linear-gradient(0deg, var(--ground) 10%, color-mix(in srgb, var(--ground) 55%, transparent) 100%); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts li:nth-child(3) { padding-left: 0; border-left: 0; }

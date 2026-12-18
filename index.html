@@ -14,7 +14,13 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 <meta property="og:title" content="Bhuvaneshwaran M — Senior Game Developer">
 <meta property="og:description" content="Eight years shipping mobile, WebGL and Fortnite (UEFN) games. Unity, C#, UEFN and Verse.">
 <meta property="og:url" content="https://bhuvaneshportfolio-eight.vercel.app/">
-<!-- og:image: add an absolute URL to a 1200x630 image once one exists in media/. -->
+<!-- why an absolute URL: LinkedIn, WhatsApp and Slack ignore relative og:image paths. The
+     card is media/og.png (1200x630), rendered from the hero scene; re-render if the stats change. -->
+<meta property="og:image" content="https://bhuvaneshportfolio-eight.vercel.app/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bhuvaneshwaran M, senior game developer: 8+ years, 300K+ downloads, 20+ games shipped">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23e08a4a'%3EBM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,30 +117,36 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
     <div class="world-head"><span class="mono">World 1</span><h3>UEFN · Fortnite</h3><span class="mono muted">6 islands · Verse, Scene Graph · Visceral Technology</span></div>
     <div class="grid">
       <article class="card wide">
-        <div class="media" style="--tint:#3b2a6b"><span class="badge">UEFN</span>YouTube Tycoon</div>
+        <div class="media" style="--tint:#3b2a6b"><span class="badge">UEFN</span>YouTube Tycoon<img src="media/youtube-tycoon.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
         <div>
           <div class="lvl mono"><span>Lvl 1-1 · Featured</span><span>2025–26</span></div>
           <h3>YouTube Tycoon [Gamer Edition]</h3>
           <div class="mono meta">UEFN developer · Verse, Scene Graph</div>
           <p>I built the real-time leaderboard, and the shop with Battle Pass and VIP code redemption.</p>
           <p>Behind them, the economy: sponsorship deals, buffs and in-island transactions.</p>
-          <!-- Add the player count here once you have the number: it is why this card leads. -->
+          <!-- Lifetime numbers from fortnite.gg, read 2026-12-18. why lifetime only: live counts
+               (players right now, last 24 h) fall as an island ages and would undersell it. -->
+          <ul class="tags"><li class="stat">13.3M minutes played</li><li class="stat">23.4K favorites</li><li class="stat">87.5% liked</li><li class="stat">732 peak players</li><li class="stat">48 versions</li></ul>
           <ul class="tags"><li>Leaderboard</li><li>Battle Pass</li><li>Economy</li><li>Island <button class="code" type="button" data-copy="5872-1683-6309">5872-1683-6309</button></li></ul>
         </div>
       </article>
 
+      <!-- Order after the featured card: lifetime minutes played on fortnite.gg (2026-12-18).
+           Beast Collection is no longer live, so it stays last. -->
       <article class="card">
-        <div class="media" style="--tint:#7a3a1e"><span class="badge">UEFN · Solo</span>Break The Egg</div>
-        <div class="lvl mono"><span>Lvl 1-2</span><span>2026</span></div>
-        <h3>Break The Egg [Tycoon]</h3>
-        <div class="mono meta">Solo developer · Verse, Scene Graph</div>
-        <p>Four-player egg-hatching tycoon, built alone: architecture, design and release. One config file generates the Verse code.</p>
-        <ul class="tags"><li class="stat">6 versions in 4 weeks</li><li><button class="code" type="button" data-copy="9101-4167-9416">9101-4167-9416</button></li></ul>
+        <div class="media" style="--tint:#8a6a1e"><span class="badge">UEFN · Live island</span>Guess Who<img src="media/guess-who.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="lvl mono"><span>Lvl 1-2</span><span>2025–26</span></div>
+        <h3>Guess Who Board Game</h3>
+        <div class="mono meta">UEFN developer · Verse</div>
+        <p>A live island with a big audience. I added the random character pick and a best-of-five mode, about five more minutes per game.</p>
+        <!-- why "a live island" wording and no peak-players figure: the island launched Dec 2024,
+             before I joined, and its peak was then. The totals are the island's, not mine alone. -->
+        <ul class="tags"><li class="stat">40.9M min played</li><li class="stat">106K favorites</li><li><button class="code" type="button" data-copy="7387-6907-3174">7387-6907-3174</button></li></ul>
       </article>
 
       <article class="card">
-        <div class="media" style="--tint:#6b2f4a"><span class="badge">UEFN</span>Ultimate Restaurant Simulator</div>
-        <div class="lvl mono"><span>Lvl 1-3</span><span>2025</span></div>
+        <div class="media" style="--tint:#6b2f4a"><span class="badge">UEFN</span>Ultimate Restaurant Simulator<img src="media/restaurant-sim.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="lvl mono"><span>Lvl 1-3</span><span>2026</span></div>
         <h3>Ultimate Restaurant Simulator</h3>
         <div class="mono meta">UEFN developer · Verse</div>
         <p>Core gameplay, in-island transactions and UI. I created its save format, which survives updates; the studio now starts new islands from it.</p>
@@ -142,27 +154,27 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
       </article>
 
       <article class="card">
-        <div class="media" style="--tint:#8a6a1e"><span class="badge">UEFN</span>Guess Who</div>
-        <div class="lvl mono"><span>Lvl 1-4</span><span>2025</span></div>
-        <h3>Guess Who Board Game</h3>
-        <div class="mono meta">UEFN developer · Verse</div>
-        <p>The guess-the-character board game as a Fortnite island. I built the random character pick and a best-of-five mode.</p>
-        <ul class="tags"><li><button class="code" type="button" data-copy="7387-6907-3174">7387-6907-3174</button></li></ul>
-      </article>
-
-      <article class="card">
-        <div class="media" style="--tint:#2f5f6b"><span class="badge">UEFN</span>Skate Trickz Escape</div>
-        <div class="lvl mono"><span>Lvl 1-5</span><span>2025</span></div>
+        <div class="media" style="--tint:#2f5f6b"><span class="badge">UEFN</span>Skate Trickz Escape<img src="media/skate-trickz.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="lvl mono"><span>Lvl 1-4</span><span>2026</span></div>
         <h3>Skate Trickz Escape</h3>
         <div class="mono meta">UEFN developer · Verse</div>
         <p>Parkour and racing on a skateboard. Custom player animations through UEFN's retargeting, plus the gameplay mechanics and transactions.</p>
         <ul class="tags"><li><button class="code" type="button" data-copy="2586-5018-3251">2586-5018-3251</button></li></ul>
       </article>
 
+      <article class="card">
+        <div class="media" style="--tint:#7a3a1e"><span class="badge">UEFN · Solo</span>Break The Egg<img src="media/break-the-egg.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+        <div class="lvl mono"><span>Lvl 1-5</span><span>2026</span></div>
+        <h3>Break The Egg [Tycoon]</h3>
+        <div class="mono meta">Solo developer · Verse, Scene Graph</div>
+        <p>Four-player egg-hatching tycoon, built alone: architecture, design and release. One config file generates the Verse code.</p>
+        <ul class="tags"><li class="stat">6 versions in 4 weeks</li><li><button class="code" type="button" data-copy="9101-4167-9416">9101-4167-9416</button></li></ul>
+      </article>
+
       <!-- why: no island code here. The island is unpublished, so a code would lead nowhere;
            the card stays because the work is real. -->
       <article class="card">
-        <div class="media" style="--tint:#1f5a4a"><span class="badge">UEFN</span>Beast Collection Tycoon</div>
+        <div class="media" style="--tint:#1f5a4a"><span class="badge">UEFN</span>Beast Collection Tycoon<!-- AI-upscaled 2x from a 256x144 thumbnail: swap in the original key art if found --><img src="media/beast-collection.webp" alt="" width="512" height="288" loading="lazy" decoding="async"></div>
         <div class="lvl mono"><span>Lvl 1-6</span><span>2025</span></div>
         <h3>Beast Collection Tycoon</h3>
         <div class="mono meta">UEFN developer · Verse, Scene Graph</div>
@@ -176,7 +188,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
     <div class="world-head"><span class="mono">World 2</span><h3>Mobile · Unity</h3><span class="mono muted">Android and iOS · three titles past 100,000 downloads · Hornbillfx</span></div>
     <div class="grid four">
       <article class="card wide">
-        <div class="media" style="--tint:#8a2b2b"><span class="badge">Unity · iOS · Android</span>Makkalin Mudhalvar</div>
+        <div class="media" style="--tint:#8a2b2b"><span class="badge">Unity · iOS · Android</span>Makkalin Mudhalvar<img src="media/makkalin.webp" alt="" width="360" height="640" loading="lazy" decoding="async" class="phone"></div>
         <div>
           <div class="lvl mono"><span>Lvl 2-1 · Featured · Lead</span><span>2023–25</span></div>
           <h3>Makkalin Mudhalvar</h3>
@@ -197,7 +209,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
       </article>
 
       <article class="card">
-        <div class="media" style="--tint:#b3541e"><span class="badge">Unity · Firebase</span>Guess In 10</div>
+        <div class="media" style="--tint:#b3541e"><span class="badge">Unity · Firebase</span>Guess In 10<img src="media/guess-in-10.webp" alt="" width="296" height="640" loading="lazy" decoding="async" class="phone"></div>
         <div class="lvl mono"><span>Lvl 2-3</span><span>2018–now</span></div>
         <h3>Guess In 10</h3>
         <div class="mono meta">Unity, Firebase, Play Billing</div>
@@ -206,7 +218,7 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
       </article>
 
       <article class="card">
-        <div class="media" style="--tint:#2f6b3a"><span class="badge">Unity · AR</span>GrameenGuru</div>
+        <div class="media" style="--tint:#2f6b3a"><span class="badge">Unity · AR</span>GrameenGuru<img src="media/grameen-guru.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
         <div class="lvl mono"><span>Lvl 2-4 · Lead</span><span>2023–25</span></div>
         <h3>GrameenGuru</h3>
         <div class="mono meta">Lead · Unity, mobile AR</div>
@@ -395,54 +407,192 @@ try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') 
 <script>
 var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- Hero field ----------
-// A grid of points that breathes slowly and parts around the cursor. why 2D canvas, not
-// WebGL: ~1,500 rects a frame is nothing for canvas, and it needs no shader fallback path.
+// ---------- Hero pathfinder ----------
+// A* on a grid, drawn as it thinks: the search front spreads, the route appears, the agent
+// walks it to the flag. Walls shift while it walks and it re-plans. Click a cell to drop or
+// clear a wall in its way. why A* and not a canned animation: it is real gameplay-AI code
+// running live, which is the claim this page makes. why the flag: the route to the next role.
 (function () {
   var cv = document.getElementById('field'), cx = cv.getContext('2d');
-  var W, H, dpr, pts = [], mx = -1e4, my = -1e4, run = false, t0 = performance.now(), col = {};
-  var GAP = 26, R = 150;
+  var CELL = 30, W, H, C, R, RMAX, wall, txt, seen, open, g, came, path = [], col = {};
+  var agent = { c: 0, r: 0, x: 0, y: 0, i: 0 }, goal = { c: 0, r: 0 }, trail = [];
+  var state = 'search', stateT = 0, hover = -1, run = false, t0 = performance.now(), last = t0, nextDrop = 0;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function colours() {
     var cs = getComputedStyle(document.documentElement);
-    col.dot = cs.getPropertyValue('--ink-3').trim();
+    col.ink = cs.getPropertyValue('--ink-3').trim();
     col.hot = cs.getPropertyValue('--accent').trim();
+    col.cool = cs.getPropertyValue('--accent-2').trim();
+  }
+  function idx(c, r) { return r * C + c; }
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a)); }
+  // Agent and flag live in the band above the role line, right of centre: never under the name.
+  function pickFree(c0, c1) {
+    for (var k = 0; k < 200; k++) { var c = rnd(c0, c1), r = rnd(1, RMAX); if (!wall[idx(c, r)] && !txt[idx(c, r)]) return { c: c, r: r }; }
+    return { c: c1 - 1, r: 1 };
+  }
+  function scatter() {
+    for (var i = 0; i < wall.length; i++) wall[i] = Math.random() < 0.13 ? 1 : 0;
+    // A few straight wall runs, so it reads as a level layout, not noise.
+    for (var n = 0; n < Math.round(C * R / 140); n++) {
+      var c = rnd(0, C), r = rnd(0, R), horiz = Math.random() < 0.5, len = rnd(3, 8);
+      for (var j = 0; j < len; j++) { var cc = c + (horiz ? j : 0), rr = r + (horiz ? 0 : j); if (cc < C && rr < R) wall[idx(cc, rr)] = 1; }
+    }
+  }
+  function mask() {
+    txt = new Uint8Array(C * R);
+    // why mask the text instead of fading it with the overlay: a fade that suits 1440 px still
+    // shows walls through the name at 540 px. Cells under the text are off the board entirely.
+    var cb = cv.getBoundingClientRect();
+    // Ink boxes, not block boxes: a block h1 spans the full width, its letters do not.
+    document.querySelectorAll('.hero .role, .hero h1, .hero .lede, .hero .cta > *, .hero .facts > *').forEach(function (el) {
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var e = el.matches('.cta > *, .facts > *') ? el.getBoundingClientRect() : rg.getBoundingClientRect(), pad = 10;
+      var c0 = Math.max(0, Math.floor((e.left - cb.left - pad) / CELL)), c1 = Math.min(C - 1, Math.floor((e.right - cb.left + pad) / CELL));
+      var r0 = Math.max(0, Math.floor((e.top - cb.top - pad) / CELL)), r1 = Math.min(R - 1, Math.floor((e.bottom - cb.top + pad) / CELL));
+      for (var r = r0; r <= r1; r++) for (var c = c0; c <= c1; c++) txt[idx(c, r)] = 1;
+    });
   }
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    var dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    pts = [];
-    for (var y = GAP / 2; y < H; y += GAP) for (var x = GAP / 2; x < W; x += GAP) pts.push(x, y);
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    CELL = W < 760 ? 24 : 30;
+    C = Math.ceil(W / CELL); R = Math.ceil(H / CELL);
+    var rt = document.querySelector('.hero .role').getBoundingClientRect().top - cv.getBoundingClientRect().top;
+    RMAX = Math.max(3, Math.floor((rt - 12) / CELL));
+    wall = new Uint8Array(C * R); seen = new Float32Array(C * R);
+    mask();
+    scatter();
+    var s = pickFree(Math.floor(C * 0.5), Math.floor(C * 0.7));
+    agent.c = s.c; agent.r = s.r; agent.x = s.c; agent.y = s.r; trail = [];
+    newGoal();
+  }
+  function newGoal() {
+    var gl;
+    for (var k = 0; k < 30; k++) { gl = pickFree(Math.floor(C * 0.55), C - 1); if (Math.abs(gl.c - agent.c) + Math.abs(gl.r - agent.r) > 8) break; }
+    goal.c = gl.c; goal.r = gl.r; wall[idx(goal.c, goal.r)] = 0;
+    beginSearch();
+  }
+  // Incremental A*: a few expansions per frame so the visitor can watch it search.
+  function beginSearch() {
+    g = new Float32Array(C * R).fill(Infinity); came = new Int32Array(C * R).fill(-1);
+    var s = idx(agent.c, agent.r); g[s] = 0; open = [s]; path = []; state = 'search';
+  }
+  function h(i) { return Math.abs(i % C - goal.c) + Math.abs(((i / C) | 0) - goal.r); }
+  function step(now) {
+    for (var n = 0; n < 14 && open.length; n++) {
+      var bi = 0;
+      for (var k = 1; k < open.length; k++) if (g[open[k]] + h(open[k]) < g[open[bi]] + h(open[bi])) bi = k;
+      var cur = open.splice(bi, 1)[0];
+      seen[cur] = now;
+      if (cur === idx(goal.c, goal.r)) {
+        for (var p = cur; p !== -1; p = came[p]) path.unshift(p);
+        agent.i = 0; state = 'walk'; return;
+      }
+      var c = cur % C, r = (cur / C) | 0, nb = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (var d = 0; d < 4; d++) {
+        var nc = c + nb[d][0], nr = r + nb[d][1];
+        if (nc < 0 || nr < 0 || nc >= C || nr >= R) continue;
+        var ni = idx(nc, nr);
+        if (wall[ni] || txt[ni] || g[cur] + 1 >= g[ni]) continue;
+        g[ni] = g[cur] + 1; came[ni] = cur;
+        if (open.indexOf(ni) < 0) open.push(ni);
+      }
+    }
+    if (!open.length) { scatter(); newGoal(); } // boxed in: reshuffle the level
+  }
+  function update(now, dt) {
+    if (state === 'search') step(now);
+    else if (state === 'walk') {
+      // 7 cells a second, eased between cell centres.
+      var tgt = path[agent.i + 1];
+      if (tgt === undefined) { state = 'arrive'; stateT = now; return; }
+      var tc = tgt % C, tr = (tgt / C) | 0, sp = dt * 7;
+      var dx = tc - agent.x, dy = tr - agent.y, dist = Math.abs(dx) + Math.abs(dy);
+      if (dist <= sp) { agent.x = tc; agent.y = tr; agent.c = tc; agent.r = tr; agent.i++; }
+      else { agent.x += Math.sign(dx) * sp; agent.y += Math.sign(dy) * sp; }
+      trail.push(agent.x, agent.y); if (trail.length > 40) trail.splice(0, 2);
+      // Now and then a wall lands on the route ahead and it has to re-plan.
+      if (now > nextDrop && path.length - agent.i > 6) {
+        nextDrop = now + 2600 + Math.random() * 2400;
+        var cell = path[agent.i + 3 + rnd(0, Math.min(5, path.length - agent.i - 4))];
+        if (cell !== idx(goal.c, goal.r)) { wall[cell] = 1; beginSearch(); }
+      }
+    } else if (state === 'arrive' && now - stateT > 900) {
+      // Reached the flag: shift a slice of the level and pick the next flag.
+      for (var i = 0; i < wall.length; i++) if (Math.random() < 0.06) wall[i] = wall[i] ? 0 : (Math.random() < 0.3 ? 1 : 0);
+      wall[idx(agent.c, agent.r)] = 0; newGoal();
+    }
+  }
+  function draw(now) {
+    cx.clearRect(0, 0, W, H);
+    var i, c, r;
+    // Grid: faint cross marks at cell corners, lighter than lines.
+    cx.fillStyle = col.ink; cx.globalAlpha = 0.14;
+    for (r = 1; r < R; r++) for (c = 1; c < C; c++) if (!txt[idx(c, r)]) cx.fillRect(c * CELL - 1, r * CELL - 1, 2, 2);
+    for (i = 0; i < wall.length; i++) {
+      if (txt[i]) continue;
+      c = i % C; r = (i / C) | 0;
+      if (wall[i]) { cx.globalAlpha = 0.16; cx.fillStyle = col.ink; cx.fillRect(c * CELL + 3, r * CELL + 3, CELL - 6, CELL - 6); }
+      var age = (now - seen[i]) / 1400;
+      if (seen[i] && age < 1) { cx.globalAlpha = 0.28 * (1 - age); cx.fillStyle = col.cool; cx.fillRect(c * CELL + 2, r * CELL + 2, CELL - 4, CELL - 4); }
+    }
+    if (hover >= 0) { cx.globalAlpha = 0.6; cx.strokeStyle = col.hot; cx.lineWidth = 1; cx.strokeRect((hover % C) * CELL + 2.5, ((hover / C) | 0) * CELL + 2.5, CELL - 5, CELL - 5); }
+    var half = CELL / 2;
+    // Route ahead.
+    if (path.length) {
+      cx.globalAlpha = 0.85; cx.strokeStyle = col.hot; cx.lineWidth = 2; cx.setLineDash([4, 5]);
+      cx.beginPath(); cx.moveTo(agent.x * CELL + half, agent.y * CELL + half);
+      for (i = agent.i + 1; i < path.length; i++) cx.lineTo((path[i] % C) * CELL + half, ((path[i] / C) | 0) * CELL + half);
+      cx.stroke(); cx.setLineDash([]);
+    }
+    // Trail behind the agent.
+    for (i = 0; i < trail.length; i += 2) { cx.globalAlpha = 0.35 * i / trail.length; cx.fillStyle = col.hot; cx.fillRect(trail[i] * CELL + half - 2, trail[i + 1] * CELL + half - 2, 4, 4); }
+    // Flag, with a pulse ring.
+    var fx = goal.c * CELL + half, fy = goal.r * CELL + half, pulse = (now / 1200) % 1;
+    cx.globalAlpha = 0.6 * (1 - pulse); cx.strokeStyle = col.cool; cx.lineWidth = 1.5;
+    cx.beginPath(); cx.arc(fx, fy, 6 + pulse * 18, 0, 6.283); cx.stroke();
+    cx.globalAlpha = 1; cx.fillStyle = col.cool;
+    cx.fillRect(fx - 1, fy - 11, 2, 18);
+    cx.beginPath(); cx.moveTo(fx + 1, fy - 11); cx.lineTo(fx + 11, fy - 7); cx.lineTo(fx + 1, fy - 3); cx.fill();
+    // Agent.
+    cx.globalAlpha = 1; cx.fillStyle = col.hot; cx.shadowColor = col.hot; cx.shadowBlur = 12;
+    cx.fillRect(agent.x * CELL + half - 6, agent.y * CELL + half - 6, 12, 12);
+    cx.shadowBlur = 0; cx.globalAlpha = 1;
   }
   function frame(now) {
-    var t = (now - t0) / 1000;
-    cx.clearRect(0, 0, W, H);
-    for (var i = 0; i < pts.length; i += 2) {
-      var x = pts[i], y = pts[i + 1];
-      // Ambient: a slow diagonal wave lifts each point's size, so the field is never dead.
-      var w = 0.5 + 0.5 * Math.sin(x * 0.012 + y * 0.008 - t * 1.1);
-      var dx = x - mx, dy = y - my, d = Math.sqrt(dx * dx + dy * dy), k = 0;
-      if (d < R) { k = 1 - d / R; k *= k; x += dx / (d || 1) * k * 22; y += dy / (d || 1) * k * 22; }
-      var s = 1.4 + w * 1.4 + k * 2.6;
-      cx.globalAlpha = 0.28 + w * 0.42 + k * 0.5;
-      cx.fillStyle = k > 0.05 ? col.hot : col.dot;
-      cx.fillRect(x - s / 2, y - s / 2, s, s);
-    }
-    cx.globalAlpha = 1;
+    var dt = Math.min((now - last) / 1000, 0.05); last = now;
+    update(now, dt); draw(now);
     if (run) requestAnimationFrame(frame);
   }
-  function start() { if (!run && !still) { run = true; requestAnimationFrame(frame); } }
+  function start() { if (!run && !still) { run = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function solveStill() { var n = 0; while (state === 'search' && n++ < 400) step(t0); draw(t0 + 5000); }
   colours(); size();
-  if (still) frame(t0); // reduced motion: one static frame, no loop
-  addEventListener('resize', function () { size(); if (still) frame(t0); });
-  cv.parentElement.addEventListener('pointermove', function (e) {
-    var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+  if (document.fonts) document.fonts.ready.then(function () { size(); if (still) solveStill(); });
+  setTimeout(mask, 1000); // the hero text rises 16 px on load; measure again once it lands
+  if (still) solveStill(); // reduced motion: one frame with the route already found
+  addEventListener('resize', function () { size(); if (still) solveStill(); });
+  var host = cv.parentElement;
+  function cellAt(e) { var b = cv.getBoundingClientRect(); return idx(Math.floor((e.clientX - b.left) / CELL), Math.floor((e.clientY - b.top) / CELL)); }
+  // why decide per cell: the crosshair and hover box belong to free board cells only, not to
+  // the text (which keeps its own cursor and can be selected) and not to the masked area.
+  host.addEventListener('pointermove', function (e) {
+    var i = e.target === cv ? cellAt(e) : -1;
+    hover = i >= 0 && !txt[i] ? i : -1;
+    cv.style.cursor = hover >= 0 ? 'crosshair' : '';
   });
-  cv.parentElement.addEventListener('pointerleave', function () { mx = my = -1e4; });
-  // why stop off screen: no reason to burn a phone's battery on dots nobody can see.
+  host.addEventListener('pointerleave', function () { hover = -1; });
+  // Clicks on links and buttons pass through untouched; anywhere else toggles a wall.
+  host.addEventListener('click', function (e) {
+    var i = hover;
+    if (i < 0) return;
+    if (i === idx(agent.c, agent.r) || i === idx(goal.c, goal.r)) return;
+    wall[i] = wall[i] ? 0 : 1;
+    if (path.indexOf(i) > agent.i || !wall[i]) beginSearch();
+  });
   new IntersectionObserver(function (e) { if (e[0].isIntersecting) start(); else run = false; }).observe(cv);
-  document.addEventListener('themechange', function () { colours(); if (still) frame(t0); });
+  document.addEventListener('themechange', function () { colours(); if (still) draw(t0 + 5000); });
 })();
 
 // ---------- Stat count-up ----------

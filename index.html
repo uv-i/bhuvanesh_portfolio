@@ -29,9 +29,9 @@
     content="Bhuvaneshwaran M, senior game developer: 8+ years, 300K+ downloads, 20+ games shipped">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0c0f">
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0c0f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='15' fill='%23e08a4a'%3EBM%3C/text%3E%3C/svg%3E">
-  <!-- why self-hosted fonts and not Google Fonts: one origin, no third-party wait before the
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">  <!-- why self-hosted fonts and not Google Fonts: one origin, no third-party wait before the
      name can paint, and no visitor data sent to Google. Latin subset only (about 117 KB for all three). -->
   <link rel="preload" href="fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -74,13 +74,13 @@
      document". Putting the id on the sticky bar breaks it, because the bar is always in view. -->
   <header class="top">
     <div class="wrap bar">
-      <a class="mark" href="#top" aria-label="Bhuvaneshwaran M, top of page">B<b>/</b>M</a>
+      <a class="mark" href="#top" aria-label="Bhuvaneshwaran M, top of page"><svg class="logo go" viewBox="30 80 990 800" aria-hidden="true"><path class="ln" pathLength="1" d="M846 560 L846 630 A76 76 0 0 1 770 706 H387 L253 840 H770 A210 210 0 0 0 844.6 433.6 A160 160 0 0 0 800 120 H282 L416 254 H700 A40 40 0 0 1 700 334 H250 C205 334 185 350 170 380 L70 600 C45 660 70 730 130 740 C170 746 200 730 230 700 L320 610 C332 598 345 594 360 594 H610 C625 594 636 600 646 610 L672 636"/><path class="sp" pathLength="1" d="M846 560 L846 630 A76 76 0 0 1 770 706 H387 L253 840 H770 A210 210 0 0 0 844.6 433.6 A160 160 0 0 0 800 120 H282 L416 254 H700 A40 40 0 0 1 700 334 H250 C205 334 185 350 170 380 L70 600 C45 660 70 730 130 740 C170 746 200 730 230 700 L320 610 C332 598 345 594 360 594 H610 C625 594 636 600 646 610 L672 636"/><path class="t" d="M245 394h44v52h52v44h-52v52h-44v-52h-52v-44h52z"/><circle class="t" cx="713" cy="415" r="26"/><circle class="t" cx="769" cy="471" r="26"/><circle class="c" cx="657" cy="471" r="26"/><circle class="c" cx="713" cy="527" r="26"/></svg></a>
       <nav id="nav" aria-label="Sections">
-        <a href="#work"><span>01</span>Work</a>
-        <a href="#career"><span>02</span>Career</a>
-        <a href="#engineering"><span>03</span>Engineering</a>
-        <a href="#teaching"><span>04</span>Teaching</a>
-        <a href="#contact"><span>05</span>Contact</a>
+        <a href="#work">Work</a>
+        <a href="#career">Career</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">Contact</a>
       </nav>
       <button id="theme" class="btn quiet small" type="button"
         aria-label="Switch between dark and light theme">Theme</button>
@@ -120,10 +120,8 @@
       </div>
     </div>
 
-    <!-- REEL: upload it to YouTube (unlisted is fine), then add data-youtube="<video id>" to the
-     .media div. The id is the 11 characters after "v=" in the video's address. -->
     <div class="wrap reel-block">
-      <div class="media reel">▶ Gameplay reel · 60 s · coming soon</div>
+      <div class="media reel" data-youtube="twOvo_ROViE" data-poster="media/reel-poster.webp">▶ Gameplay reel · 45 s</div>
     </div>
 
     <section id="work">
@@ -159,7 +157,7 @@
           </div>
           <div class="grid">
             <article class="card wide">
-              <div class="media" style="--tint:#3b2a6b"><span class="badge">UEFN</span>YouTube Tycoon<img
+              <div class="media" style="--tint:#3b2a6b" data-youtube="3ksC3IW5kXU" data-preview="media/youtube-tycoon.mp4" data-len="0:24"><span class="badge">UEFN</span>YouTube Tycoon<img
                   src="media/youtube-tycoon.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div>
                 <div class="lvl mono"><span>Lvl 1-1 · Featured</span><span>2025–26</span></div>
@@ -188,7 +186,7 @@
             <!-- Order after the featured card: lifetime minutes played on fortnite.gg (2026-12-18).
            Beast Collection is no longer live, so it stays last. -->
             <article class="card">
-              <div class="media" style="--tint:#8a6a1e"><span class="badge">UEFN · Live island</span>Guess Who<img
+              <div class="media" style="--tint:#8a6a1e" data-youtube="LTyOTkJrzeU" data-preview="media/guess-who.mp4" data-len="2:54"><span class="badge">UEFN · Live island</span>Guess Who<img
                   src="media/guess-who.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div class="lvl mono"><span>Lvl 1-2</span><span>2025–26</span></div>
               <h3>Guess Who Board Game</h3>
@@ -205,7 +203,7 @@
             </article>
 
             <article class="card">
-              <div class="media" style="--tint:#6b2f4a"><span class="badge">UEFN</span>Ultimate Restaurant Simulator<img
+              <div class="media" style="--tint:#6b2f4a" data-youtube="4jLN-up4ad4" data-preview="media/restaurant.mp4" data-len="6:42"><span class="badge">UEFN</span>Ultimate Restaurant Simulator<img
                   src="media/restaurant-sim.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div class="lvl mono"><span>Lvl 1-3</span><span>2026</span></div>
               <h3>Ultimate Restaurant Simulator</h3>
@@ -219,7 +217,7 @@
             </article>
 
             <article class="card">
-              <div class="media" style="--tint:#2f5f6b"><span class="badge">UEFN</span>Skate Trickz Escape<img
+              <div class="media" style="--tint:#2f5f6b" data-youtube="qYfQx8MpADs" data-preview="media/skate.mp4" data-len="2:32"><span class="badge">UEFN</span>Skate Trickz Escape<img
                   src="media/skate-trickz.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div class="lvl mono"><span>Lvl 1-4</span><span>2026</span></div>
               <h3>Skate Trickz Escape</h3>
@@ -232,7 +230,7 @@
             </article>
 
             <article class="card">
-              <div class="media" style="--tint:#7a3a1e"><span class="badge">UEFN · Solo</span>Break The Egg<img
+              <div class="media" style="--tint:#7a3a1e" data-youtube="y-kKN8Ozy4g" data-preview="media/break-the-egg.mp4" data-len="4:01"><span class="badge">UEFN · Solo</span>Break The Egg<img
                   src="media/break-the-egg.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div class="lvl mono"><span>Lvl 1-5</span><span>2026</span></div>
               <h3>Break The Egg [Tycoon]</h3>
@@ -278,7 +276,7 @@
           </div>
           <div class="grid">
             <article class="card wide">
-              <div class="media" style="--tint:#8a2b2b"><span class="badge">Unity · iOS · Android</span>Makkalin
+              <div class="media" style="--tint:#8a2b2b; --art:url(media/makkalin.webp)" data-youtube="KRy2pu9woNI" data-preview="media/makkalin.mp4" data-len="3:47" data-ratio="0.5625"><span class="badge">Unity · iOS · Android</span>Makkalin
                 Mudhalvar<img src="media/makkalin.webp" alt="" width="360" height="640" loading="lazy" decoding="async"
                   class="phone"></div>
               <div>
@@ -297,7 +295,7 @@
             </article>
 
             <article class="card">
-              <div class="media" style="--tint:#6b3f8f"><span class="badge">Unity · Firebase</span>Fairside Stories
+              <div class="media" style="--tint:#6b3f8f" data-youtube="hs6MuWzVEC0" data-preview="media/fairside.mp4" data-len="2:00"><span class="badge">Unity · Firebase</span>Fairside Stories<img src="media/fairside.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
               </div>
               <div class="lvl mono"><span>Lvl 2-2</span><span>2018–23</span></div>
               <h3>Fairside Stories</h3>
@@ -311,18 +309,19 @@
             </article>
 
             <article class="card">
-              <div class="media" style="--tint:#b3541e" data-youtube="vu9Pp7upYeo" data-preview="media/guess-in-10.mp4"
+              <div class="media" style="--tint:#b3541e; --art:url(media/guess-in-10.webp)" data-youtube="vu9Pp7upYeo" data-preview="media/guess-in-10.mp4"
                 data-len="4:52" data-ratio="0.5625"><span class="badge">Unity · Firebase</span>Guess In 10<img
                   src="media/guess-in-10.webp" alt="" width="296" height="640" loading="lazy" decoding="async"
                   class="phone"></div>
-              <div class="lvl mono"><span>Lvl 2-3</span><span>2018–now</span></div>
+              <div class="lvl mono"><span>Lvl 2-3</span><span>2020–now</span></div>
               <h3>Guess In 10</h3>
               <div class="mono meta">Unity, Firebase, Play Billing</div>
-              <p>Family trivia card game. Cloud-delivered decks go live without an app update; Play Billing purchases
-                unlock them. I still maintain it on both stores for Skillmatics, its owner.</p>
+              <p>Family trivia card game I built solo at Hornbillfx in 2020, then ran in live ops with my team until 2024.
+                Cloud-delivered decks go live without an app update; Play Billing purchases unlock them. Since Hornbillfx
+                closed, I maintain it on both stores for Skillmatics.</p>
               <ul class="tags">
                 <li class="stat">100,000+ downloads</li>
-                <li>Freelance upkeep</li>
+                <li>Solo build to live ops</li>
               </ul>
             </article>
 
@@ -353,7 +352,7 @@
             </article>
 
             <article class="card">
-              <div class="media" style="--tint:#3d3f8a" data-youtube="v8J5J3a4txc" data-preview="media/krakit.mp4"
+              <div class="media" style="--tint:#3d3f8a; --art:url(media/krakit.webp)" data-youtube="v8J5J3a4txc" data-preview="media/krakit.mp4"
                 data-len="4:54" data-ratio="0.5625"><span class="badge">Unity · PvP</span>Krakit<img
                   src="media/krakit.webp" alt="" width="350" height="640" loading="lazy" decoding="async" class="phone">
               </div>
@@ -381,7 +380,7 @@
             <!-- why the count is bigger than the names: four titles are named, the rest stay off the
            page by choice. Keep the resume's WebGL count in step with this card. -->
             <article class="card wide">
-              <div class="media" style="--tint:#24507a"><span class="badge">Unity · WebGL</span>10+ browser games</div>
+              <div class="media" style="--tint:#24507a" data-youtube="crDxUVoT4Og" data-preview="media/webgl-games.mp4" data-len="3:28"><span class="badge">Unity · WebGL</span>10+ browser games<img src="media/webgl-games.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div>
                 <div class="lvl mono"><span>Lvl 3-1 · Featured</span><span>Hike · Shopsy · more</span></div>
                 <h3>Instant-play games for messaging and shopping apps</h3>
@@ -483,7 +482,7 @@
             <div class="ver"><b>v1.0</b><span class="mono muted">Feb 2018 – Aug 2023 · Hornbillfx</span></div>
             <h3>Unity Developer</h3>
             <ul>
-              <li class="add">Shipped Fairside Stories and Guess In 10, each past 100,000 downloads.</li>
+              <li class="add">Built Guess In 10 solo and shipped Fairside Stories; both passed 100,000 downloads.</li>
               <li class="add">Firebase auth, remote config, live content and Play Billing purchases.</li>
             </ul>
           </li>
@@ -603,7 +602,7 @@
     </section>
 
     <section id="contact" class="contact">
-      <div class="wrap">
+      <div class="wrap contact-grid"><div>
         <span class="eyebrow mono">05 / Press start</span>
         <h2>Open to senior game developer roles<span class="caret" aria-hidden="true"></span></h2>
         <p class="intro">Open to roles anywhere in India, remote or on-site. Based in Chennai.</p>
@@ -612,6 +611,8 @@
           <a class="btn quiet" href="https://linkedin.com/in/bhuvaneshwaran-m-765885b3">LinkedIn</a>
           <a class="btn quiet" href="resume.pdf">Resume (PDF)</a>
         </div>
+      </div>
+      <svg class="logo big" viewBox="30 80 990 800" aria-hidden="true"><path class="ln" pathLength="1" d="M846 560 L846 630 A76 76 0 0 1 770 706 H387 L253 840 H770 A210 210 0 0 0 844.6 433.6 A160 160 0 0 0 800 120 H282 L416 254 H700 A40 40 0 0 1 700 334 H250 C205 334 185 350 170 380 L70 600 C45 660 70 730 130 740 C170 746 200 730 230 700 L320 610 C332 598 345 594 360 594 H610 C625 594 636 600 646 610 L672 636"/><path class="sp" pathLength="1" d="M846 560 L846 630 A76 76 0 0 1 770 706 H387 L253 840 H770 A210 210 0 0 0 844.6 433.6 A160 160 0 0 0 800 120 H282 L416 254 H700 A40 40 0 0 1 700 334 H250 C205 334 185 350 170 380 L70 600 C45 660 70 730 130 740 C170 746 200 730 230 700 L320 610 C332 598 345 594 360 594 H610 C625 594 636 600 646 610 L672 636"/><path class="t" d="M245 394h44v52h52v44h-52v52h-44v-52h-52v-44h52z"/><circle class="t" cx="713" cy="415" r="26"/><circle class="t" cx="769" cy="471" r="26"/><circle class="c" cx="657" cy="471" r="26"/><circle class="c" cx="713" cy="527" r="26"/></svg>
       </div>
     </section>
 
@@ -627,7 +628,7 @@
   </dialog>
 
   <footer class="wrap mono">
-    <span>© 2026 Bhuvaneshwaran M · hand-written HTML, CSS and JS: no framework, no build step</span>
+    <span>© 2026 Bhuvaneshwaran M<span class="sep"> · </span><span class="how">hand-written HTML, CSS and JS: no framework, no build step</span></span>
     <span><a href="https://github.com/uv-i/bhuvanesh_portfolio">source</a> · v2.0.0</span>
   </footer>
 
@@ -927,7 +928,8 @@
       if (!/^[\w-]{11}$/.test(slot.dataset.youtube)) return;
       var play = document.createElement('button');
       play.type = 'button'; play.className = 'play'; play.setAttribute('aria-label', 'Play reel');
-      play.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + slot.dataset.youtube + '/hqdefault.jpg)';
+      // why a local poster: YouTube's auto thumbnail is the reel's end card.
+      play.style.backgroundImage = 'url(' + (slot.dataset.poster || 'https://i.ytimg.com/vi/' + slot.dataset.youtube + '/hqdefault.jpg') + ')';
       play.addEventListener('click', function () { play.replaceWith(ytFrame(slot.dataset.youtube)); });
       slot.appendChild(play);
     });
@@ -1018,6 +1020,17 @@
     videoCards.forEach(function (card) { if (location.hash === '#' + slug(card)) openSheet(card, true); });
 
     // Phone menu: the burger opens the section links; picking a link closes it again.
+    // Logo finale: the single line draws itself when the contact section scrolls in.
+    (function () {
+      var big = document.querySelector('.logo.big');
+      if (!big || !window.IntersectionObserver) return;
+      big.classList.add('wait');
+      var io = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { big.classList.replace('wait', 'go'); io.disconnect(); }
+      }, { threshold: 0.5 });
+      io.observe(big);
+    })();
+
     var menu = document.getElementById('menu'), nav = document.getElementById('nav');
     function setMenu(open) {
       nav.classList.toggle('open', open);

@@ -56,6 +56,7 @@ a { color: inherit; }
 /* Opaque on purpose: page text scrolls under the bar and must not show through. */
 .top { position: sticky; top: 0; z-index: 10; background: var(--ground); border-bottom: 1px solid var(--line); }
 section, .hero { scroll-margin-top: 72px; }
+section:focus { outline: none; } /* sections take focus after a nav jump; they are not controls */
 .btn.burger { display: none; padding: 10px 12px; line-height: 0; }
 .bar { display: flex; align-items: center; gap: 24px; padding-block: 12px; }
 .bar .mark { margin-right: auto; display: block; line-height: 0; }
@@ -75,6 +76,7 @@ section, .hero { scroll-margin-top: 72px; }
 .bar nav { display: flex; gap: 22px; }
 .bar nav a { text-decoration: none; color: var(--ink-2); font: 400 13px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
 .bar nav a:hover { color: var(--ink); }
+.bar nav a[aria-current] { color: var(--accent-2); } /* the section the root's agent is in */
 /* Scroll progress, drawn like an XP bar under the top bar. why CSS scroll timeline, not a
    scroll listener: zero JS, runs off the main thread; browsers without it simply show none. */
 .xp { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
@@ -162,9 +164,15 @@ section, .hero { scroll-margin-top: 72px; }
   transform: translate(-50%, -50%); border-radius: 50%;
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6v12l10-6z' fill='%23fff'/%3E%3C/svg%3E") center / 28px no-repeat;
 }
-/* Reel: the button sits exactly on Fairside's own play button in the poster mosaic (centre tile),
-   so the two read as one. why % sizes: the poster scales with the slot, so the button must too. */
-.reel .play::after { left: 49.06%; top: 55.7%; width: 6.6%; height: auto; aspect-ratio: 1; background-size: 44%; }
+/* Reel: a labelled button in the centre. why words, not a bare icon: the old round button sat on
+   Fairside's own play button in the poster and visitors did not see the reel was playable. */
+.reel .play::after {
+  content: "\25B6\00A0\00A0Play showreel \00B7 45 s \00B7 with sound"; width: auto; height: auto; border-radius: 4px; padding: 14px 20px;
+  background: var(--accent); color: var(--on-accent); white-space: nowrap;
+  font: 500 clamp(12px, 1.6vw, 15px) var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+}
+/* While the muted loop runs the poster steps aside, so the footage shows behind the button. */
+.reel.live .play { background: none !important; }
 @media (prefers-reduced-motion: no-preference) {
   .reel .play::after { animation: cta-pulse 2s ease-out infinite; }
   .reel .play:hover::after { animation: none; }
@@ -195,14 +203,11 @@ section, .hero { scroll-margin-top: 72px; }
   position: absolute; right: 10px; bottom: 10px; z-index: 2;
   font: 500 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
   padding: 6px 8px 6px 7px; border: 0; border-radius: 3px; cursor: pointer;
-  background: rgb(0 0 0 / 0.6); color: #fff; backdrop-filter: blur(4px);
-  transition: background 0.15s;
+  background: var(--accent); color: var(--on-accent);
+  transition: filter 0.15s;
 }
 .watch::before { content: "\25B6"; margin-right: 6px; font-size: 9px; }
-.card:hover .watch, .watch:focus-visible { background: var(--accent); }
-/* Locked slot: fills a world's last row and points at the contact section. */
-.card.locked .media { --tint: var(--raised); border: 1px dashed var(--line); color: var(--ink-3); font: 500 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
-.card.locked h3 { color: var(--ink-2); }
+.card:hover .watch, .watch:focus-visible { filter: brightness(1.15); }
 
 /* ---------- Game sheet ---------- */
 #sheet { width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--ink); overflow: auto; }
@@ -240,28 +245,7 @@ section { padding: 88px 0; border-top: 1px solid var(--line); }
 section > .wrap > h2 { font: 700 clamp(32px, 5vw, 56px)/1.02 var(--display); letter-spacing: -0.03em; margin: 0 0 12px; }
 section > .wrap > .intro { color: var(--ink-2); max-width: 40em; margin: 0 0 36px; }
 
-/* ---------- Level select ---------- */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
-.filters button {
-  font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 8px 12px; border-radius: 4px; cursor: pointer;
-  background: none; color: var(--ink-2); border: 1px solid var(--line);
-}
-.filters button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
-.filters button sup { color: var(--ink-3); margin-left: 5px; font-size: 10px; }
-.filters button[aria-pressed="true"] sup { color: inherit; opacity: 0.6; }
-
-/* One world per platform. */
-.world + .world { margin-top: 72px; }
-.world[hidden] { display: none; }
-.world-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
-.world-head > .mono:first-child { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
-.world-head h3 { font: 700 clamp(22px, 2.6vw, 30px)/1.1 var(--display); margin: 0; letter-spacing: -0.02em; }
-.world-head .muted { margin-left: auto; }
-/* why a real grid, not flex-grow: a stretched last row made wide, short tiles that cropped
-   16:9 footage badly. Every tile is now the same 16:9 size; a world's spare slot is filled by
-   a locked tile in the HTML. The min() caps it at three columns, with no breakpoints. */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 48px) / 3)), 1fr)); gap: 36px 24px; }
+/* ---------- Game cards ---------- */
 .card { position: relative; min-width: 0; }
 .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: center; }
 .card.wide .media { font-size: clamp(28px, 4vw, 52px); }
@@ -279,28 +263,6 @@ section > .wrap > .intro { color: var(--ink-2); max-width: 40em; margin: 0 0 36p
   color: var(--ink); padding: 2px 6px; cursor: pointer; font: 400 12px var(--mono);
 }
 .code:hover { border-color: var(--accent); color: var(--accent); }
-
-/* ---------- Patch notes ---------- */
-.log { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
-.log > li { position: relative; padding: 0 0 44px 32px; }
-.log > li::before {
-  content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px;
-  background: var(--ground); border: 2px solid var(--accent); transform: rotate(45deg);
-}
-.log > li.next::before { border-color: var(--accent-2); background: var(--accent-2); }
-.log .ver { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
-.log .ver b { font: 700 13px var(--mono); color: var(--on-accent); background: var(--accent); padding: 3px 7px; border-radius: 3px; }
-.log .next .ver b { background: var(--accent-2); color: var(--ground); }
-/* Pre-release: quieter than the shipped versions, so the eye still lands on 2018 onward. */
-.log .pre .ver b { background: transparent; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); }
-.log .pre h3 { font-size: 20px; color: var(--ink-2); }
-.log > li.pre { padding-bottom: 0; }
-.log h3 { font: 700 26px/1.15 var(--display); margin: 10px 0 10px; letter-spacing: -0.01em; }
-.log ul { margin: 0; padding: 0; list-style: none; color: var(--ink-2); max-width: 46em; }
-.log ul li { padding-left: 22px; position: relative; margin: 4px 0; }
-.log ul li::before { position: absolute; left: 0; font: 500 13px/1.75 var(--mono); }
-.log ul li.add::before { content: "+"; color: var(--accent-2); }
-.log ul li.up::before { content: "↑"; color: var(--accent); }
 
 /* ---------- Workflow: terminal + loadout ---------- */
 .split { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; }
@@ -322,8 +284,7 @@ section > .wrap > .intro { color: var(--ink-2); max-width: 40em; margin: 0 0 36p
 /* Engineering pillars */
 .pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 64px; }
 .pillar { background: var(--ground); padding: 28px 28px 30px; }
-.pillar > .mono { color: var(--accent); }
-.pillar h3 { font: 700 22px/1.2 var(--display); margin: 10px 0 10px; letter-spacing: -0.01em; }
+.pillar h3 { font: 700 22px/1.2 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
 .pillar p { margin: 0; color: var(--ink-2); font-size: 16px; }
 .sub { font: 700 20px var(--display); margin: 0 0 6px; }
 .sub-intro { color: var(--ink-2); margin: 0 0 18px; font-size: 16px; max-width: 34em; }
@@ -392,7 +353,6 @@ footer a { color: var(--ink-2); }
   .bar nav.open { display: flex; }
   .bar nav a { padding: 14px 0; font-size: 14px; border-top: 1px solid var(--line); }
   .card.wide, .row, .pillars { grid-template-columns: 1fr; }
-  .world-head .muted { margin-left: 0; }
   .card.wide h3 { font-size: 26px; }
   /* why the tall top pad: it is the open band where the agent and the flag move on phones. */
   .hero .wrap { min-height: 0; padding-block: 190px 36px; }
@@ -410,7 +370,7 @@ footer a { color: var(--ink-2); }
   .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
   .btn:active { transform: translateY(1px) scale(0.98); }
   .btn.quiet:hover { border-color: var(--ink-3); }
-  .bar nav a, .row a, footer a, .filters button { transition: color 0.15s var(--ease), background-color 0.15s var(--ease), border-color 0.15s var(--ease); }
+  .bar nav a, .row a, footer a { transition: color 0.15s var(--ease), background-color 0.15s var(--ease), border-color 0.15s var(--ease); }
 
   /* Level-select hover: the tile lifts, the reticle snaps in, the title takes the accent. */
   .card .media { transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
@@ -475,8 +435,85 @@ footer a { color: var(--ink-2); }
 @media print {
   :root { --ground: #fff; --raised: #f2f2f2; --raised-2: #eee; --ink: #000; --ink-2: #222; --ink-3: #555; --line: #ccc; --accent: #2b4bff; --accent-2: #0b7f72; }
   .top { position: static; }
-  .bar nav, #theme, .burger, .reel-block, .totop, .hud, .hero canvas, .filters, .xp { display: none; }
+  .bar nav, #theme, .burger, .reel-block, .totop, .hud, .hero canvas, .xp, #root, #marks { display: none; }
   .hero::after { display: none; }
   .hero .wrap { min-height: 0; }
   section { break-inside: avoid; }
 }
+
+/* ---------- Root Route: studio eras, the root overlay and the progress-bar marks ---------- */
+
+/* ---------- Eras ---------- */
+.sprout { display: inline-flex; gap: 10px; align-items: center; padding: 9px 12px; border: 1px dashed var(--accent-2); border-radius: 4px; color: var(--accent-2); text-decoration: none; }
+.sprout b { background: var(--accent-2); color: var(--ground); padding: 3px 7px; border-radius: 3px; }
+.era { margin-top: 96px; padding-top: 28px; border-top: 1px dashed var(--line); }
+.era-head { display: grid; grid-template-columns: 5fr 6fr; gap: 24px 56px; align-items: start; margin-bottom: 72px; } /* why 72px: leaves a root corridor between the heading and the first card */
+.era-head .tag { color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
+.era-head h3 { font: 700 clamp(28px, 3.6vw, 44px)/1.05 var(--display); letter-spacing: -0.025em; margin: 8px 0; }
+.era-head .role { color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; }
+.era-notes ul, .pre ul { list-style: none; margin: 8px 0 0; padding: 0; color: var(--ink-2); font: 400 15.5px/1.55 var(--body); letter-spacing: 0; }
+.era-notes li { padding-left: 20px; position: relative; margin: 4px 0; }
+.era-notes li::before { position: absolute; left: 0; font: 500 13px/1.75 var(--mono); }
+.era-notes li.add::before { content: "+"; color: var(--accent-2); }
+.era-notes li.up::before { content: "↑"; color: var(--accent); }
+.pre { margin-top: 96px; padding-top: 24px; border-top: 1px dashed var(--line); color: var(--ink-3); max-width: 46em; }
+.pre b { box-shadow: inset 0 0 0 1px var(--line); padding: 3px 7px; border-radius: 3px; margin-right: 8px; }
+
+/* Featured cards: an authored stagger, not a grid. why wide gaps: they are the corridors the
+   root is routed through, so each must stay at least two root cells wide. */
+.scatter { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 72px 28px; align-items: start; }
+.scatter .card.wide { display: block; }
+/* Reached by the root: the card's own "selected" reticle switches on and its frame takes the root's colour. */
+.scatter .card .media { transition: box-shadow 0.4s var(--ease); }
+.scatter .card.rooted .media { box-shadow: 0 0 0 2px var(--accent); }
+/* Headings and pillars take the same highlight; only the latest stop holds it at any moment. */
+.hero h1, section h2, .era-head h3, .pillar, .pillar h3 { transition: color 0.35s var(--ease), background-color 0.35s var(--ease); }
+.hero h1.rooted, section h2.rooted, .era-head h3.rooted, .pillar.rooted h3,
+.facts li.rooted b, h3.sub.rooted, .row.rooted h3, .strip-head.rooted span, .pre.rooted { color: var(--accent); }
+.facts b, h3.sub, .row h3, .strip-head span, .pre, .sprout, .reel { transition: color 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.sprout.rooted { border-style: solid; box-shadow: 0 0 0 1px var(--accent-2); }
+.reel.rooted { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.pillar.rooted { background: var(--raised); }
+.scatter .card.rooted .media::after { opacity: 1; }
+.scatter .card.rooted .lvl span:first-child { color: var(--accent); }
+.scatter .card.wide h3 { font-size: 26px; }
+.scatter .card.wide .lvl { margin-top: 14px; }
+
+/* The rest of an era: one row that scrolls sideways. Fixed height, so the root never re-routes. */
+.strip-head { display: flex; align-items: center; gap: 8px; margin: 72px 0 12px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+.strip-head span { margin-right: auto; }
+.strip-head button { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.strip { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding-bottom: 10px; }
+.strip .card { flex: 0 0 min(280px, 72vw); scroll-snap-align: start; }
+.strip .card h3 { font-size: 17px; }
+/* why hidden here and not removed: the game sheet clones the card, so the full text still opens on click. */
+.strip .card p, .strip .card .tags { display: none; }
+
+/* ---------- Root overlay (desktop) ---------- */
+#root { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; overflow: visible; }
+#root path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#root .ghost { stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 7; }
+#root .lit { stroke: var(--accent); }
+#root .let { stroke: var(--accent-2); stroke-width: 1.2; opacity: 0; transition: opacity 0.6s; }
+#root .stub { stroke: var(--line); stroke-width: 2; transition: stroke 0.3s; }
+#root .node { fill: var(--ground); stroke: var(--line); stroke-width: 2; transition: stroke 0.3s; }
+#root .on.let { opacity: 0.4; }
+#root .on.stub, #root .on.node { stroke: var(--accent); }
+#root .agent { fill: var(--accent-2); }
+#root .halo { fill: none; stroke: var(--accent-2); opacity: 0.45; }
+/* The end rings stay hidden until the root arrives, then pulse. */
+#root .water { fill: none; stroke: var(--accent-2); opacity: 0; transform-box: fill-box; transform-origin: center; }
+#root .water.on { opacity: 0.5; animation: water 1.8s var(--ease) infinite; }
+@keyframes water { 50% { opacity: 0.15; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { #root .water.on { animation: none; } }
+main { position: relative; }
+
+/* ---------- Rail (phones, and any width where no route exists) ---------- */
+/* Section marks on the progress bar under the header. */
+#marks { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+#marks i { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--ground); border: 2px solid var(--line); transition: border-color 0.25s var(--ease); }
+#marks i.on { border-color: var(--accent); }
+.railed #root { display: none; }
+.railed .scatter { display: block; }
+.railed .scatter .card { margin-top: 0 !important; margin-bottom: 44px; }
+.railed .era-head { grid-template-columns: 1fr; }

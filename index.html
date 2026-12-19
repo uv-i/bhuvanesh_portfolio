@@ -78,7 +78,6 @@
       <a class="mark" href="#top" aria-label="Bhuvaneshwaran M, top of page"><svg class="logo go" viewBox="30 80 990 800" aria-hidden="true"><path class="ln" pathLength="1" d="M846 560 L846 630 A76 76 0 0 1 770 706 H387 L253 840 H770 A210 210 0 0 0 844.6 433.6 A160 160 0 0 0 800 120 H282 L416 254 H700 A40 40 0 0 1 700 334 H250 C205 334 185 350 170 380 L70 600 C45 660 70 730 130 740 C170 746 200 730 230 700 L320 610 C332 598 345 594 360 594 H610 C625 594 636 600 646 610 L672 636"/><path class="sp" pathLength="1" d="M846 560 L846 630 A76 76 0 0 1 770 706 H387 L253 840 H770 A210 210 0 0 0 844.6 433.6 A160 160 0 0 0 800 120 H282 L416 254 H700 A40 40 0 0 1 700 334 H250 C205 334 185 350 170 380 L70 600 C45 660 70 730 130 740 C170 746 200 730 230 700 L320 610 C332 598 345 594 360 594 H610 C625 594 636 600 646 610 L672 636"/><path class="t" d="M245 394h44v52h52v44h-52v52h-44v-52h-52v-44h52z"/><circle class="t" cx="713" cy="415" r="26"/><circle class="t" cx="769" cy="471" r="26"/><circle class="c" cx="657" cy="471" r="26"/><circle class="c" cx="713" cy="527" r="26"/></svg></a>
       <nav id="nav" aria-label="Sections">
         <a href="#work">Work</a>
-        <a href="#career">Career</a>
         <a href="#engineering">Engineering</a>
         <a href="#teaching">Teaching</a>
         <a href="#contact">Contact</a>
@@ -122,23 +121,15 @@
     </div>
 
     <div class="wrap reel-block">
-      <div class="media reel" data-youtube="twOvo_ROViE" data-poster="media/reel-poster.webp">▶ Gameplay reel · 45 s</div>
+      <div class="media reel" data-youtube="twOvo_ROViE" data-poster="media/reel-poster.webp" data-preview="media/reel-preview.mp4">▶ Gameplay reel · 45 s</div>
     </div>
 
     <section id="work">
-      <div class="wrap">
-        <span class="eyebrow mono">01 / Level select</span>
-        <h2>Shipped games</h2>
-        <p class="intro">Every card says what I built, not what the team built. Island codes copy on tap: paste them
-          into Fortnite to play.</p>
-
-        <div class="filters" role="group" aria-label="Filter games by platform">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="uefn" aria-pressed="false">UEFN<sup>6</sup></button>
-          <button type="button" data-filter="mobile" aria-pressed="false">Mobile<sup>6</sup></button>
-          <button type="button" data-filter="webgl" aria-pressed="false">WebGL<sup>10+</sup></button>
-        </div>
-
+  <div class="wrap">
+    <span class="eyebrow mono">01 / Changelog</span>
+    <h2>Shipped games, by studio</h2>
+    <p class="intro">Eight years, two studios, one promotion. Newest at the surface; scroll down to dig. Every card says
+      what I built, not what the team built.</p>
         <!-- CLIPS: a card's .media div takes:
        <img src="media/<name>.webp" alt="">   the still (class="phone" for portrait shots).
        data-youtube="<video id>"              clicking the tile opens the game sheet with this video.
@@ -148,16 +139,24 @@
                                                no audio, under ~250 KB.
        data-ratio="0.5625"                     only for portrait (9:16) videos.
        A slot with none of them shows the game's name as a title card on its --tint. -->
-        <!-- Every fact comes from the resume; the resume's percentage claims are left out on purpose.
-       why one "world" per platform, each led by a large card: a recruiter hiring for mobile
-       or UEFN finds their platform at a glance, and the filter hides whole worlds. -->
+    <!-- Featured cards carry their place in the stagger inline (grid-column, margin-top): the
+         offsets are authored per card, and the gaps they leave are the corridors the root uses. -->
+    <a class="sprout mono" href="#contact"><b>v4.0-next</b> 2027 · Senior Game Developer, at your studio ▸</a>
 
-        <div class="world" data-platform="uefn">
-          <div class="world-head"><span class="mono">World 1</span>
-            <h3>UEFN · Fortnite</h3><span class="mono muted">6 islands · Verse, Scene Graph · Visceral Technology</span>
-          </div>
-          <div class="grid">
-            <article class="card wide">
+  <div class="era" id="era-visceral">
+    <div class="era-head">
+      <div><span class="mono tag">World 1 · v3.0</span>
+        <h3>Visceral Technology</h3>
+        <div class="mono role">Unreal Developer (UEFN) · UEFN, Unity WebGL</div></div>
+      <div class="era-notes"><span class="mono muted">Apr 2025 – Dec 2026</span><ul>
+              <li class="add">Six Fortnite islands in Verse and Scene Graph: economies, leaderboards, Battle Pass, save
+                systems.</li>
+              <li class="add">10+ HTML (Unity WebGL) games for Hike and Shopsy.</li>
+              <li class="add">AI agents directed through MCP: level layout, builds, Verse audits, client playtests.</li>
+            </ul></div>
+    </div>
+    <div class="scatter">
+      <article style="grid-column:2 / 8;margin-top:0px" class="card wide">
               <div class="media" style="--tint:#3b2a6b" data-youtube="3ksC3IW5kXU" data-preview="media/youtube-tycoon.mp4" data-len="0:24"><span class="badge">UEFN</span>YouTube Tycoon<img
                   src="media/youtube-tycoon.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div>
@@ -183,10 +182,7 @@
                 </ul>
               </div>
             </article>
-
-            <!-- Order after the featured card: lifetime minutes played on fortnite.gg (2026-12-18).
-           Beast Collection is no longer live, so it stays last. -->
-            <article class="card">
+      <article style="grid-column:9 / 13;margin-top:140px" class="card">
               <div class="media" style="--tint:#8a6a1e" data-youtube="LTyOTkJrzeU" data-preview="media/guess-who.mp4" data-len="2:54"><span class="badge">UEFN · Live island</span>Guess Who<img
                   src="media/guess-who.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div class="lvl mono"><span>Lvl 1-2</span><span>2025–26</span></div>
@@ -202,8 +198,25 @@
                 <li><button class="code" type="button" data-copy="7387-6907-3174">7387-6907-3174</button></li>
               </ul>
             </article>
-
-            <article class="card">
+      <article style="grid-column:4 / 9;margin-top:0px" class="card wide">
+              <div class="media" style="--tint:#24507a" data-youtube="crDxUVoT4Og" data-preview="media/webgl-games.mp4" data-len="3:28"><span class="badge">Unity · WebGL</span>10+ browser games<img src="media/webgl-games.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+              <div>
+                <div class="lvl mono"><span>Lvl 3-1 · Featured</span><span>Hike · Shopsy</span></div>
+                <h3>Instant-play games for messaging and shopping apps</h3>
+                <div class="mono meta">Unity, WebGL, brotli</div>
+                <p>In an app's browser view, download size decides whether anyone plays, so every build fights for
+                  megabytes.</p>
+                <p>Among them: Ludo for Hike Messenger, and Endless Runner, Merge 3 and Sort Shelf for Shopsy.</p>
+                <ul class="tags">
+                  <li class="stat">10+ titles</li>
+                  <li class="stat">Runner build 34.9 → 18.0 MB</li>
+                </ul>
+              </div>
+            </article>
+    </div>
+  <div class="strip-head mono"><span>More from this era · 4</span>
+    <button type="button" data-dir="-1" aria-label="Previous games">‹</button><button type="button" data-dir="1" aria-label="More games">›</button></div>
+  <div class="strip"><article class="card">
               <div class="media" style="--tint:#6b2f4a" data-youtube="4jLN-up4ad4" data-preview="media/restaurant.mp4" data-len="6:42"><span class="badge">UEFN</span>Ultimate Restaurant Simulator<img
                   src="media/restaurant-sim.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div class="lvl mono"><span>Lvl 1-3</span><span>2026</span></div>
@@ -216,8 +229,7 @@
                 <li><button class="code" type="button" data-copy="2822-6601-3261">2822-6601-3261</button></li>
               </ul>
             </article>
-
-            <article class="card">
+<article class="card">
               <div class="media" style="--tint:#2f5f6b" data-youtube="qYfQx8MpADs" data-preview="media/skate.mp4" data-len="2:32"><span class="badge">UEFN</span>Skate Trickz Escape<img
                   src="media/skate-trickz.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div class="lvl mono"><span>Lvl 1-4</span><span>2026</span></div>
@@ -229,8 +241,7 @@
                 <li><button class="code" type="button" data-copy="2586-5018-3251">2586-5018-3251</button></li>
               </ul>
             </article>
-
-            <article class="card">
+<article class="card">
               <div class="media" style="--tint:#7a3a1e" data-youtube="y-kKN8Ozy4g" data-preview="media/break-the-egg.mp4" data-len="4:01"><span class="badge">UEFN · Solo</span>Break The Egg<img
                   src="media/break-the-egg.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
               <div class="lvl mono"><span>Lvl 1-5</span><span>2026</span></div>
@@ -243,10 +254,7 @@
                 <li><button class="code" type="button" data-copy="9101-4167-9416">9101-4167-9416</button></li>
               </ul>
             </article>
-
-            <!-- why: no island code here. The island is unpublished, so a code would lead nowhere;
-           the card stays because the work is real. -->
-            <article class="card">
+<article class="card">
               <div class="media" style="--tint:#1f5a4a"><span class="badge">UEFN</span>Beast Collection
                 Tycoon<!-- AI-upscaled 2x from a 256x144 thumbnail: swap in the original key art if found --><img
                   src="media/beast-collection.webp" alt="" width="512" height="288" loading="lazy" decoding="async">
@@ -259,24 +267,23 @@
               <ul class="tags">
                 <li>No longer live</li>
               </ul>
-            </article>
+            </article></div>
+  </div>
 
-            <article class="card locked">
-              <a class="media" href="#contact">Locked</a>
-              <div class="lvl mono"><span>Lvl 1-7</span><span>Next</span></div>
-              <h3>Your island</h3>
-              <p>Unlocks at your studio. <a href="#contact">Press start</a>.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="world" data-platform="mobile">
-          <div class="world-head"><span class="mono">World 2</span>
-            <h3>Mobile · Unity</h3><span class="mono muted">Android and iOS · three titles past 100,000 downloads ·
-              Hornbillfx</span>
-          </div>
-          <div class="grid">
-            <article class="card wide">
+  <div class="era" id="era-lead">
+    <div class="era-head">
+      <div><span class="mono tag">World 2 · v2.0</span>
+        <h3>Hornbillfx</h3>
+        <div class="mono role">Lead Game Developer · Unity mobile, WebGL, AR</div></div>
+      <div class="era-notes"><span class="mono muted">Sep 2023 – Apr 2025</span><ul>
+              <li class="up">Led a cross-functional team of 10+: sprints, task breakdown and the backlog in Jira.</li>
+              <li class="up">Hired and reviewed developers, set coding standards, ran code reviews and wrote design docs.</li>
+              <li class="up">Brought AI coding tools into the team; owned publishing on Google Play and the App Store.</li>
+              <li class="add">Stayed hands-on: gameplay, Firebase backends, Unity URP and Photon multiplayer.</li>
+            </ul></div>
+    </div>
+    <div class="scatter">
+      <article style="grid-column:1 / 7;margin-top:0px" class="card wide">
               <div class="media" style="--tint:#8a2b2b; --art:url(media/makkalin.webp)" data-youtube="KRy2pu9woNI" data-preview="media/makkalin.mp4" data-len="3:47" data-ratio="0.5625"><span class="badge">Unity · iOS · Android</span>Makkalin
                 Mudhalvar<img src="media/makkalin.webp" alt="" width="360" height="640" loading="lazy" decoding="async"
                   class="phone"></div>
@@ -294,22 +301,77 @@
                 </ul>
               </div>
             </article>
-
-            <article class="card">
-              <div class="media" style="--tint:#6b3f8f" data-youtube="hs6MuWzVEC0" data-preview="media/fairside.mp4" data-len="2:00"><span class="badge">Unity · Firebase</span>Fairside Stories<img src="media/fairside.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-              </div>
-              <div class="lvl mono"><span>Lvl 2-2</span><span>2018–23</span></div>
-              <h3>Fairside Stories</h3>
-              <div class="mono meta">Unity, Firebase</div>
-              <p>Choice-based story game for children, kidSAFE certified. I built the animation system and the Firebase
-                backend.</p>
+      <article style="grid-column:8 / 12;margin-top:110px" class="card">
+              <div class="media" style="--tint:#3f5a2a" data-youtube="IqlS6iGr1wQ" data-preview="media/harmony.mp4"
+                data-len="0:40"><span class="badge">Unity · Android</span>Harmony<img src="media/harmony.webp" alt=""
+                  width="960" height="540" loading="lazy" decoding="async"></div>
+              <div class="lvl mono"><span>Lvl 2-4 · Lead</span><span>2023–25</span></div>
+              <h3>Harmony: Heroes of Elephantia</h3>
+              <div class="mono meta">Lead · Unity, Android · for the Cincinnati Zoo</div>
+              <p>Minesweeper-style dungeon puzzler made with the Cincinnati Zoo. Each dungeon teaches why the elephants
+                of Northeast India need protecting.</p>
               <ul class="tags">
-                <li class="stat">100,000+ downloads</li>
-                <li>kidSAFE</li>
+                <li>International client</li>
+                <li>Conservation</li>
               </ul>
             </article>
+    </div>
+  <div class="strip-head mono"><span>More from this era · 3</span>
+    <button type="button" data-dir="-1" aria-label="Previous games">‹</button><button type="button" data-dir="1" aria-label="More games">›</button></div>
+  <div class="strip"><article class="card">
+              <div class="media" style="--tint:#2f6b3a" data-youtube="Su36oe8dOrk" data-preview="media/grameen-guru.mp4"
+                data-len="7:28"><span class="badge">Unity · AR</span>GrameenGuru<img src="media/grameen-guru.webp"
+                  alt="" width="960" height="540" loading="lazy" decoding="async"></div>
+              <div class="lvl mono"><span>Lvl 2-5 · Lead</span><span>2023–25</span></div>
+              <h3>GrameenGuru</h3>
+              <div class="mono meta">Lead · Unity, mobile AR</div>
+              <p>AR app teaching ATMs, AePS and UPI in local dialects. Lessons launch from printed markers, with an
+                offline 3D fallback.</p>
+            </article>
+<article class="card">
+              <div class="media" style="--tint:#2a4a6b" data-youtube="cFntgXX4osU"
+                data-preview="media/interview-demo.mp4" data-len="2:34"><span class="badge">Unity ·
+                  WebGL</span>Interview Demo<img src="media/interview-demo.webp" alt="" width="960" height="540"
+                  loading="lazy" decoding="async"></div>
+              <div class="lvl mono"><span>Lvl 3-2 · Lead</span><span>2023–25</span></div>
+              <h3>Interview Demo</h3>
+              <div class="mono meta">Lead · Unity, WebGL, CMS backend</div>
+              <p>A virtual job interview in the browser. Questions and content come from a content delivery backend, so
+                they change without a new build.</p>
+              <ul class="tags">
+                <li>Backend-driven</li>
+                <li>Serious app</li>
+              </ul>
+            </article>
+<article class="card">
+              <div class="media" style="--tint:#5a3f8a" data-youtube="a4jKgNM9kGc"
+                data-preview="media/homework-adventure.mp4" data-len="4:52"><span class="badge">Unity ·
+                  WebGL</span>Homework Adventure<img src="media/homework-adventure.webp" alt="" width="960" height="540"
+                  loading="lazy" decoding="async"></div>
+              <div class="lvl mono"><span>Lvl 3-3 · Lead</span><span>2023–25</span></div>
+              <h3>Homework Adventure</h3>
+              <div class="mono meta">Lead · Unity, WebGL · isometric</div>
+              <p>Isometric school world for grades 1–5. Homework becomes quests: kids explore, solve problems and
+                complete lessons as they play.</p>
+              <ul class="tags">
+                <li>Education</li>
+                <li>Grades 1–5</li>
+              </ul>
+            </article></div>
+  </div>
 
-            <article class="card">
+  <div class="era" id="era-unity">
+    <div class="era-head">
+      <div><span class="mono tag">World 3 · v1.0</span>
+        <h3>Hornbillfx</h3>
+        <div class="mono role">Unity Developer · Unity mobile, WebGL, Firebase</div></div>
+      <div class="era-notes"><span class="mono muted">Feb 2018 – Aug 2023</span><ul>
+              <li class="add">Built Guess In 10 solo and shipped Fairside Stories; both passed 100,000 downloads.</li>
+              <li class="add">Firebase auth, remote config, live content and Play Billing purchases.</li>
+            </ul></div>
+    </div>
+    <div class="scatter">
+      <article style="grid-column:2 / 6;margin-top:0px" class="card">
               <div class="media" style="--tint:#b3541e; --art:url(media/guess-in-10.webp)" data-youtube="vu9Pp7upYeo" data-preview="media/guess-in-10.mp4"
                 data-len="4:52" data-ratio="0.5625"><span class="badge">Unity · Firebase</span>Guess In 10<img
                   src="media/guess-in-10.webp" alt="" width="296" height="640" loading="lazy" decoding="async"
@@ -325,34 +387,20 @@
                 <li>Solo build to live ops</li>
               </ul>
             </article>
-
-            <article class="card">
-              <div class="media" style="--tint:#3f5a2a" data-youtube="IqlS6iGr1wQ" data-preview="media/harmony.mp4"
-                data-len="0:40"><span class="badge">Unity · Android</span>Harmony<img src="media/harmony.webp" alt=""
-                  width="960" height="540" loading="lazy" decoding="async"></div>
-              <div class="lvl mono"><span>Lvl 2-4 · Lead</span><span>2023–25</span></div>
-              <h3>Harmony: Heroes of Elephantia</h3>
-              <div class="mono meta">Lead · Unity, Android · for the Cincinnati Zoo</div>
-              <p>Minesweeper-style dungeon puzzler made with the Cincinnati Zoo. Each dungeon teaches why the elephants
-                of Northeast India need protecting.</p>
+      <article style="grid-column:7 / 11;margin-top:90px" class="card">
+              <div class="media" style="--tint:#6b3f8f" data-youtube="hs6MuWzVEC0" data-preview="media/fairside.mp4" data-len="2:00"><span class="badge">Unity · Firebase</span>Fairside Stories<img src="media/fairside.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+              </div>
+              <div class="lvl mono"><span>Lvl 2-2</span><span>2018–23</span></div>
+              <h3>Fairside Stories</h3>
+              <div class="mono meta">Unity, Firebase</div>
+              <p>Choice-based story game for children, kidSAFE certified. I built the animation system and the Firebase
+                backend.</p>
               <ul class="tags">
-                <li>International client</li>
-                <li>Conservation</li>
+                <li class="stat">100,000+ downloads</li>
+                <li>kidSAFE</li>
               </ul>
             </article>
-
-            <article class="card">
-              <div class="media" style="--tint:#2f6b3a" data-youtube="Su36oe8dOrk" data-preview="media/grameen-guru.mp4"
-                data-len="7:28"><span class="badge">Unity · AR</span>GrameenGuru<img src="media/grameen-guru.webp"
-                  alt="" width="960" height="540" loading="lazy" decoding="async"></div>
-              <div class="lvl mono"><span>Lvl 2-5 · Lead</span><span>2023–25</span></div>
-              <h3>GrameenGuru</h3>
-              <div class="mono meta">Lead · Unity, mobile AR</div>
-              <p>AR app teaching ATMs, AePS and UPI in local dialects. Lessons launch from printed markers, with an
-                offline 3D fallback.</p>
-            </article>
-
-            <article class="card">
+      <article style="grid-column:3 / 7;margin-top:0px" class="card">
               <div class="media" style="--tint:#3d3f8a; --art:url(media/krakit.webp)" data-youtube="v8J5J3a4txc" data-preview="media/krakit.mp4"
                 data-len="4:54" data-ratio="0.5625"><span class="badge">Unity · PvP</span>Krakit<img
                   src="media/krakit.webp" alt="" width="350" height="640" loading="lazy" decoding="async" class="phone">
@@ -363,171 +411,49 @@
               <p>Two-player quiz fights: damage scales with answer accuracy and speed. Friends match by phone number
                 through Firebase OTP.</p>
             </article>
-
-            <article class="card locked">
-              <a class="media" href="#contact">Locked</a>
-              <div class="lvl mono"><span>Lvl 2-7</span><span>Next</span></div>
-              <h3>Your game</h3>
-              <p>Unlocks at your studio. <a href="#contact">Press start</a>.</p>
-            </article>
-          </div>
-        </div>
-
-        <div class="world" data-platform="webgl">
-          <div class="world-head"><span class="mono">World 3</span>
-            <h3>WebGL · Unity</h3><span class="mono muted">10+ instant-play browser games</span>
-          </div>
-          <div class="grid">
-            <!-- why the count is bigger than the names: four titles are named, the rest stay off the
-           page by choice. Keep the resume's WebGL count in step with this card. -->
-            <article class="card wide">
-              <div class="media" style="--tint:#24507a" data-youtube="crDxUVoT4Og" data-preview="media/webgl-games.mp4" data-len="3:28"><span class="badge">Unity · WebGL</span>10+ browser games<img src="media/webgl-games.webp" alt="" width="960" height="540" loading="lazy" decoding="async"></div>
-              <div>
-                <div class="lvl mono"><span>Lvl 3-1 · Featured</span><span>Hike · Shopsy · more</span></div>
-                <h3>Instant-play games for messaging and shopping apps</h3>
-                <div class="mono meta">Unity, WebGL, brotli</div>
-                <p>In an app's browser view, download size decides whether anyone plays, so every build fights for
-                  megabytes.</p>
-                <p>Among them: Ludo for Hike Messenger, and Endless Runner, Merge 3 and Sort Shelf for Shopsy. Three I
-                  led at Hornbillfx are below.</p>
-                <ul class="tags">
-                  <li class="stat">10+ titles</li>
-                  <li class="stat">Runner build 34.9 → 18.0 MB</li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="card">
-              <div class="media" style="--tint:#2a4a6b" data-youtube="cFntgXX4osU"
-                data-preview="media/interview-demo.mp4" data-len="2:34"><span class="badge">Unity ·
-                  WebGL</span>Interview Demo<img src="media/interview-demo.webp" alt="" width="960" height="540"
-                  loading="lazy" decoding="async"></div>
-              <div class="lvl mono"><span>Lvl 3-2 · Lead</span><span>2023–25</span></div>
-              <h3>Interview Demo</h3>
-              <div class="mono meta">Lead · Unity, WebGL, CMS backend</div>
-              <p>A virtual job interview in the browser. Questions and content come from a content delivery backend, so
-                they change without a new build.</p>
-              <ul class="tags">
-                <li>Backend-driven</li>
-                <li>Serious app</li>
-              </ul>
-            </article>
-
-            <article class="card">
-              <div class="media" style="--tint:#5a3f8a" data-youtube="a4jKgNM9kGc"
-                data-preview="media/homework-adventure.mp4" data-len="4:52"><span class="badge">Unity ·
-                  WebGL</span>Homework Adventure<img src="media/homework-adventure.webp" alt="" width="960" height="540"
-                  loading="lazy" decoding="async"></div>
-              <div class="lvl mono"><span>Lvl 3-3 · Lead</span><span>2023–25</span></div>
-              <h3>Homework Adventure</h3>
-              <div class="mono meta">Lead · Unity, WebGL · isometric</div>
-              <p>Isometric school world for grades 1–5. Homework becomes quests: kids explore, solve problems and
-                complete lessons as they play.</p>
-              <ul class="tags">
-                <li>Education</li>
-                <li>Grades 1–5</li>
-              </ul>
-            </article>
-
-            <article class="card">
+      <article style="grid-column:8 / 12;margin-top:70px" class="card">
               <div class="media" style="--tint:#6b4a24" data-youtube="9LbHxVvWpP0" data-preview="media/hbx-world.mp4"
                 data-len="2:50"><span class="badge">Unity · WebGL</span>HBX World<img src="media/hbx-world.webp" alt=""
                   width="960" height="540" loading="lazy" decoding="async"></div>
-              <div class="lvl mono"><span>Lvl 3-4 · Lead</span><span>2023–25</span></div>
+              <div class="lvl mono"><span>Lvl 3-4</span><span>2018–23</span></div>
               <h3>HBX World</h3>
-              <div class="mono meta">Lead · Unity, WebGL</div>
+              <div class="mono meta">Unity, WebGL</div>
               <p>Browser-playable 3D world demo, built to run in WebGL without an install.</p>
               <ul class="tags">
                 <li>Demo</li>
               </ul>
             </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="career">
-      <div class="wrap">
-        <span class="eyebrow mono">02 / Patch notes</span>
-        <h2>Career changelog</h2>
-        <p class="intro">Eight years, two studios, one promotion, and every build shipped.</p>
-        <ol class="log">
-          <li class="next">
-            <div class="ver"><b>v4.0-next</b><span class="mono muted">2027 · in planning</span></div>
-            <h3>Senior Game Developer, at your studio</h3>
-            <ul>
-              <li class="add">Open to senior roles anywhere in India, remote or on-site. <a href="#contact">Get in
-                  touch</a>.</li>
-            </ul>
-          </li>
-          <li>
-            <div class="ver"><b>v3.0</b><span class="mono muted">Apr 2025 – Dec 2026 · Visceral Technology</span></div>
-            <h3>Unreal Developer (UEFN)</h3>
-            <ul>
-              <li class="add">Six Fortnite islands in Verse and Scene Graph: economies, leaderboards, Battle Pass, save
-                systems.</li>
-              <li class="add">Four Unity WebGL games for Hike and Shopsy; cut the runner's build almost in half.</li>
-              <li class="add">AI agents directed through MCP: level layout, builds, Verse audits, client playtests.</li>
-            </ul>
-          </li>
-          <li>
-            <div class="ver"><b>v2.0</b><span class="mono muted">Sep 2023 – Apr 2025 · Hornbillfx</span></div>
-            <h3>Promoted to Lead Game Developer</h3>
-            <ul>
-              <li class="up">Led a cross-functional team of 10+: sprints, task breakdown and the backlog in Jira.</li>
-              <li class="up">Hired and reviewed developers, set coding standards, ran code reviews and wrote design docs.</li>
-              <li class="up">Brought AI coding tools into the team; owned publishing on Google Play and the App Store.</li>
-              <li class="add">Stayed hands-on: gameplay, Firebase backends, Unity URP and Photon multiplayer.</li>
-            </ul>
-          </li>
-          <li>
-            <div class="ver"><b>v1.0</b><span class="mono muted">Feb 2018 – Aug 2023 · Hornbillfx</span></div>
-            <h3>Unity Developer</h3>
-            <ul>
-              <li class="add">Built Guess In 10 solo and shipped Fairside Stories; both passed 100,000 downloads.</li>
-              <li class="add">Firebase auth, remote config, live content and Play Billing purchases.</li>
-            </ul>
-          </li>
-          <!-- why one line, not six entries: it closes the 2009–2018 gap a non-games reader asks about,
-               without pushing shipped games down. Full history lives on LinkedIn. -->
-          <li class="pre">
-            <div class="ver"><b>v0.x</b><span class="mono muted">2010 – 2017 · Pre-release</span></div>
-            <h3>3D, VFX and Unity Faculty</h3>
-            <ul>
+    </div>
+  </div>
+    <div class="pre mono"><b>v0.x</b> 2010 – 2017 · 3D, VFX and Unity Faculty<ul>
               <li class="add">Taught Maya, VFX and Unity game development at MAAC, IMAGE Creative Education, AIM Multimedia
                 and Arena Animation, after two years as an IT hardware engineer.</li>
-            </ul>
-          </li>
-        </ol>
-      </div>
-    </section>
+            </ul></div>
+  </div>
+</section>
 
-    <section id="engineering">
+<section id="engineering">
       <div class="wrap">
         <span class="eyebrow mono">03 / Engineering</span>
         <h2>How I build</h2>
         <p class="intro">From architecture to store release, the code is mine. Four things I bring to every project.</p>
         <div class="pillars">
           <div class="pillar">
-            <span class="mono">01</span>
             <h3>Gameplay systems &amp; Architecture</h3>
             <p>Economies, inventories, Battle Pass, shops and live leaderboards. Data-driven frameworks where one config
               drives the build, and a save format that survives updates, now the studio's template.</p>
           </div>
           <div class="pillar">
-            <span class="mono">02</span>
             <h3>Multiplayer &amp; Backend</h3>
             <p>Real-time PvP on Photon and Colyseus. Firebase phone-OTP auth, realtime database, remote config and
               cloud-delivered content. Play Billing and IAP with entitlement checks.</p>
           </div>
           <div class="pillar">
-            <span class="mono">03</span>
             <h3>Performance &amp; Shipping</h3>
             <p>A WebGL build cut from 34.9 to 18.0 MB; mobile builds held to 94–150 MB. Releases on Google Play, the App
               Store and the Fortnite Creator Portal; six versions in four weeks.</p>
           </div>
           <div class="pillar">
-            <span class="mono">04</span>
             <h3>Leading teams</h3>
             <p>Led a cross-functional team of 10+: sprint planning, task breakdown and the backlog in Jira, while
               staying hands-on in gameplay code, animation, VFX and backends.</p>
@@ -598,16 +524,23 @@
       <div class="wrap">
         <span class="eyebrow mono">04 / Teaching</span>
         <h2>Teaching</h2>
-        <p class="intro">I teach Unity, and publish the material free.</p>
+        <p class="intro">I have taught 3D and Unity since 2012, and publish my tutorials free.</p>
         <div class="rows">
           <div class="row">
-            <h3>Infibee Technologies</h3>
-            <p>I taught Unity as a freelance trainer and wrote the tutorials for the courses.</p>
+            <h3>Infibee Technologies · 2026</h3>
+            <p>Freelance Unity trainer through 2026. I taught the courses and wrote their tutorials.</p>
           </div>
           <div class="row">
             <h3>Free tutorial series</h3>
             <p>Ember Hollow (11 chapters), Unity Fundamentals (11 chapters) and Coin Rush (10 chapters): empty project
               to playable game. <a href="https://uv-i.vercel.app/">Read them</a>.</p>
+          </div>
+          <!-- why this repeats the timeline's v0.x line: teaching reads as one story here, while the
+               timeline keeps its own entry so 2010-2018 never looks like a gap. -->
+          <div class="row">
+            <h3>Faculty · 2012–17</h3>
+            <p>Taught Maya, VFX and Unity game development at MAAC, IMAGE Creative Education, AIM Multimedia and
+              Arena Animation, before moving into production.</p>
           </div>
         </div>
       </div>
@@ -886,17 +819,6 @@
       } catch (e) { document.getElementById('lcp').textContent = 'n/a'; }
     })();
 
-    // ---------- Level-select filters ----------
-    // Each tab shows one world (or all). Counts are written in the HTML: WebGL is "10+", more
-    // than its cards, so counting cards would be wrong.
-    document.querySelectorAll('.filters button').forEach(function (b, i, btns) {
-      b.addEventListener('click', function () {
-        var f = b.dataset.filter;
-        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-        document.querySelectorAll('.world').forEach(function (w) { w.hidden = f !== 'all' && w.dataset.platform !== f; });
-      });
-    });
-
     // Back-to-top shows once the name is off screen. why watch the name instead of a scroll
     // distance: it stays right at every screen size with no number to tune.
     new IntersectionObserver(function (entries) {
@@ -915,6 +837,8 @@
     });
 
     var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var sheet = document.getElementById('sheet');  // declared early: the previews below check it
 
     // Reel clip (data-clip on the reel slot): sound and controls, never starts by itself.
     document.querySelectorAll('[data-clip]').forEach(function (slot) {
@@ -942,20 +866,45 @@
       play.type = 'button'; play.className = 'play'; play.setAttribute('aria-label', 'Play reel');
       // why a local poster: YouTube's auto thumbnail is the reel's end card.
       play.style.backgroundImage = 'url(' + (slot.dataset.poster || 'https://i.ytimg.com/vi/' + slot.dataset.youtube + '/hqdefault.jpg') + ')';
-      play.addEventListener('click', function () { play.replaceWith(ytFrame(slot.dataset.youtube)); });
+      play.addEventListener('click', function () {
+        delete slot.dataset.preview;  // the real reel takes over: no more muted loop behind it
+        stopPreview(); pickPreview();
+        play.replaceWith(ytFrame(slot.dataset.youtube));
+      });
       slot.appendChild(play);
     });
 
-    // ---------- Hover previews ----------
-    // why hover-only, with a delay: on a mouse, 250 ms of resting means interest, so sweeping
-    // across the grid starts nothing. Touch screens have no hover, so they get the still and a
-    // tap opens the sheet. Reduced motion and data saver get stills only.
-    var canPreview = matchMedia('(hover: hover) and (pointer: fine)').matches && !calm &&
-      !(navigator.connection && navigator.connection.saveData);
-    var playing = null;
+    // ---------- Previews ----------
+    // A muted loop plays by itself in the reel and in the featured card nearest the middle of
+    // the screen. why automatic: visitors did not realise the stills were videos until told to
+    // click; motion says "this plays" with no instruction, on touch screens too. One clip at
+    // a time, fetched only when its slot is in view. On a mouse, resting 250 ms on any card
+    // (strip cards included) takes over. Reduced motion and data saver get stills only.
+    var canAuto = !calm && !(navigator.connection && navigator.connection.saveData);
+    var canPreview = canAuto && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var playing = null, hovering = false, inView = new Set();
     function stopPreview() {
       if (!playing) return;
-      playing.classList.remove('on'); playing.pause(); playing = null;
+      playing.classList.remove('on'); playing.parentElement.classList.remove('live'); playing.pause(); playing = null;
+    }
+    function pickPreview() {
+      if (!canAuto || hovering || sheet.open) return;
+      var best = null, bd = Infinity;
+      inView.forEach(function (slot) {
+        if (!slot.dataset.preview) return;
+        var r = slot.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight / 2);
+        if (slot.closest('.rooted')) d = -1;  // the card the root is on wins, so highlight and motion agree
+        if (d < bd) { bd = d; best = slot; }
+      });
+      if (best) startPreview(best); else stopPreview();
+    }
+    var previewIO = canAuto && new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); });
+      pickPreview();
+    }, { threshold: 0.6 });
+    if (previewIO) {
+      document.querySelectorAll('.reel[data-preview], .scatter .media[data-preview]').forEach(function (s) { previewIO.observe(s); });
+      addEventListener('scroll', function () { if (inView.size > 1) pickPreview(); }, { passive: true });
     }
     function startPreview(slot) {
       var v = slot.querySelector('video.preview');
@@ -970,13 +919,12 @@
       }
       if (playing && playing !== v) stopPreview();  // one at a time
       playing = v;
-      v.play().then(function () { if (playing === v) v.classList.add('on'); }).catch(function () { });
+      v.play().then(function () { if (playing === v) { v.classList.add('on'); slot.classList.add('live'); } }).catch(function () { });
     }
 
     // ---------- Game sheet ----------
     // why one <dialog> for every card: the template is shared, the content comes from the card,
     // so a card's text is written once. The dialog gives Esc, focus trapping and a backdrop for free.
-    var sheet = document.getElementById('sheet');
     var player = sheet.querySelector('.sheet-player');
     var body = sheet.querySelector('.sheet-body');
     function slug(card) {
@@ -1002,6 +950,7 @@
     }
     sheet.addEventListener('close', function () {
       player.replaceChildren();  // stops the video
+      pickPreview();
       if (history.state && history.state.sheet) history.back();
       else if (location.hash.indexOf('#game-') === 0) history.replaceState(null, '', location.pathname);
     });
@@ -1016,14 +965,14 @@
       videoCards.push(card);
       var chip = document.createElement('button');
       chip.type = 'button'; chip.className = 'watch';
-      chip.textContent = slot.dataset.len || 'Watch';
+      chip.textContent = 'Play' + (slot.dataset.len ? ' · ' + slot.dataset.len : '');
       chip.setAttribute('aria-label', 'Watch ' + card.querySelector('h3').textContent + ' gameplay' + (slot.dataset.len ? ', ' + slot.dataset.len : ''));
       slot.appendChild(chip);
       slot.addEventListener('click', function () { openSheet(card); });  // chip clicks bubble here
       if (canPreview && slot.dataset.preview) {
         var t;
-        card.addEventListener('pointerenter', function () { t = setTimeout(function () { startPreview(slot); }, 250); });
-        card.addEventListener('pointerleave', function () { clearTimeout(t); if (playing && slot.contains(playing)) stopPreview(); });
+        card.addEventListener('pointerenter', function () { t = setTimeout(function () { hovering = true; startPreview(slot); }, 250); });
+        card.addEventListener('pointerleave', function () { clearTimeout(t); hovering = false; pickPreview(); if (playing && slot.contains(playing) && !inView.has(slot)) stopPreview(); });
         chip.addEventListener('focus', function () { startPreview(slot); });
         chip.addEventListener('blur', stopPreview);
       }
@@ -1032,16 +981,6 @@
     videoCards.forEach(function (card) { if (location.hash === '#' + slug(card)) openSheet(card, true); });
 
     // Phone menu: the burger opens the section links; picking a link closes it again.
-    // Logo finale: the single line draws itself when the contact section scrolls in.
-    (function () {
-      var big = document.querySelector('.logo.big');
-      if (!big || !window.IntersectionObserver) return;
-      big.classList.add('wait');
-      var io = new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) { big.classList.replace('wait', 'go'); io.disconnect(); }
-      }, { threshold: 0.5 });
-      io.observe(big);
-    })();
 
     var menu = document.getElementById('menu'), nav = document.getElementById('nav');
     function setMenu(open) {
@@ -1068,6 +1007,474 @@
       try { localStorage.setItem('theme', next); } catch (e) { }
       document.dispatchEvent(new Event('themechange'));
     });
+  </script>
+  <script>
+    // ---------- Root Route ----------
+    // The page is the grid: every text line and card is a wall, and A* routes one root from the
+    // logo down to the contact section, visiting each stop on the way (hero stats, reel, studios,
+    // featured cards, the engineering pillars, teaching).
+    // why routed, not hand-drawn: the route is solved from the real layout, so it is right at
+    // every width and can never run under text. Where no route exists (phones, tight laptops)
+    // the root is left out and the page reads as a plain column.
+    // The root is one-way: a cell it has used is a wall for every later leg, so it never doubles
+    // back along its own line and never crosses itself.
+    (function () {
+      var CELL = 26, STEP = 10, NS = 'http://www.w3.org/2000/svg';
+      var main = document.querySelector('main'), html = document.documentElement;
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var svg = document.createElementNS(NS, 'svg');
+      svg.id = 'root'; svg.setAttribute('aria-hidden', 'true'); main.appendChild(svg);
+      var marks = document.createElement('div'); marks.id = 'marks'; marks.setAttribute('aria-hidden', 'true');
+      document.querySelector('.top').appendChild(marks);
+
+      var C, R, wall, near, used, O;     // grid and the page origin it was measured from
+      var route = null;                  // {total, at[], lits[], items[], agent, halo}
+      var raf = 0, builtW = 0, builtH = 0;
+      // Intro: the header logo draws itself first (about 2.2 s), then the agent runs from the top
+      // to its resting place beside the name, and only then does the name light up.
+      // Skipped with reduced motion, or when the page loads already scrolled.
+      var introAt = calm || scrollY > 50 ? 0 : performance.now() + 2300, intro = introAt ? 0 : 1;
+      // Finale: the contact logo stays undrawn until the root first reaches the end, and redraws
+      // each time the root arrives there again.
+      var big = document.querySelector('.logo.big'), atEnd = false;
+      big.classList.add('wait');
+      function arrive(now) {
+        if (now && !atEnd) { big.classList.remove('wait', 'go'); big.getBoundingClientRect(); big.classList.add('go'); }  // the read restarts the animation
+        atEnd = now;
+      }
+      // Nav: the link of the section the agent is in is marked. A clicked link holds the mark
+      // while the page glides to it, so it lights at once and the agent then runs to it.
+      var links = [].slice.call(document.querySelectorAll('#nav a')), forced = null, gliding = 0;
+      function navMark(y) {  // y: the agent's height on screen
+        var here = null;
+        links.forEach(function (a) { if (document.querySelector(a.hash).getBoundingClientRect().top <= y) here = a; });
+        here = forced || here;
+        links.forEach(function (a) { if (a === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      }
+      // In-page jumps glide with ease-in-out, 0.7 to 2.6 s by distance.
+      // why not CSS scroll-behavior: the browser picks its own speed, and top-to-contact took well
+      // under a second, which threw the whole root past in a blur.
+      function glide(to, link) {
+        var from = scrollY, dist = to - from, t0 = performance.now(), dur = Math.min(2600, Math.max(700, Math.abs(dist) * 0.45));
+        cancelAnimationFrame(gliding); forced = link;
+        if (calm) dur = 0;
+        (function step(now) {
+          var t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+          scrollTo({ top: from + dist * e, behavior: 'instant' });
+          gliding = t < 1 ? requestAnimationFrame(step) : 0;
+          if (!gliding) { forced = null; kick(); }
+        })(t0);
+        kick();
+      }
+      function letGo() { if (gliding) { cancelAnimationFrame(gliding); gliding = 0; forced = null; kick(); } }  // the visitor takes over
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, letGo, { passive: true }); });
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('#nav a, .mark, #totop, .hero a[href^="#"]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var t = a.hash === '#top' ? null : document.querySelector(a.hash);
+        if (a.hash !== '#top' && !t) return;
+        e.preventDefault();
+        history.pushState(null, '', a.hash);
+        var to = t ? t.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(t).scrollMarginTop) : 0;
+        // A section link stops with the agent on that section's title node, not at the section's
+        // top edge, where the agent would already be several stops further on.
+        var onTitle = t ? scrollFor(t.querySelector('h2')) : -1;
+        if (onTitle >= 0) to = onTitle;
+        if (a.hash === '#contact') to = Infinity;  // the last section: go to the very bottom, so the root finishes and the logo draws
+        glide(Math.max(0, Math.min(html.scrollHeight - innerHeight, to)), links.indexOf(a) < 0 ? null : a);
+        if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }  // keyboard focus follows the jump, as a native anchor would
+      });
+
+      function el(tag, attrs, parent) {
+        var e = document.createElementNS(NS, tag);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        (parent || svg).appendChild(e); return e;
+      }
+      function box(e) { var r = e.getBoundingClientRect(); return { l: r.left - O.left, t: r.top - O.top, r: r.right - O.left, b: r.bottom - O.top, w: r.width, h: r.height }; }
+      // Tight box of an element's text: a block heading's own box runs the full column width.
+      function textBox(e) { var g = document.createRange(); g.selectNodeContents(e); var r = g.getBoundingClientRect(); return { l: r.left - O.left, t: r.top - O.top, r: r.right - O.left, b: r.bottom - O.top }; }
+
+      // ---------- Grid ----------
+      function block(l, t, r, b, pad) {
+        var c0 = Math.max(0, Math.floor((l - pad) / CELL)), c1 = Math.min(C - 1, Math.floor((r + pad) / CELL));
+        var r0 = Math.max(0, Math.floor((t - pad) / CELL)), r1 = Math.min(R - 1, Math.floor((b + pad) / CELL));
+        for (var y = r0; y <= r1; y++) for (var x = c0; x <= c1; x++) wall[y * C + x] = 1;
+      }
+      function around(i, fn) {
+        var x = i % C, y = (i / C) | 0;
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          var xx = x + dx, yy = y + dy;
+          if (xx >= 0 && yy >= 0 && xx < C && yy < R) fn(yy * C + xx);
+        }
+      }
+      function measure() {
+        O = main.getBoundingClientRect();
+        C = Math.floor(html.clientWidth / CELL); R = Math.ceil(main.scrollHeight / CELL);
+        wall = new Uint8Array(C * R); near = new Uint8Array(C * R); used = new Uint8Array(C * R);
+        var boxes = '.card, .btn, .media, .term, .strip, .strip-head, .sprout, .logo.big, .chips li';
+        main.querySelectorAll(boxes).forEach(function (e) {
+          if (e.parentElement.closest('.card, .strip')) return;  // the parent box already covers it
+          var r = e.getBoundingClientRect();
+          if (r.width > 2 && r.height > 2) block(r.left - O.left, r.top - O.top, r.right - O.left, r.bottom - O.top, 10);
+        });
+        var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), n, g = document.createRange();
+        while ((n = w.nextNode())) {
+          if (!n.nodeValue.trim() || n.parentElement.closest('.card, .strip, .term, svg, script')) continue;
+          g.selectNodeContents(n);
+          var rs = g.getClientRects();
+          for (var i = 0; i < rs.length; i++) if (rs[i].width > 2) block(rs[i].left - O.left, rs[i].top - O.top, rs[i].right - O.left, rs[i].bottom - O.top, 8);
+        }
+        for (var c = 0; c < C * R; c++) if (wall[c]) around(c, function (q) { if (!wall[q]) near[q] = 1; });
+      }
+      // Nearest free, unused cell to a pixel point, searched in growing rings.
+      function free(px, py) {
+        var c = Math.min(C - 1, Math.max(0, Math.floor(px / CELL))), r = Math.min(R - 1, Math.max(0, Math.floor(py / CELL)));
+        for (var d = 0; d < 6; d++) for (var y = r - d; y <= r + d; y++) for (var x = c - d; x <= c + d; x++) {
+          if (x < 0 || y < 0 || x >= C || y >= R || Math.max(Math.abs(x - c), Math.abs(y - r)) !== d) continue;
+          if (!wall[y * C + x] && !used[y * C + x]) return y * C + x;
+        }
+        return -1;
+      }
+
+      // ---------- A* ----------
+      // 8-way. A turn costs extra so the root runs in long straight legs like the logo's stroke;
+      // hugging a wall or its own earlier line costs extra so it keeps to the middle of a corridor.
+      // Going up costs extra: the page scrolls down, so a climb carries the root's head off the
+      // top of the screen.
+      // The search stays inside a band of rows around the two ends: a failed search would
+      // otherwise flood the whole page.
+      var DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
+      function astar(s, t) {
+        var g = new Float32Array(C * R).fill(Infinity), came = new Int32Array(C * R).fill(-1);
+        var dir = new Int8Array(C * R).fill(-1), done = new Uint8Array(C * R), open = [s], seen = [];
+        var tx = t % C, ty = (t / C) | 0, sy = (s / C) | 0, lo = Math.min(sy, ty) - 30, hi = Math.max(sy, ty) + 30;
+        function shut(i) { return wall[i] || (used[i] && i !== s); }
+        function h(i) { var dx = Math.abs(i % C - tx), dy = Math.abs(((i / C) | 0) - ty); return Math.max(dx, dy) + 0.414 * Math.min(dx, dy); }
+        g[s] = 0;
+        while (open.length) {
+          // ponytail: linear scan for the best open cell; swap in a binary heap if a leg ever gets slow
+          var bi = 0, bf = Infinity;
+          for (var i = 0; i < open.length; i++) { var f = g[open[i]] + h(open[i]); if (f < bf) { bf = f; bi = i; } }
+          var cur = open[bi]; open[bi] = open[open.length - 1]; open.pop();
+          if (done[cur]) continue;
+          done[cur] = 1; seen.push(cur);
+          if (cur === t) {
+            var p = []; for (var q = t; q !== -1; q = came[q]) p.unshift(q);
+            return { path: p, seen: seen, came: came, cost: g[t], c: t };
+          }
+          if (seen.length > 6000) return null;
+          var cx = cur % C, cy = (cur / C) | 0;
+          for (var d = 0; d < 8; d++) {
+            var nx = cx + DX[d], ny = cy + DY[d];
+            if (nx < 0 || ny < lo || ny < 0 || nx >= C || ny >= R || ny > hi) continue;
+            var n = ny * C + nx;
+            if (shut(n) || done[n]) continue;
+            if (d & 1 && (shut(cy * C + nx) || shut(ny * C + cx))) continue;  // no squeezing past a corner, or across its own line
+            var cost = g[cur] + (d & 1 ? 1.414 : 1) + (dir[cur] !== -1 && dir[cur] !== d ? 0.7 : 0) + (near[n] ? 1.5 : 0) + (DY[d] < 0 ? 8 : 0);
+            if (cost < g[n]) { g[n] = cost; came[n] = cur; dir[n] = d; open.push(n); }
+          }
+        }
+        return null;
+      }
+
+      // ---------- Stops ----------
+      // Each stop lists the places the root may touch it, best first. hot: the element that lights
+      // up while this is the latest stop reached.
+      function stops() {
+        var W = C * CELL, out = [];
+        function stop(kind, hot, cands) { out.push({ kind: kind, hot: hot, cands: cands }); }
+        function L(b, y, gap) { return { px: b.l - 34, py: y, ex: b.l - (gap || 0), ey: y }; }
+        function Rt(b, y, gap) { return { px: b.r + 34, py: y, ex: b.r + (gap || 0), ey: y }; }
+        function mid(b) { return (b.t + b.b) / 2; }
+        function text(e, kind, hot, rightFirst) {
+          var b = textBox(e), a = [L(b, mid(b), 10), Rt(b, mid(b), 10)];
+          stop(kind, hot, rightFirst ? a.reverse() : a);
+        }
+        function boxed(e, kind, hot, rightFirst) {
+          var b = box(e), a = [L(b, mid(b)), Rt(b, mid(b))];
+          stop(kind, hot, rightFirst ? a.reverse() : a);
+        }
+        var logo = document.querySelector('.bar .logo').getBoundingClientRect();
+        stop('start', main.querySelector('.hero h1'), [{ px: logo.left + logo.width / 2 - O.left, py: CELL / 2, ex: null }]);
+        // Hero stats, left to right; then down the right of the reel, and back leftwards to the sprout.
+        main.querySelectorAll('.facts li').forEach(function (li) { text(li.querySelector('b'), 'node', li, true); });
+        boxed(main.querySelector('.reel'), 'node', main.querySelector('.reel'), true);
+        h2('#work', true);
+        boxed(main.querySelector('.sprout'), 'node', main.querySelector('.sprout'), true);
+        main.querySelectorAll('.era').forEach(function (era) {
+          text(era.querySelector('h3'), 'era', era.querySelector('h3'));
+          var cards = [];
+          era.querySelectorAll('.scatter .card').forEach(function (cd) {
+            // The edge facing the page centre comes first, so the root weaves through the gaps
+            // between cards; the outer edge and the top are fallbacks.
+            var b = box(cd), y = b.t + Math.min(b.h / 2, 130), a = [L(b, y), Rt(b, y)];
+            if ((b.l + b.r) / 2 < W / 2) a.reverse();
+            a.push({ px: (b.l + b.r) / 2, py: b.t - 34, ex: (b.l + b.r) / 2, ey: b.t });
+            cards.push({ el: cd, y: y, a: a });
+          });
+          cards.sort(function (p, q) { return p.y - q.y; }).forEach(function (k) { stop('node', k.el, k.a); });
+          var st = era.querySelector('.strip');
+          if (st) boxed(st, 'node', st.previousElementSibling);
+        });
+        text(main.querySelector('.pre b'), 'node', main.querySelector('.pre'));
+        function h2(id, rightFirst) { var h = main.querySelector(id + ' h2'); text(h, 'era', h, rightFirst); }
+        h2('#engineering');
+        // Pillars are visited as a snake: along the first row, back along the second.
+        // why not row by row: the root is one-way, and returning to the start of the next row
+        // would mean crossing the line it has just drawn.
+        var rows = {};
+        main.querySelectorAll('.pillar').forEach(function (p) { var t = Math.round(box(p).t); (rows[t] = rows[t] || []).push(p); });
+        Object.keys(rows).sort(function (p, q) { return p - q; }).forEach(function (t, k) {
+          (k % 2 ? rows[t].reverse() : rows[t]).forEach(function (p) { text(p.querySelector('h3'), 'node', p, true); });
+        });
+        text(main.querySelector('h3.sub'), 'node', main.querySelector('h3.sub'));
+        h2('#teaching');
+        main.querySelectorAll('#teaching .row').forEach(function (r) { text(r.querySelector('h3'), 'node', r); });
+        h2('#contact', true);  // right side: the logo it ends at is on the right
+        var big = box(main.querySelector('.logo.big'));
+        stop('end', null, [{ px: (big.l + big.r) / 2, py: big.t - 34, ex: null }, { px: big.l - 34, py: mid(big), ex: null }]);
+        return out;
+      }
+
+      // ---------- Build ----------
+      function rnd(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+      function xy(i) { return [(i % C) * CELL + CELL / 2, ((i / C) | 0) * CELL + CELL / 2]; }
+      // Polyline to a path with rounded corners, like the logo's stroke.
+      // pin: cells that stay exact, sharp vertices (the stops), so a node always sits on the line.
+      function rounded(cells, pin) {
+        var p = cells.map(xy), k = [p[0]], sharp = [1];
+        for (var i = 1; i < p.length - 1; i++) {  // drop points on a straight run
+          var a = k[k.length - 1], b = p[i], c = p[i + 1], pinned = pin && pin[cells[i]];
+          if (pinned || (b[0] - a[0]) * (c[1] - b[1]) !== (b[1] - a[1]) * (c[0] - b[0])) { k.push(b); sharp.push(pinned); }
+        }
+        k.push(p[p.length - 1]);
+        var d = 'M' + k[0][0] + ' ' + k[0][1];
+        for (i = 1; i < k.length - 1; i++) {
+          var A = k[i - 1], B = k[i], D = k[i + 1];
+          if (sharp[i]) { d += ' L' + B[0] + ' ' + B[1]; continue; }
+          var la = Math.hypot(B[0] - A[0], B[1] - A[1]), lb = Math.hypot(D[0] - B[0], D[1] - B[1]), r = Math.min(14, la / 2, lb / 2);
+          d += ' L' + (B[0] - (B[0] - A[0]) / la * r).toFixed(1) + ' ' + (B[1] - (B[1] - A[1]) / la * r).toFixed(1) +
+            ' Q' + B[0] + ' ' + B[1] + ' ' + (B[0] + (D[0] - B[0]) / lb * r).toFixed(1) + ' ' + (B[1] + (D[1] - B[1]) / lb * r).toFixed(1);
+        }
+        return d + ' L' + k[k.length - 1][0] + ' ' + k[k.length - 1][1];
+      }
+
+      // One leg to one candidate of a stop, or null.
+      function leg(from, cand) {
+        var c = free(cand.px, cand.py);
+        if (c < 0 || c === from) return null;
+        var l = astar(from, c);
+        if (l) l.cand = cand;
+        return l;
+      }
+      // Cost of the cheapest way from a cell to a stop; Infinity if there is none.
+      function reach(from, st) {
+        var best = Infinity;
+        st.cands.forEach(function (cd) { var l = leg(from, cd); if (l && l.cost < best) best = l.cost; });
+        return best;
+      }
+      function mark(path, v) { for (var j = 1; j < path.length; j++) used[path[j]] = v; }
+
+      function build() {
+        svg.replaceChildren(); route = null;
+        measure();
+        var sts = stops(), cells = [], legs = [], pts = [], lets = [], rand = rnd(7), onPath = new Uint8Array(C * R);
+        var at = free(sts[0].cands[0].px, sts[0].cands[0].py);
+        if (at < 0) return false;
+        used[at] = 1; cells.push(at); pts.push({ c: at, ex: null, kind: 'start', hot: sts[0].hot });
+        for (var i = 1; i < sts.length; i++) {
+          var st = sts[i], next = sts[i + 1], opts = [], pick = null;
+          st.cands.forEach(function (cd, k) { var l = leg(at, cd); if (l) { l.rank = l.cost * (k ? 1.8 : 1) + k * 6; opts.push(l); } });
+          opts.sort(function (a, b) { return a.rank - b.rank; });
+          // why look one stop ahead: the root cannot reuse a cell, so a short way into this stop
+          // can seal off the way out, or force a climb back up to get out. Each option is scored
+          // with the cost of going on to the next stop, and one that strands the next stop is
+          // dropped (unless that stop was unreachable anyway).
+          var open = next && reach(at, next) < Infinity;
+          for (var o = 0; o < opts.length; o++) {
+            mark(opts[o].path, 1);
+            var on = open ? reach(opts[o].c, next) : 0;
+            mark(opts[o].path, 0);
+            if (on < Infinity && (!pick || opts[o].rank + on < pick.score)) { pick = opts[o]; pick.score = opts[o].rank + on; }
+          }
+          if (pick) mark(pick.path, 1);
+          // A stop with no way in is skipped; only the end is required.
+          if (!pick) { if (st.kind === 'end') return false; continue; }
+          for (var j = 1; j < pick.path.length; j++) { cells.push(pick.path[j]); around(pick.path[j], function (q) { near[q] = 1; }); }
+          legs.push(pick); at = pick.c;
+          pts.push({ c: at, ex: pick.cand.ex, ey: pick.cand.ey, kind: st.kind, hot: st.hot });
+        }
+        cells.forEach(function (c) { onPath[c] = 1; });
+        console.assert(!cells.some(function (c) { return wall[c]; }), 'root crossed a wall');
+        console.assert(new Set(cells).size === cells.length, 'root reused a cell');
+        // Rootlets: cells A* explored and gave up on, drawn back along its own search tree to the root.
+        legs.forEach(function (l) {
+          for (var n = 0, made = 0; n < 40 && made < 2; n++) {
+            var c = l.seen[(rand() * l.seen.length) | 0], chain = [];
+            while (c !== -1 && !onPath[c] && chain.length < 7) { chain.push(c); c = l.came[c]; }
+            if (c === -1 || chain.length < 2 || chain.length > 6) continue;
+            chain.push(c); chain.forEach(function (q) { onPath[q] = 1; });
+            lets.push(chain.reverse()); made++;
+          }
+        });
+
+        var W = C * CELL, H = main.scrollHeight;
+        svg.setAttribute('width', W); svg.setAttribute('height', H);
+        var pin = new Uint8Array(C * R); pts.forEach(function (pt) { pin[pt.c] = 1; });
+        var d = rounded(cells, pin);
+        lets = lets.map(function (ch) { return { at: xy(ch[0]), node: el('path', { 'class': 'let', d: rounded(ch) }) }; });
+        el('path', { 'class': 'ghost', d: d });
+        // why clipped copies: an SVG stroke has one width. The same path is drawn once per depth
+        // band, each clipped to its band and a step thinner, so the root tapers as it goes down.
+        var cuts = [0].concat(Array.prototype.map.call(main.querySelectorAll('.era, .pre'), function (e) { return box(e).t; }), [H + 50]);
+        var defs = el('defs', {}), lits = [];
+        for (i = 0; i < cuts.length - 1; i++) {
+          el('rect', { x: -50, y: cuts[i], width: W + 100, height: cuts[i + 1] - cuts[i] }, el('clipPath', { id: 'band' + i }, defs));
+          lits.push(el('path', { 'class': 'lit', d: d, 'clip-path': 'url(#band' + i + ')', 'stroke-width': Math.max(2.5, 7 - i * 1.1) }));
+        }
+        var total = lits[0].getTotalLength(), samples = [];
+        for (var s = 0; s <= total; s += STEP) samples.push(lits[0].getPointAtLength(s));
+        // Scroll table: at[q] is the page depth at which the root has grown q*STEP long.
+        // why not simply the root's own depth: a sideways run gains no depth, so it would be drawn
+        // in a single scroll tick. Every STEP of root is given at least SIDE of scroll, spread
+        // evenly before and after the run (the mean of a forward and a backward pass). The result
+        // rises strictly, so root length is a fixed function of scroll position: no easing, no lag.
+        var SIDE = STEP * 0.3, n = samples.length, fwd = new Float32Array(n), bwd = new Float32Array(n), at2 = new Float32Array(n), m;
+        for (q = 0, m = -Infinity; q < n; q++) { m = Math.max(m, samples[q].y); fwd[q] = q ? Math.max(m, fwd[q - 1] + SIDE) : m; }
+        for (var q = n - 1, m2 = Infinity; q >= 0; q--) { m2 = Math.min(m2, samples[q].y); bwd[q] = q < n - 1 ? Math.min(m2, bwd[q + 1] - SIDE) : m2; }
+        for (q = 0; q < n; q++) at2[q] = (fwd[q] + bwd[q]) / 2;
+        function lenAt(x, y) {  // how far along the root the point nearest (x, y) is
+          var best = 0, bd = Infinity;
+          for (var q = 0; q < samples.length; q++) { var dd = (samples[q].x - x) * (samples[q].x - x) + (samples[q].y - y) * (samples[q].y - y); if (dd < bd) { bd = dd; best = q; } }
+          lenAt.miss = Math.sqrt(bd);
+          return best * STEP;
+        }
+        var items = lets.map(function (l) { return { at: lenAt(l.at[0], l.at[1]), nodes: [l.node] }; });
+        pts.forEach(function (pt) {
+          var c = xy(pt.c), nodes = [];
+          if (pt.kind === 'end') nodes.push(el('circle', { 'class': 'water', cx: c[0], cy: c[1], r: 16 }), el('circle', { 'class': 'water', cx: c[0], cy: c[1], r: 28 }));
+          if (pt.ex !== null) nodes.push(el('path', { 'class': 'stub', d: 'M' + c[0] + ' ' + c[1] + ' L' + pt.ex + ' ' + pt.ey }));
+          if (pt.kind === 'era') nodes.push(el('rect', { 'class': 'node', x: c[0] - 6, y: c[1] - 6, width: 12, height: 12, transform: 'rotate(45 ' + c[0] + ' ' + c[1] + ')' }));
+          else if (pt.kind === 'node') nodes.push(el('circle', { 'class': 'node', cx: c[0], cy: c[1], r: 5 }));
+          items.push({ at: lenAt(c[0], c[1]), nodes: nodes, hot: pt.hot });
+          console.assert(lenAt.miss <= STEP, 'root misses a node by ' + lenAt.miss);
+        });
+        lits.forEach(function (l) { l.setAttribute('stroke-dasharray', total + ' ' + total); });
+        route = { total: total, at: at2, lits: lits, items: items, halo: el('circle', { 'class': 'halo', r: 12 }), agent: el('circle', { 'class': 'agent', r: 6 }) };
+        return true;
+      }
+
+      // ---------- Marks ----------
+      // One dot per nav section on the progress bar under the header, at the share of the scroll
+      // at which that section's title is reached, so the bar's fill meets each dot exactly then.
+      // why not the old left rail on phones: its dots sat at page fractions of the screen height,
+      // nowhere near the titles they stood for. One bar, the same at every width.
+      function buildMarks() {
+        var max = html.scrollHeight - innerHeight;
+        marks.replaceChildren();
+        // The first dot is the top of the page; then one per nav section.
+        [null].concat(links).forEach(function (a) {
+          var i = document.createElement('i'), at = !a ? 0 : a.hash === '#contact' ? max : scrollFor(document.querySelector(a.hash + ' h2'));
+          i.dataset.at = Math.min(max, Math.max(0, at));
+          i.style.left = 'clamp(5px, ' + (max > 0 ? i.dataset.at / max * 100 : 0) + '%, 100% - 5px)';  // the end dots stay on screen
+          marks.appendChild(i);
+        });
+      }
+
+      // ---------- Scroll ----------
+      // Root length for a scroll position. The head sits a little above mid-screen. Near the
+      // bottom the last of the table is pulled in, so the root finishes exactly as the page does.
+      function lenAtScroll(sy) {
+        var max = html.scrollHeight - innerHeight, frac = max > 0 ? Math.min(1, sy / max) : 1;
+        var T = route.at, n = T.length, off = -main.getBoundingClientRect().top - scrollY;
+        var y = sy + off + innerHeight * 0.42, short = T[n - 1] - (max + off + innerHeight * 0.42);
+        if (short > 0) y += short * Math.pow(frac, 4);
+        if (y >= T[n - 1]) return route.total;
+        var lo = 0, hi = n - 1;
+        while (lo < hi) { var mid = (lo + hi) >> 1; if (T[mid] < y) lo = mid + 1; else hi = mid; }
+        return lo === 0 ? 0 : Math.min(route.total, (lo - 1 + Math.min(1, (y - T[lo - 1]) / (T[lo] - T[lo - 1]))) * STEP);
+      }
+      // The scroll position at which the root's head arrives at an element's stop, or -1.
+      // Length rises with scroll, so a binary search finds it.
+      function scrollFor(hot) {
+        // Without a root: the position that puts the element just over the highlight line.
+        if (!route) return hot ? hot.getBoundingClientRect().top + scrollY - innerHeight * 0.4 : -1;
+        var it = route.items.filter(function (i) { return i.hot === hot; })[0];
+        if (!it) return -1;
+        var lo = 0, hi = html.scrollHeight - innerHeight;
+        while (hi - lo > 1) { var mid = (lo + hi) / 2; if (lenAtScroll(mid) < it.at + 2) lo = mid; else hi = mid; }
+        return hi;
+      }
+      function frame() {
+        raf = 0;
+        var max = html.scrollHeight - innerHeight, frac = max > 0 ? Math.min(1, scrollY / max) : 1;
+        for (var m = 0; m < marks.children.length; m++) marks.children[m].classList.toggle('on', scrollY >= marks.children[m].dataset.at - 2);
+        if (!route) {
+          // No root, so no stops: the highlight goes to the last item to cross a line 42% down the
+          // screen, where the agent's head sits on desktop. At the very bottom the last item takes it.
+          var hots = document.querySelectorAll(HOT), now = hots[0];
+          hots.forEach(function (h) { if (h.getBoundingClientRect().top < innerHeight * 0.42) now = h; });
+          if (frac > 0.98) now = hots[hots.length - 1];
+          hots.forEach(function (h) { h.classList.toggle('rooted', h === now); });
+          navMark(innerHeight * 0.42);
+          arrive(frac > 0.98);
+          return;
+        }
+        var cur = calm ? route.total : lenAtScroll(scrollY);
+        if (intro < 1) {
+          intro = Math.min(1, Math.max(0, (performance.now() - introAt) / 900));
+          cur *= 1 - Math.pow(1 - intro, 3);
+          kick();
+        }
+        arrive(cur >= route.total - 1);
+        route.lits.forEach(function (l) { l.setAttribute('stroke-dashoffset', route.total - cur); });
+        var p = route.lits[0].getPointAtLength(cur);
+        route.agent.setAttribute('cx', p.x); route.agent.setAttribute('cy', p.y);
+        route.halo.setAttribute('cx', p.x); route.halo.setAttribute('cy', p.y);
+        navMark(p.y + main.getBoundingClientRect().top + 1);
+        // Nodes stay lit once passed; the highlight belongs only to the latest stop reached.
+        var latest = null;
+        route.items.forEach(function (it) {
+          var on = it.at <= cur + 4;
+          it.nodes.forEach(function (nd) { nd.classList.toggle('on', on); });
+          if (on && it.hot && intro === 1 && (!latest || it.at >= latest.at)) latest = it;
+        });
+        route.items.forEach(function (it) { if (it.hot) it.hot.classList.toggle('rooted', it === latest); });
+      }
+      function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+      // Everything that can hold the highlight, in page order. Without a root there are no stops, so this list is used.
+      var HOT = '.hero h1, .facts li, .reel, #work h2, .sprout, .era-head h3, .scatter .card, .strip-head, .pre, #engineering h2, .pillar, h3.sub, #teaching h2, #teaching .row, #contact h2';
+      function layout() {
+        html.classList.remove('railed');
+        document.querySelectorAll('.rooted').forEach(function (e) { e.classList.remove('rooted'); });
+        if (innerWidth < 1100 || !build()) { html.classList.add('railed'); route = null; }
+        buildMarks();
+        builtW = html.clientWidth; builtH = main.scrollHeight;
+        kick();
+      }
+      var timer;
+      function relayout() {
+        clearTimeout(timer);
+        timer = setTimeout(function () { if (html.clientWidth !== builtW || main.scrollHeight !== builtH) layout(); }, 150);
+      }
+
+      // Strip arrows: a mouse wheel cannot scroll sideways, so the row gets buttons.
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('.strip-head button');
+        if (b) b.parentElement.nextElementSibling.scrollBy({ left: b.dataset.dir * 300, behavior: 'smooth' });
+      });
+
+      addEventListener('scroll', function () {
+        if (intro === 0 && performance.now() < introAt) introAt = performance.now();  // scrolled early: start the agent now
+        kick();
+      }, { passive: true });
+      addEventListener('resize', relayout);
+      addEventListener('load', relayout);
+      if (document.fonts) document.fonts.ready.then(relayout);  // late fonts move every line box
+      new ResizeObserver(relayout).observe(main);
+      layout();
+    })();
   </script>
 </body>
 

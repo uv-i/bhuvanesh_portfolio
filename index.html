@@ -21,8 +21,10 @@
   <!-- If a custom domain is added, change it here, in og:url, og:image and the JSON-LD below. -->
   <link rel="canonical" href="https://bhuvaneshportfolio-eight.vercel.app/">
   <!-- why an absolute URL: LinkedIn, WhatsApp and Slack ignore relative og:image paths. The
-     card is media/og.jpg (1200x630), rendered from the hero scene; re-render if the stats change. -->
-  <meta property="og:image" content="https://bhuvaneshportfolio-eight.vercel.app/media/og.jpg">
+     card is media/og.jpg (1200x630), rendered from _reel/og-card.html; re-render if the stats change. Everything that
+     matters sits in the middle 630px square, because WhatsApp crops the card to that square. Bump ?v=
+     when the image changes: chat apps cache the old one by URL. -->
+  <meta property="og:image" content="https://bhuvaneshportfolio-eight.vercel.app/media/og.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
@@ -574,7 +576,7 @@
 
   <footer class="wrap mono">
     <span>© 2026 Bhuvaneshwaran M<span class="sep"> · </span><span class="how">hand-written HTML, CSS and JS: no framework, no build step</span></span>
-    <span><a href="https://github.com/uv-i/bhuvanesh_portfolio">source</a> · v2.0.0</span>
+    <span><a href="https://github.com/uv-i/bhuvanesh_portfolio">source</a> · v3.0.0</span>
   </footer>
 
   <!-- Engine HUD. why measured live instead of written in: a number the visitor can watch

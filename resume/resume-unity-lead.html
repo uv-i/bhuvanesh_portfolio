@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bhuvaneshwaran M - Lead Game Developer (Unity)</title>
+<meta name="pdf-name" content="Bhuvaneshwaran_M_Resume_Unity_Lead">
+<!-- Variant of resume.html tailored for Lead / Principal Unity roles: keep shared bullets in step with it by hand.
+     Not linked from the site. Render: python tools/resume_pdf.py (also checks the two-page limit).
+     why plain HTML text, not a designed layout: ATS parsers read it top to bottom without columns or icons. -->
+<style>
+@page { size: A4; margin: 11mm 13mm 14mm; }
+body { font: 9.3pt/1.22 Arial, Helvetica, sans-serif; color: #222; margin: 0; }
+header { text-align: center; margin-bottom: 10px; }
+h1 { font: 800 21pt/1 "Segoe UI", Arial, sans-serif; color: #1f4e79; letter-spacing: 0.02em; margin: 0 0 3px; }
+.role { font-size: 12pt; color: #222; margin: 0 0 3px; }
+.stack { color: #1f4e79; font-size: 10pt; margin: 0 0 2px; }
+.contact { font-size: 9.4pt; margin: 1px 0; }
+h2 { font: 700 10.5pt "Segoe UI", Arial, sans-serif; color: #1f4e79; text-transform: uppercase; letter-spacing: 0.03em;
+     border-bottom: 1.5px solid #5b8fc7; padding-bottom: 2px; margin: 11px 0 5px; }
+p { margin: 0 0 4px; }
+.skills p { margin: 0 0 1px; }
+.job { margin: 8px 0 2px; font-size: 10pt; color: #111; }
+.tech { font-style: italic; color: #444; margin: 0 0 3px; }
+h3 { font: 400 9.8pt Arial, sans-serif; color: #1f4e79; margin: 5px 0 1px; }
+h3 a { color: #1a55c4; }
+ul { margin: 0 0 2px; padding-left: 16px; }
+li { margin: 0 0 1px; }
+a { color: inherit; text-decoration: none; }
+.early p { margin: 0 0 2px; }
+.proj, .early { break-inside: avoid-page; }
+.early { margin-top: 10px; }
+</style></head><body>
+
+<header>
+  <h1>BHUVANESHWARAN M</h1>
+  <p class="role">LEAD GAME DEVELOPER &nbsp;|&nbsp; UNITY &amp; C#</p>
+  <p class="stack">UNITY &nbsp;|&nbsp; C# &nbsp;|&nbsp; MOBILE PERFORMANCE &nbsp;|&nbsp; GAME ARCHITECTURE &nbsp;|&nbsp; AI-FIRST DEVELOPMENT</p>
+  <p class="contact">Chennai, Tamil Nadu &nbsp;|&nbsp; Open to roles across India, remote or on-site &nbsp;|&nbsp; <span class="private">{{PHONE}} &nbsp;|&nbsp; </span>bhuvi.gamedev@gmail.com</p>
+  <p class="contact">LinkedIn: linkedin.com/in/bhuvi-gamedev &nbsp;|&nbsp; Portfolio: <a href="https://bhuvaneshportfolio-eight.vercel.app/">bhuvaneshportfolio-eight.vercel.app</a></p>
+</header>
+
+<h2>Professional Summary</h2>
+<p>Lead Game Developer with 8+ years in production and 20+ games shipped, most of them in Unity and C# for Android, iOS and WebGL,
+plus Fortnite islands in UEFN and Verse. Promoted to lead a cross-functional team of 10+, owning hiring, performance reviews, code reviews and design documents
+while staying hands-on in the code. I design the
+systems other developers build on: a save format that became the studio template for new islands, a config-driven code generator, and a
+platform split that keeps mobile SDKs out of web builds. I profile and cut build size and runtime cost for low-end devices, such as a WebGL
+runner taken from 34.9 MB to 18.0 MB. Casual, puzzle and trivia games with IAP and Firebase back ends; three titles past 100,000 downloads
+each. I work AI-first day to day: I direct Claude Code agents through the Unity and Unreal editors over MCP and package that work into
+reusable pipelines with human approval gates. Five years teaching Unity and 3D before moving into production.</p>
+
+<h2>Core Technical Skills</h2>
+<div class="skills">
+<p><b>Engines &amp; Languages:</b> Unity (execution model and object lifecycle, URP rendering, uGUI, input, TextMeshPro, editor tooling), C#, UEFN, Verse</p>
+<p><b>Architecture:</b> object-oriented design, SOLID principles, design patterns (event-driven, state machines), interface seams with per-platform assembly definitions, ScriptableObject configuration, data-driven code generation, object pooling, versioned save schemas</p>
+<p><b>Performance:</b> build-size, memory, CPU and frame-time budgets on mobile and WebGL, texture and atlas compression, mesh channel stripping, editor AssetPostprocessors, leak hunting, Unity Profiler, Unreal Insights</p>
+<p><b>Platforms &amp; SDKs:</b> Android, iOS, WebGL; Firebase (Auth, Phone Auth, Realtime Database, Remote Config, Storage, Analytics), Google Play Billing, IAP and monetization, REST APIs</p>
+<p><b>Multiplayer:</b> Photon, Colyseus, real-time PvP, matchmaking</p>
+<p><b>AI-First Development:</b> AI coding tools (Claude Code), AI agents and subagents, MCP (Unity, Unreal, Blender), reusable skills, agent memory protocols</p>
+<p><b>Leadership:</b> hiring and interviews, performance reviews, mentoring, code review, coding standards, technical design documents</p>
+<p><b>Publishing &amp; Process:</b> Google Play, App Store, Fortnite Creator Portal; Git, Perforce; Jira sprint planning</p>
+</div>
+
+<h2>Professional Experience</h2>
+
+<p class="job">VISCERAL TECHNOLOGY PVT. LTD. | Unreal Developer (UEFN) | Apr 2025 - Dec 2026</p>
+<p class="tech">Technologies: Unity, C#, WebGL, UEFN, Verse, Scene Graph</p>
+<div class="proj"><h3>Unity WebGL Games | 10+ instant-play titles for Hike and Shopsy</h3>
+<ul>
+<li>Shipped Ludo for Hike Messenger; worked on Endless Runner, Merge 3, Sort Shelf and a city builder for Shopsy, played inside the clients' apps.</li>
+<li>Cut the Endless Runner from 34.9 MB to 18.0 MB: the main cost was unused vertex channels on 873 imported models, now stripped by an AssetPostprocessor so it cannot return on reimport.</li>
+<li>Cleared tech debt across projects: found and fixed a TextMeshPro material leak (two materials allocated on every text change) in 7 projects, verifying rendered output stayed identical.</li>
+<li>Designed a platform split for a multi-target project: a platform-services interface with per-platform assemblies, so Firebase and ad SDKs never enter the web build.</li>
+<li>Directed AI agents through the Unity Editor over MCP for staged texture, atlas and build passes, release builds and boot tests.</li>
+</ul></div>
+<div class="proj"><h3>YouTube Tycoon [Gamer Edition] | <a href="https://www.fortnite.com/@playpalrealms/5872-1683-6309">Island 5872-1683-6309</a></h3>
+<ul>
+<li>Developed a real-time leaderboard to track player rankings; session return rate rose ~25% after it shipped (fortnite.gg).</li>
+<li>Built a shop UI with Battle Pass integration and VIP code redemption; player retention rose ~35% after release (fortnite.gg).</li>
+<li>Implemented sponsorship deal systems, in-game buff mechanics, and in-island transactions, extending average session length.</li>
+</ul></div>
+<div class="proj"><h3>Beast Collection Tycoon</h3>
+<ul>
+<li>Developed a custom inventory system and real-time Collection Book to track player progress; session return rate rose ~15% after release (fortnite.gg).</li>
+</ul></div>
+<div class="proj"><h3>Build A Dorm Room | <a href="https://www.fortnite.com/@playpalrealms/9656-5766-5091">Island 9656-5766-5091</a></h3>
+<ul>
+<li>Built and shipped an eight-player tycoon from scratch in a week; NPC bots play like real players to keep quiet lobbies busy.</li>
+</ul></div>
+<div class="proj"><h3>Break The Egg [Tycoon] | <a href="https://www.fortnite.com/@playpalrealms/9101-4167-9416">Island 9101-4167-9416</a></h3>
+<ul>
+<li>Independently developed and shipped a four-player egg-hatching collection tycoon using UEFN Scene Graph and an AI-assisted workflow.</li>
+<li>Owned architecture, gameplay design, and release across six versions in the first four weeks.</li>
+<li>Created a data-driven framework in which one design configuration generates Verse code.</li>
+<li>Delivered core gameplay systems, in-island transactions, Collection Book, and Widget Blueprint UI.</li>
+</ul></div>
+<div class="proj"><h3>Ultimate Restaurant Simulator | <a href="https://www.fortnite.com/@visceral/2822-6601-3261">Island 2822-6601-3261</a></h3>
+<ul>
+<li>Created a save format that survives updates, now the studio's template for new islands; a lock file blocks renaming or removing shipped save fields.</li>
+<li>Profiled server tick per feature and client hitches (Unreal Insights) to find the frame-time bottleneck.</li>
+<li>Delivered core gameplay systems, in-island transactions, and Widget Blueprint UI.</li>
+</ul></div>
+
+
+
+
+<p class="job">HORNBILLFX PVT. LTD. | Lead Game Developer | Sep 2023 - Apr 2025</p>
+<ul>
+<li>Managed a cross-functional team of 10+: planned sprints in Jira, broke features into tasks, and owned the backlog through release.</li>
+<li>Interviewed and hired developers, set goals, ran performance reviews, and mentored junior engineers.</li>
+<li>Set the team's coding standards and ran code reviews; wrote technical design documents for new projects.</li>
+<li>Drove AI adoption on the team, bringing AI coding tools into the daily workflow.</li>
+<li>Remained hands-on with gameplay programming, animations, VFX, and backend integrations including authentication, analytics, remote configuration, cloud storage, and real-time databases.</li>
+<li>Led publishing across Google Play and the Apple App Store for 2D, 3D, WebGL, card game, and visual novel projects and worked with Unity URP and Photon.</li>
+</ul>
+<div class="proj"><h3>Makkalin Mudhalvar | Turn-Based Political Strategy Game | 100,000+ downloads | <a href="https://apps.apple.com/in/app/makkalin-mudhalvar/id6504998018">App Store</a></h3>
+<ul>
+<li>Developed UI/UX features presenting governance decisions and real-time feedback through state metrics.</li>
+<li>Implemented event-driven interactions for narrative engagement and optimized Android/iOS builds, including a ~150 MB Android build.</li>
+</ul></div>
+<div class="proj"><h3>Harmony: Heroes of Elephantia | Android | Client: Cincinnati Zoo</h3>
+<ul>
+<li>Led development of a Minesweeper-style dungeon puzzle with the Cincinnati Zoo; each dungeon teaches why the elephants of Northeast India need protecting.</li>
+</ul></div>
+<div class="proj"><h3>GrameenGuru | Mobile AR Financial Literacy Application</h3>
+<ul>
+<li>Developed backend content delivery for on-demand learning modules and mobile AR experiences with offline 3D fallback, using scanned printed markers to launch interactive lessons.</li>
+<li>Implemented multilingual, avatar-guided lessons on ATMs, AePS and UPI in local dialects, with voice queries.</li>
+</ul></div>
+
+<p class="job">HORNBILLFX PVT. LTD. | Unity Developer | Feb 2018 - Aug 2023</p>
+<div class="proj"><h3>Guess In 10 | Family Trivia Card Game | 100,000+ downloads | 2020 - present | <a href="https://play.google.com/store/apps/details?id=com.skillmatics.guessin10&amp;hl=en">Google Play</a></h3>
+<ul>
+<li>Built the game solo in 2020, then ran live ops with my team until 2024 and its maintenance contract through 2025; I still maintain it on both stores.</li>
+<li>Implemented Firebase on-demand trivia content delivery, reducing APK size (builds ~94 MB) and enabling live deck updates.</li>
+<li>Integrated Google Play Billing and Firebase-backed in-app purchases, including entitlement checks and cloud content.</li>
+</ul></div>
+<div class="proj"><h3>Fairside Stories | Choice-Based Story Game | 100,000+ downloads | kidSAFE certification</h3>
+<ul>
+<li>Developed tweening-based animation systems and Firebase backend integrations; optimized Android and iOS builds to ~118 MB.</li>
+</ul></div>
+<div class="proj"><h3>Krakit | Multiplayer Trivia Boxing Game | Unreleased</h3>
+<ul>
+<li>Developed Firebase-backed CBSE trivia content for Grades 6-12 and real-time two-player PvP functionality.</li>
+<li>Built combat damage driven by answer accuracy and speed, with event-driven animations and VFX.</li>
+</ul></div>
+
+<section>
+<h2>AI-First Development</h2>
+<ul>
+<li>Designed multi-stage automation pipelines, including a nine-stage game development pipeline with human approval gates.</li>
+<li>Designed a tool that places and wires a whole UEFN level from one config file and can be re-run safely.</li>
+<li>Designed a bot that playtests islands in the real Fortnite client and remembers how it got past each obstacle.</li>
+<li>Packaged workflows into five reusable skills and one subagent, with safeguards against agents approving their own plans.</li>
+<li>Set up a mistakes log that the AI agent reads at the start of every session, so errors aren't repeated.</li>
+</ul>
+</section>
+
+<section class="early">
+<h2>Earlier Career</h2>
+<p class="job">MAAC, IMAGE, AIM MULTIMEDIA, ARENA ANIMATION | 3D, VFX and Unity Faculty | 2012 - 2017</p>
+<p>Taught Maya, VFX and Unity game development to working artists.</p>
+<p class="job">CARE IT SOLUTIONS | IT Hardware Engineer | 2010 - 2012</p>
+</section>
+
+
+
+<section>
+<h2>Education</h2>
+<p><b>B.Sc. Mathematics</b> | T.B.M.L. College, Porayar, Tamil Nadu | 2006 - 2009</p>
+</section>
+
+</body></html>

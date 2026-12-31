@@ -30,3 +30,7 @@ raw/
 *.prproj
 *.drp
 *.psd
+
+# Resume: private values (phone) and rendered PDFs stay local. Only resume.pdf at the root is published.
+resume/private.json
+resume/out/

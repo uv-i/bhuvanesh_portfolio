@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NAME — ROLE</title>
+<meta name="pdf-name" content="Firstname_Lastname_Resume">
+<!-- Source for resume.pdf. Render: python tools/resume_pdf.py (also checks the page limit).
+     why plain HTML text, not a designed layout: ATS parsers read it top to bottom without columns or icons. -->
+<style>
+@page { size: A4; margin: 11mm 13mm 14mm; }
+body { font: 9.3pt/1.24 Arial, Helvetica, sans-serif; color: #222; margin: 0; }
+header { text-align: center; margin-bottom: 10px; }
+h1 { font: 800 21pt/1 "Segoe UI", Arial, sans-serif; color: #1f4e79; letter-spacing: 0.02em; margin: 0 0 3px; }
+.role { font-size: 12pt; color: #222; margin: 0 0 3px; }
+.stack { color: #1f4e79; font-size: 10pt; margin: 0 0 2px; }
+.contact { font-size: 9.4pt; margin: 1px 0; }
+h2 { font: 700 10.5pt "Segoe UI", Arial, sans-serif; color: #1f4e79; text-transform: uppercase; letter-spacing: 0.03em;
+     border-bottom: 1.5px solid #5b8fc7; padding-bottom: 2px; margin: 11px 0 5px; }
+p { margin: 0 0 4px; }
+.skills p { margin: 0 0 1px; }
+.job { margin: 8px 0 2px; font-size: 10pt; color: #111; }
+.tech { font-style: italic; color: #444; margin: 0 0 3px; }
+h3 { font: 400 9.8pt Arial, sans-serif; color: #1f4e79; margin: 5px 0 1px; }
+h3 a { color: #1a55c4; }
+ul { margin: 0 0 2px; padding-left: 16px; }
+li { margin: 0 0 1px; }
+a { color: inherit; text-decoration: none; }
+.early p { margin: 0 0 2px; }
+/* A block moves to the next page whole. A tall one near a page end leaves a gap: reorder to fill it. */
+.proj, .early { break-inside: avoid-page; }
+.early { margin-top: 10px; }
+</style></head><body>
+
+<header>
+  <h1>FULL NAME</h1>
+  <p class="role">ROLE TITLE</p>
+  <p class="stack">SKILL &nbsp;|&nbsp; SKILL &nbsp;|&nbsp; SKILL</p>
+  <!-- The private span and its separator vanish from the public PDF and are filled for the _Private one. -->
+  <p class="contact">City, Region &nbsp;|&nbsp; Where you will work &nbsp;|&nbsp; <span class="private">{{PHONE}} &nbsp;|&nbsp; </span>email@example.com</p>
+  <p class="contact">LinkedIn: linkedin.com/in/handle &nbsp;|&nbsp; Portfolio: <a href="https://example.com/">example.com</a></p>
+</header>
+
+<h2>Professional Summary</h2>
+<p>Role, years in the field, what was shipped and where, the two or three strengths that match the roles applied for,
+one or two sourced numbers.</p>
+
+<h2>Core Technical Skills</h2>
+<div class="skills">
+<p><b>Group:</b> tool, tool, tool</p>
+<p><b>Group:</b> tool, tool, tool</p>
+</div>
+
+<h2>Professional Experience</h2>
+
+<p class="job">EMPLOYER | Job Title | Mon YYYY - Mon YYYY</p>
+<p class="tech">Technologies: tool, tool, tool</p>
+<div class="proj"><h3>Project name | <a href="https://example.com/project">Where to see it</a></h3>
+<ul>
+<li>Verb, what was built, how; result with a sourced number.</li>
+<li>One line where possible, two at most.</li>
+</ul></div>
+
+<section class="early">
+<h2>Earlier Career</h2>
+<p class="job">EMPLOYER | Job Title | YYYY - YYYY</p>
+<p>One line.</p>
+</section>
+
+<h2>Education</h2>
+<p><b>Degree</b> | Institution, Place | YYYY - YYYY</p>
+
+</body></html>

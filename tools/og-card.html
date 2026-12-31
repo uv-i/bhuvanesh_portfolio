@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(../fonts/bricolage-700.woff2);font-weight:700}
+@font-face{font-family:M;src:url(../fonts/jetbrains-mono.woff2);font-weight:400 700}
+html,body{margin:0;width:1200px;height:630px;background:#0b0c0f;overflow:hidden}
+canvas{position:absolute;inset:0}
+/* Everything that matters sits in the middle 630px square: WhatsApp and some chat apps crop the card to that square. */
+.c{position:absolute;left:285px;width:630px;top:0;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{height:118px;overflow:visible}.logo .ln{fill:none;stroke:#e08a4a;stroke-width:28;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:12}.logo .sp{display:none}.logo .t{fill:#4ad6c4}.logo .c{position:static;display:initial;fill:#e08a4a}
+.role{font:500 21px M;letter-spacing:.2em;color:#4ad6c4;margin:38px 0 10px}
+h1{font:700 64px/1 B;letter-spacing:-.035em;color:#f2efe8;margin:0;white-space:nowrap}h1 i{color:#e08a4a;font-style:normal}
+.st{display:flex;margin-top:40px;border-top:1px solid #262931;padding-top:22px}
+.st div{padding:0 22px;border-left:1px solid #262931}.st div:first-child{border:0}
+.st b{display:block;font:700 40px/1 B;color:#f2efe8}.st span{display:block;font:400 13px M;letter-spacing:.12em;color:#8c8a84;margin-top:8px}
+</style><canvas id=k width=1200 height=630></canvas>
+<div class=c><svg class="logo" viewBox="30 80 990 800" aria-hidden="true"><path class="ln" pathLength="1" d="M846 560 L846 630 A76 76 0 0 1 770 706 H387 L253 840 H770 A210 210 0 0 0 844.6 433.6 A160 160 0 0 0 800 120 H282 L416 254 H700 A40 40 0 0 1 700 334 H250 C205 334 185 350 170 380 L70 600 C45 660 70 730 130 740 C170 746 200 730 230 700 L320 610 C332 598 345 594 360 594 H610 C625 594 636 600 646 610 L672 636"/><path class="sp" pathLength="1" d="M846 560 L846 630 A76 76 0 0 1 770 706 H387 L253 840 H770 A210 210 0 0 0 844.6 433.6 A160 160 0 0 0 800 120 H282 L416 254 H700 A40 40 0 0 1 700 334 H250 C205 334 185 350 170 380 L70 600 C45 660 70 730 130 740 C170 746 200 730 230 700 L320 610 C332 598 345 594 360 594 H610 C625 594 636 600 646 610 L672 636"/><path class="t" d="M245 394h44v52h52v44h-52v52h-44v-52h-52v-44h52z"/><circle class="t" cx="713" cy="415" r="26"/><circle class="t" cx="769" cy="471" r="26"/><circle class="c" cx="657" cy="471" r="26"/><circle class="c" cx="713" cy="527" r="26"/></svg>
+<div class=role>SENIOR GAME DEVELOPER</div><h1>Bhuvaneshwaran M<i>.</i></h1>
+<div class=st><div><b>8+</b><span>YEARS</span></div><div><b>300K+</b><span>DOWNLOADS</span></div><div><b>20+</b><span>GAMES SHIPPED</span></div><div><b>10+</b><span>TEAM LED</span></div></div></div>
+<script>
+var x=k.getContext('2d'),s=11;function r(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}
+for(var i=0;i<40;i++)for(var j=0;j<21;j++){var px=i*30,py=j*30,mid=px>250&&px<930;x.fillStyle='#16181d';if(!mid&&r()<0.2)x.fillRect(px+3,py+3,24,24)}
+var p=[[2,17],[2,13],[5,13],[5,8],[3,8],[3,4],[6,4],[6,2]];x.fillStyle='rgba(74,214,196,.13)';
+for(var a=1;a<8;a++)for(var b=1;b<19;b++)if(r()<0.33)x.fillRect(a*30+3,b*30+3,24,24);
+x.setLineDash([4,5]);x.strokeStyle='#e08a4a';x.lineWidth=2;x.beginPath();p.forEach(function(q,n){x[n?'lineTo':'moveTo'](q[0]*30+15,q[1]*30+15)});x.stroke();
+x.fillStyle='#e08a4a';x.fillRect(2*30+8,17*30+8,14,14);
+x.setLineDash([]);x.strokeStyle='#4ad6c4';x.beginPath();x.arc(6*30+15,2*30+15,15,0,7);x.stroke();x.fillStyle='#4ad6c4';x.beginPath();x.moveTo(190,66);x.lineTo(190,84);x.lineTo(192,84);x.lineTo(192,76);x.lineTo(203,71);x.closePath();x.fill();
+</script>

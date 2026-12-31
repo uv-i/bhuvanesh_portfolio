@@ -475,7 +475,7 @@ footer a { color: var(--ink-2); }
 .reel.rooted { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .pillar.rooted { background: var(--raised); }
 .scatter .card.rooted .media::after { opacity: 1; }
-.scatter .card.rooted .lvl span:first-child { color: var(--accent); }
+.scatter .card.rooted .lvl span:last-child { color: var(--accent); }
 .scatter .card.wide h3 { font-size: 26px; }
 .scatter .card.wide .lvl { margin-top: 14px; }
 

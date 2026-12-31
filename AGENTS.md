@@ -97,6 +97,6 @@ Then bump `?v=` on the `og:image` URL in `index.html`: chat apps cache the old i
 2. Commit, then ask the owner before `git push origin master`.
 3. Pushing needs write access to `uv-i/bhuvanesh_portfolio`. If `gh` is signed in to a different
    account, plain `git push` with the repo owner's credentials still works; `gh pr merge` will not.
-4. After the push, open the live URL and check the change is there. Whether Vercel builds on
-   every push has not been confirmed from this repo: if the site does not change, the owner
-   redeploys from the Vercel dashboard.
+4. Vercel builds from every push to `master` (confirmed 2026-12-31: live in under a minute).
+   Open the live URL and check the change is there. `.vercelignore` keeps `resume/`, `tools/`
+   and these guides off the site.

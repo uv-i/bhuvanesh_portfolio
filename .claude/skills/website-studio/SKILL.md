@@ -1,6 +1,6 @@
 ---
 name: website-studio
-description: Plan, design, build, update and launch a website for any person, business or idea, from first interview to live site. Use when the user asks for a new website, landing page, portfolio, shop, gallery, studio or class site, or wants an existing site redesigned, extended, sped up, fixed on phones or checked before launch. Also use for a resume or CV kept with a site: writing one, rendering it to PDF, adding a new project or job to a portfolio and its resumes together, or handing a site over so another machine or another agent (Codex and others) can update it. Interviews first, collects references, decides static / editable / dynamic, shows 2D and 3D sample designs to choose from, then builds and measures. Not for a UI inside a game, or for a one-off page or mock nobody will host.
+description: Plan, design, build, update and launch a website for any person, business or idea, from first interview to live site. Use when the user asks for a new website, landing page, portfolio, shop, gallery, studio or class site, or wants an existing site redesigned, extended, sped up, fixed on phones or checked before launch. Also use for a resume or CV kept with a site - writing one, rendering it to PDF, adding a new project or job to a portfolio and its resumes together, or handing a site over so another machine or another agent (Codex and others) can update it. Also for pictures made from a site - wallpapers, share cards, greeting cards, banners, short clips. Interviews first, collects references, decides static / editable / dynamic, shows 2D and 3D sample designs to choose from, then builds and measures. Not for a UI inside a game, or for a one-off page or mock nobody will host.
 ---
 
 # Website Studio
@@ -55,6 +55,11 @@ or CV is asked for with or without a site. In short: the resume is plain single-
 rendered to PDF by `scripts/resume_pdf.py`, which fails when it passes the page limit; a new
 project goes into the site and every resume in the same change; and no role, number or date
 is written that the owner or a public page did not give.
+
+## Pictures from the site
+
+Read `references/pictures.md` when asked for a wallpaper, share card, greeting, banner or clip
+based on a site. Capture the real scene or reuse its real models, and commit the source.
 
 ## New site: seven steps, four gates
 
@@ -121,6 +126,7 @@ paid plan or payment account. They create accounts and type keys and passwords t
 - `references/design.md` - samples, 2D or 3D, look and motion rules (steps 4-6)
 - `references/quality.md` - speed budget, device rules, launch checks (steps 6-7)
 - `references/portfolio-resume.md` - portfolio cards, resume writing, PDF render, adding a project
+- `references/pictures.md` - wallpapers, share cards, greetings and clips made from the site
 - `scripts/site_check.py` - automatic check of a running site
 - `scripts/resume_pdf.py` - copy to the project's `tools/`; renders `resume/*.html`, checks pages
 - `assets/resume-template.html` - starting point for a new resume source
